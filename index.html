@@ -442,13 +442,10 @@
 
   };
   var T = LANGS.en;
-  (function () {
-    var prefs = navigator.languages || [navigator.language || 'en'];
-    for (var i = 0; i < prefs.length; i++) {
-      var code = String(prefs[i]).toLowerCase().split('-')[0];
-      if (LANGS[code]) { T = LANGS[code]; document.documentElement.lang = code; break; }
-    }
-    if (document.documentElement.lang === 'ar') document.documentElement.dir = 'rtl';
+  function applyLang(code) {
+    if (!LANGS[code]) return;
+    T = LANGS[code]; document.documentElement.lang = code;
+    document.documentElement.dir = (code === 'ar') ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var v = T[el.getAttribute('data-i18n')]; if (v) el.textContent = v;
     });
@@ -458,6 +455,29 @@
     document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
       var v = T[el.getAttribute('data-i18n-html')]; if (v) el.innerHTML = v;
     });
+  }
+  (function () {
+    var prefs = navigator.languages || [navigator.language || 'en'];
+    for (var i = 0; i < prefs.length; i++) {
+      var code = String(prefs[i]).toLowerCase().split('-')[0];
+      if (LANGS[code]) { applyLang(code); break; }
+    }
+    // Egypt + Arab countries always see Arabic, whatever the device language.
+    var BY_COUNTRY = {};
+    ['EG','SA','AE','KW','QA','BH','OM','JO','LB','SY','IQ','PS','YE','LY','TN','DZ','MA','SD','MR','SO','DJ','KM'].forEach(function(c){BY_COUNTRY[c]='ar';});
+    ['RU','BY','KZ','KG','TJ','UZ','UA'].forEach(function(c){BY_COUNTRY[c]='ru';});
+    ['BR','PT','AO','MZ'].forEach(function(c){BY_COUNTRY[c]='pt';});
+    ['ES','MX','AR','CO','CL','PE','VE','EC','GT','CU','BO','DO','HN','PY','SV','NI','CR','PA','UY'].forEach(function(c){BY_COUNTRY[c]='es';});
+    ['DE','AT','CH','LI'].forEach(function(c){BY_COUNTRY[c]='de';});
+    ['FR','BE','LU','MC','SN','CI','CM','ML','BF','NE','TG','BJ','GA','CG','CD'].forEach(function(c){BY_COUNTRY[c]='fr';});
+    ['TR'].forEach(function(c){BY_COUNTRY[c]='tr';});
+    ['IN'].forEach(function(c){BY_COUNTRY[c]='hi';});
+    ['CN','TW','HK','SG','MO'].forEach(function(c){BY_COUNTRY[c]='zh';});
+    ['JP'].forEach(function(c){BY_COUNTRY[c]='ja';});
+    fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(j){
+      var cc = String((j && j.country_code) || '').toUpperCase();
+      applyLang(BY_COUNTRY[cc] || 'en');
+    }).catch(function(){});
   })();
   var screens = {
     landing: document.getElementById('landing'),
