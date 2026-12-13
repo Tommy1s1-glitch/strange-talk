@@ -73,6 +73,7 @@
     background: linear-gradient(90deg, var(--amber), var(--pink), var(--violet));
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
+  .slogan { font-size: clamp(19px, 4.6vw, 27px); font-weight: 800; line-height: 1.5; max-width: 640px; background: linear-gradient(90deg, var(--amber), var(--pink), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   #landing p.lead { font-size: clamp(16px, 4vw, 20px); color: var(--muted); line-height: 1.7; max-width: 560px; }
   /* floating chat preview */
   .preview { display: flex; flex-direction: column; gap: 8px; width: min(420px, 92vw); }
@@ -246,6 +247,7 @@
   <section id="landing" class="screen active">
     <div class="badge" data-i18n="badge">Anonymous · Free · No sign-up</div>
     <h1 data-i18n-html="title"></h1>
+    <p class="slogan" data-i18n="slogan"></p>
     <p class="lead" data-i18n="lead">One tap and you are matched with a random stranger for an
       anonymous, text-only chat. No names, no sign-up. Messages are relayed
       between the two of you and never stored.</p>
@@ -300,7 +302,7 @@
 (function () {
   // ---- Auto language: shown in the visitor's own language on first open ----
   var LANGS = {
-    en: { badge:'Anonymous · Free · No sign-up', title:'Talk to someone <span class="grad">new</span>.',
+    en: { slogan:'Two strangers just met… they click, or they fly away 🔥', badge:'Anonymous · Free · No sign-up', title:'Talk to someone <span class="grad">new</span>.',
       lead:'One tap and you are matched with a random stranger for an anonymous, text-only chat. No names, no sign-up. Messages are relayed between the two of you and never stored.',
       bubbleThem:'Hey stranger 👋 where are you from?', bubbleMe:'Somewhere far away… and you?',
       start:'Start Chatting', feat1:'<b>100% anonymous</b> — no account', feat2:'<b>Text only</b> — no camera', feat3:'<b>Free</b> — always',
@@ -313,7 +315,7 @@
       disconnected:'Stranger disconnected', disconnectedMsg:'The stranger disconnected. Tap “Skip” to talk to someone new.',
       reported:'Reported', reportedMsg:'Thanks — reported and chat ended. Tap “Skip” for a new stranger.',
       slow:'Slow down a little between messages 🙂', connLost:'connection lost… retrying' },
-    ar: { badge:'مجهول · مجاني · بدون تسجيل', title:'اتكلم مع حد <span class="grad">جديد</span>.',
+    ar: { slogan:'غريبان اتقابلوا… يا يقربوا يا يطيروا 🔥', badge:'مجهول · مجاني · بدون تسجيل', title:'اتكلم مع حد <span class="grad">جديد</span>.',
       lead:'ضغطة واحدة وتتطابق مع شخص غريب عشوائي في شات نصي مجهول. من غير أسماء ومن غير تسجيل. الرسايل بتتنقل بينكم ومش بتتخزن أبدًا.',
       bubbleThem:'أهلًا يا غريب 👋 إنت منين؟', bubbleMe:'من مكان بعيد… وإنت؟',
       start:'ابدأ الشات', feat1:'<b>مجهول 100%</b> — من غير حساب', feat2:'<b>نصي بس</b> — من غير كاميرا', feat3:'<b>مجاني</b> — دايمًا',
@@ -326,7 +328,7 @@
       disconnected:'الغريب قطع الاتصال', disconnectedMsg:'الغريب قطع الاتصال. دوس “Skip” عشان تتكلم مع حد جديد.',
       reported:'تم الإبلاغ', reportedMsg:'شكرًا — تم الإبلاغ وانتهى الشات. دوس “Skip” لغريب جديد.',
       slow:'هدّي شوية بين الرسايل 🙂', connLost:'الاتصال اتقطع… بنحاول تاني' },
-    ru: { badge:'Анонимно · Бесплатно · Без регистрации', title:'Поговори с кем-то <span class="grad">новым</span>.',
+    ru: { slogan:'Два незнакомца встретились… либо сблизятся, либо разлетятся 🔥', badge:'Анонимно · Бесплатно · Без регистрации', title:'Поговори с кем-то <span class="grad">новым</span>.',
       lead:'Один клик — и вы соединены со случайным незнакомцем в анонимном текстовом чате. Без имён и регистрации. Сообщения передаются между вами и никогда не сохраняются.',
       bubbleThem:'Привет, незнакомец 👋 ты откуда?', bubbleMe:'Издалека… а ты?',
       start:'Начать чат', feat1:'<b>100% анонимно</b> — без аккаунта', feat2:'<b>Только текст</b> — без камеры', feat3:'<b>Бесплатно</b> — всегда',
@@ -339,7 +341,7 @@
       disconnected:'Незнакомец отключился', disconnectedMsg:'Незнакомец отключился. Нажмите “Skip”, чтобы поговорить с кем-то новым.',
       reported:'Жалоба отправлена', reportedMsg:'Спасибо — жалоба отправлена, чат завершён. Нажмите “Skip” для нового незнакомца.',
       slow:'Немного медленнее между сообщениями 🙂', connLost:'соединение потеряно… повтор' },
-    pt: { badge:'Anônimo · Grátis · Sem cadastro', title:'Fale com alguém <span class="grad">novo</span>.',
+    pt: { slogan:'Dois estranhos se encontraram… ou se aproximam, ou voam para longe 🔥', badge:'Anônimo · Grátis · Sem cadastro', title:'Fale com alguém <span class="grad">novo</span>.',
       lead:'Um toque e você é conectado a um estranho aleatório em um chat anônimo só de texto. Sem nomes, sem cadastro. As mensagens são retransmitidas entre vocês e nunca armazenadas.',
       bubbleThem:'Oi, estranho 👋 de onde você é?', bubbleMe:'De algum lugar longe… e você?',
       start:'Começar a conversar', feat1:'<b>100% anônimo</b> — sem conta', feat2:'<b>Só texto</b> — sem câmera', feat3:'<b>Grátis</b> — sempre',
@@ -352,7 +354,7 @@
       disconnected:'O estranho desconectou', disconnectedMsg:'O estranho desconectou. Toque em “Skip” para falar com alguém novo.',
       reported:'Denunciado', reportedMsg:'Obrigado — denunciado e chat encerrado. Toque em “Skip” para um novo estranho.',
       slow:'Desacelere um pouco entre as mensagens 🙂', connLost:'conexão perdida… tentando de novo' },
-    es: { badge:'Anónimo · Gratis · Sin registro', title:'Habla con alguien <span class="grad">nuevo</span>.',
+    es: { slogan:'Dos extraños se encontraron… o se acercan, o salen volando 🔥', badge:'Anónimo · Gratis · Sin registro', title:'Habla con alguien <span class="grad">nuevo</span>.',
       lead:'Un toque y te emparejas con un extraño al azar en un chat anónimo solo de texto. Sin nombres, sin registro. Los mensajes se retransmiten entre ustedes y nunca se guardan.',
       bubbleThem:'Hola, extraño 👋 ¿de dónde eres?', bubbleMe:'De algún lugar lejos… ¿y tú?',
       start:'Empezar a chatear', feat1:'<b>100% anónimo</b> — sin cuenta', feat2:'<b>Solo texto</b> — sin cámara', feat3:'<b>Gratis</b> — siempre',
@@ -365,7 +367,7 @@
       disconnected:'El extraño se desconectó', disconnectedMsg:'El extraño se desconectó. Toca “Skip” para hablar con alguien nuevo.',
       reported:'Reportado', reportedMsg:'Gracias — reportado y chat terminado. Toca “Skip” para un nuevo extraño.',
       slow:'Más despacio entre mensajes 🙂', connLost:'conexión perdida… reintentando' },
-    de: { badge:'Anonym · Kostenlos · Keine Anmeldung', title:'Sprich mit jemandem <span class="grad">Neuem</span>.',
+    de: { slogan:'Zwei Fremde trafen sich… sie kommen sich nah oder fliegen davon 🔥', badge:'Anonym · Kostenlos · Keine Anmeldung', title:'Sprich mit jemandem <span class="grad">Neuem</span>.',
       lead:'Ein Tippen und du wirst mit einem zufälligen Fremden in einem anonymen Text-Chat verbunden. Keine Namen, keine Anmeldung. Nachrichten werden nur weitergeleitet und nie gespeichert.',
       bubbleThem:'Hey Fremder 👋 woher kommst du?', bubbleMe:'Von weit weg… und du?',
       start:'Chat starten', feat1:'<b>100% anonym</b> — kein Konto', feat2:'<b>Nur Text</b> — keine Kamera', feat3:'<b>Kostenlos</b> — immer',
@@ -378,7 +380,7 @@
       disconnected:'Fremder getrennt', disconnectedMsg:'Der Fremde hat die Verbindung getrennt. Tippe auf “Skip”, um mit jemand Neuem zu sprechen.',
       reported:'Gemeldet', reportedMsg:'Danke — gemeldet und Chat beendet. Tippe auf “Skip” für einen neuen Fremden.',
       slow:'Etwas langsamer zwischen den Nachrichten 🙂', connLost:'Verbindung verloren… neuer Versuch' },
-    fr: { badge:'Anonyme · Gratuit · Sans inscription', title:'Parle à quelqu’un de <span class="grad">nouveau</span>.',
+    fr: { slogan:'Deux inconnus se sont rencontrés… ils se rapprochent ou s’envolent 🔥', badge:'Anonyme · Gratuit · Sans inscription', title:'Parle à quelqu’un de <span class="grad">nouveau</span>.',
       lead:'Un toucher et tu es jumelé à un inconnu au hasard dans un chat anonyme en texte seul. Pas de noms, pas d’inscription. Les messages sont relayés entre vous et jamais stockés.',
       bubbleThem:'Salut inconnu 👋 tu viens d’où ?', bubbleMe:'De quelque part loin… et toi ?',
       start:'Commencer le chat', feat1:'<b>100% anonyme</b> — sans compte', feat2:'<b>Texte seul</b> — sans caméra', feat3:'<b>Gratuit</b> — toujours',
@@ -391,7 +393,7 @@
       disconnected:'Inconnu déconnecté', disconnectedMsg:'L’inconnu s’est déconnecté. Touche “Skip” pour parler à quelqu’un de nouveau.',
       reported:'Signalé', reportedMsg:'Merci — signalé et chat terminé. Touche “Skip” pour un nouvel inconnu.',
       slow:'Ralentis un peu entre les messages 🙂', connLost:'connexion perdue… nouvel essai' },
-    tr: { badge:'Anonim · Ücretsiz · Kayıt yok', title:'Yeni biriyle <span class="grad">konuş</span>.',
+    tr: { slogan:'İki yabancı karşılaştı… ya yakınlaşırlar ya uçar giderler 🔥', badge:'Anonim · Ücretsiz · Kayıt yok', title:'Yeni biriyle <span class="grad">konuş</span>.',
       lead:'Tek dokunuşla rastgele bir yabancıyla anonim, yalnızca metin sohbetine bağlanırsın. İsim yok, kayıt yok. Mesajlar aranızda iletilir ve asla saklanmaz.',
       bubbleThem:'Hey yabancı 👋 nerelisin?', bubbleMe:'Uzak bir yerden… ya sen?',
       start:'Sohbete başla', feat1:'<b>%100 anonim</b> — hesap yok', feat2:'<b>Yalnızca metin</b> — kamera yok', feat3:'<b>Ücretsiz</b> — her zaman',
@@ -404,7 +406,7 @@
       disconnected:'Yabancı ayrıldı', disconnectedMsg:'Yabancının bağlantısı kesildi. Yeni biriyle konuşmak için “Skip”ye dokun.',
       reported:'Bildirildi', reportedMsg:'Teşekkürler — bildirildi ve sohbet bitti. Yeni bir yabancı için “Skip”ye dokun.',
       slow:'Mesajlar arasında biraz yavaşla 🙂', connLost:'bağlantı koptu… yeniden deneniyor' },
-    hi: { badge:'गुमनाम · मुफ़्त · बिना साइन-अप', title:'किसी <span class="grad">नए</span> से बात करो।',
+    hi: { slogan:'दो अजनबी मिले… या करीब आएंगे या उड़ जाएंगे 🔥', badge:'गुमनाम · मुफ़्त · बिना साइन-अप', title:'किसी <span class="grad">नए</span> से बात करो।',
       lead:'एक टैप और तुम किसी अनजान व्यक्ति से गुमनाम, सिर्फ़ टेक्स्ट चैट में जुड़ जाते हो। कोई नाम नहीं, कोई साइन-अप नहीं। संदेश तुम दोनों के बीच भेजे जाते हैं और कभी सेव नहीं होते।',
       bubbleThem:'हे अजनबी 👋 तुम कहाँ से हो?', bubbleMe:'कहीं दूर से… और तुम?',
       start:'चैट शुरू करो', feat1:'<b>100% गुमनाम</b> — कोई अकाउंट नहीं', feat2:'<b>सिर्फ़ टेक्स्ट</b> — कोई कैमरा नहीं', feat3:'<b>मुफ़्त</b> — हमेशा',
@@ -417,7 +419,7 @@
       disconnected:'अजनबी डिस्कनेक्ट हो गया', disconnectedMsg:'अजनबी डिस्कनेक्ट हो गया। किसी नए से बात करने के लिए “Skip” दबाओ।',
       reported:'रिपोर्ट हो गई', reportedMsg:'धन्यवाद — रिपोर्ट हो गई और चैट समाप्त। नए अजनबी के लिए “Skip” दबाओ।',
       slow:'संदेशों के बीच थोड़ा धीरे 🙂', connLost:'कनेक्शन टूट गया… फिर कोशिश' },
-    zh: { badge:'匿名 · 免费 · 无需注册', title:'和<span class="grad">新朋友</span>聊聊。',
+    zh: { slogan:'两个陌生人相遇了…要么靠近，要么飞走 🔥', badge:'匿名 · 免费 · 无需注册', title:'和<span class="grad">新朋友</span>聊聊。',
       lead:'轻点一下，你就会与一位随机陌生人配对，进行匿名纯文字聊天。没有名字，无需注册。消息只在你们之间传递，永不保存。',
       bubbleThem:'嘿，陌生人 👋 你来自哪里？', bubbleMe:'来自很远的地方…你呢？',
       start:'开始聊天', feat1:'<b>100% 匿名</b> — 无需账号', feat2:'<b>纯文字</b> — 没有摄像头', feat3:'<b>免费</b> — 永远',
@@ -430,7 +432,7 @@
       disconnected:'对方已断开', disconnectedMsg:'对方已断开连接。点击“Skip”和新朋友聊天。',
       reported:'已举报', reportedMsg:'谢谢 — 已举报，聊天结束。点击“Skip”找新陌生人。',
       slow:'消息之间慢一点 🙂', connLost:'连接丢失…正在重试' },
-    ja: { badge:'匿名 · 無料 · 登録不要', title:'<span class="grad">新しい誰か</span>と話そう。',
+    ja: { slogan:'二人の見知らぬ人が出会った…近づくか、飛んでいくか 🔥', badge:'匿名 · 無料 · 登録不要', title:'<span class="grad">新しい誰か</span>と話そう。',
       lead:'ワンタップで、ランダムな見知らぬ人と匿名のテキストチャットでつながります。名前も登録も不要。メッセージは二人の間だけでやり取りされ、保存されません。',
       bubbleThem:'やあ、見知らぬ人 👋 どこから来たの？', bubbleMe:'遠いところから…あなたは？',
       start:'チャットを始める', feat1:'<b>100% 匿名</b> — アカウント不要', feat2:'<b>テキストのみ</b> — カメラなし', feat3:'<b>無料</b> — ずっと',
