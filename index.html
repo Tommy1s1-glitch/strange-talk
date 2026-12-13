@@ -500,7 +500,10 @@
   function connect() {
     if (ws && ws.readyState <= 1) return;
     var proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
-    ws = new WebSocket(proto + location.host);
+    // On the Cloudflare Pages copy, chat connects to the Railway server.
+    var host = location.host.indexOf('pages.dev') !== -1
+      ? 'strangetalk.up.railway.app' : location.host;
+    ws = new WebSocket(proto + host);
     ws.onmessage = function (ev) {
       var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
       if (m.t === 'online') {
