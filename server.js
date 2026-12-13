@@ -146,7 +146,11 @@ wss.on('connection', (ws, req) => {
       ws.msgTimes = ws.msgTimes.filter((x) => now - x < 5000);
       if (ws.msgTimes.length >= 12) { send(ws, { t: 'slow_down' }); return; }
       ws.msgTimes.push(now);
-      send(clients.get(ws.partnerId), { t: 'msg', text });
+      send(clients.get(ws.partnerId), { t: 'msg', text, id: String(m.id||'').slice(0,40), reply: m.reply ? { id:String(m.reply.id||'').slice(0,40), text:String(m.reply.text||'').slice(0,200) } : null });
+    } else if (m.t === 'react') {
+      if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'react', id: String(m.id||'').slice(0,40), emoji: String(m.emoji||'').slice(0,16) });
+    } else if (m.t === 'game') {
+      if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'game', text: String(m.text||'').slice(0,500) });
     } else if (m.t === 'typing') {
       if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'typing' });
     } else if (m.t === 'leave') {
