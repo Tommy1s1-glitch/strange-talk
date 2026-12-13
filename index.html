@@ -296,6 +296,28 @@
   #voiceBtn.rec{background:#ff5c6c;color:#fff;animation:pulse 1s infinite}
   body.dark #voiceBtn{background:#241d3a;color:#f3ead8;border-color:#f7d774}
   .msg audio{width:210px;max-width:70vw;height:38px}
+
+  .msg-wrap{width:fit-content;max-width:82%}
+  .msg-wrap.me{margin-inline-start:auto}
+  .msg-wrap.them{margin-inline-end:auto}
+  #chat .msg{width:fit-content;max-width:100%;min-width:70px;word-break:normal;overflow-wrap:break-word;white-space:pre-wrap;text-align:start}
+  .trans:empty{display:none}
+  @media (max-width:560px){
+    #chat .composer{gap:5px}
+    #voiceBtn{padding:0 10px;font-size:18px;border-radius:14px}
+    #chat #send{padding:0 13px;font-size:15px}
+    #chat .composer .next{padding:13px 10px;font-size:14px}
+    #chat #input{padding:13px 10px}
+    .msg-wrap{max-width:84%}
+  }
+
+  @media (max-width:560px){
+    #voiceBtn{padding:0 8px;font-size:16px;border-radius:12px}
+    #chat #send{padding:0 10px;font-size:14px;border-radius:14px}
+  }
+
+  #chat #input{flex:1 1 auto;resize:none;line-height:1.45;max-height:120px;overflow-y:auto}
+  @media (max-width:560px){ #chat #input{min-height:58px;font-size:16px} }
 </style>
 </head>
 <body>
@@ -362,7 +384,7 @@
     <form class="composer" id="composer">
       <button id="voiceBtn" type="button" title="Voice">🎤</button>
       <button id="send" type="submit" data-i18n="send">Send</button>
-      <input id="input" type="text" placeholder="Type your message…" maxlength="1000" autocomplete="off">
+      <textarea id="input" rows="2" autocomplete="off"></textarea>
       <button class="bar-btn next" id="nextBtn" type="button" data-i18n="next">Skip</button>
     </form>
   </section>
@@ -790,6 +812,8 @@
       setTimeout(function(){ if (recorder && recorder.state==='recording') recorder.stop(); }, 60000);
     }).catch(function(){ sysMsg('🎤'); });
   };
+  input.addEventListener('keydown', function(e){ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit(); } });
+  input.addEventListener('input', function(){ input.style.height='auto'; input.style.height=Math.min(input.scrollHeight,120)+'px'; });
   connect();
 })();
 </script>
