@@ -221,6 +221,45 @@
     #chat #send { padding: 0 24px; }
     #chat .msg { max-width: 85%; }
   }
+
+  /* Features: dark mode, reactions, reply, games, translation */
+  body.dark { background: linear-gradient(180deg,#14101f,#1d1830 320px); color:#f3ead8; }
+  body.dark .logo, body.dark .badge, body.dark .feat, body.dark .online { background:#241d3a; border-color:#3a2f5a; color:#f3ead8; }
+  body.dark #landing h1, body.dark .logo span.grad { color:#f7d774; }
+  body.dark #landing p.lead, body.dark .rules { color:#cbbfa5; }
+  body.dark .bubble.them { background:#241d3a; border-color:#3a2f5a; color:#f3ead8; }
+  body.dark #chat.active, body.dark #chat .chat-bar, body.dark #chat .composer { background:#171226; color:#f3ead8; border-color:#332a52; }
+  body.dark #chat .chat-name { color:#f7d774; }
+  body.dark #chat .msg.them { background:#241d3a; border-color:#3a2f5a; color:#f3ead8; }
+  body.dark #chat #input, body.dark #chat .bar-btn, body.dark #chat .composer .next { background:#241d3a; border-color:#3a2f5a; color:#f3ead8; }
+  .theme-btn { border:1px solid var(--border); background:#FEFBF2; border-radius:999px; padding:7px 13px; font-size:16px; cursor:pointer; }
+  body.dark .theme-btn { background:#241d3a; }
+  .msg-wrap { display:flex; flex-direction:column; max-width:82%; }
+  .msg-wrap.me { align-self:flex-end; align-items:flex-end; }
+  .msg-wrap.them { align-self:flex-start; align-items:flex-start; }
+  .msg-wrap .msg { max-width:100%; }
+  .quote { font-size:13px; opacity:.75; border-inline-start:3px solid #B07D1E; padding:2px 8px; margin-bottom:4px; background:rgba(176,125,30,.12); border-radius:8px; }
+  .trans { font-size:14px; color:#7B6A5B; margin-top:3px; }
+  body.dark .trans { color:#cbbfa5; }
+  .msg-actions { display:flex; gap:4px; margin-top:2px; }
+  .msg-actions button { border:0; background:none; cursor:pointer; font-size:15px; padding:2px 5px; opacity:.65; }
+  .msg-actions button:hover { opacity:1; }
+  .reaction { font-size:19px; margin-top:-8px; background:#fffdf5; border:1px solid #e8dcc0; border-radius:999px; padding:1px 7px; z-index:2; }
+  body.dark .reaction { background:#241d3a; border-color:#3a2f5a; }
+  .picker { position:fixed; inset-inline:10px; bottom:86px; z-index:90; background:#fffdf5; border:2px solid #3B2B21; border-radius:18px; padding:12px; display:none; max-height:46dvh; overflow:auto; box-shadow:0 14px 40px rgba(0,0,0,.25); }
+  body.dark .picker { background:#241d3a; border-color:#f7d774; color:#f3ead8; }
+  .picker.open { display:block; }
+  .picker .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(42px,1fr)); gap:4px; }
+  .picker .grid button { font-size:24px; border:0; background:none; cursor:pointer; padding:6px; border-radius:12px; }
+  .picker .grid button:hover { background:rgba(247,215,116,.5); }
+  .picker h3 { margin:4px 2px 10px; font-size:16px; }
+  .game-btns { display:flex; flex-direction:column; gap:8px; }
+  .game-btns button { text-align:start; border:1px solid #e3d3ac; background:#fdf6e3; border-radius:14px; padding:12px 14px; font-size:16px; font-weight:700; cursor:pointer; color:#2b2118; }
+  body.dark .game-btns button { background:#171226; color:#f3ead8; border-color:#3a2f5a; }
+  #replyBar { display:none; align-items:center; gap:8px; padding:8px 16px; background:rgba(247,215,116,.35); font-size:14px; }
+  #replyBar.open { display:flex; }
+  #replyBar span { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #replyBar button { border:0; background:none; font-size:17px; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -232,6 +271,7 @@
     </span>
     TwoStragers<span class="grad">Chat</span>
   </div>
+  <button class="theme-btn" id="themeBtn" title="Dark / Light">🌙</button>
   <div class="online"><span class="dot"></span><span class="onlineCount">online now: …</span></div>
 </header>
 
@@ -276,11 +316,13 @@
       <div class="status"><span class="chat-name">Strange Talk</span>
         <small id="chatStatus"></small></div>
       <div class="chat-online-top"><span class="onlineCount">online now: …</span></div>
+      <button class="bar-btn" id="gamesBtn">🎮</button>
       <button class="bar-btn danger" id="reportBtn" data-i18n="report">Report</button>
       <button class="bar-btn" id="endBtn" data-i18n="end">End</button>
     </div>
     <div id="messages"></div>
     <div id="typing"></div>
+    <div id="replyBar"><span id="replyText"></span><button id="replyCancel" type="button">✖</button></div>
     <form class="composer" id="composer">
       <button id="send" type="submit" data-i18n="send">Send</button>
       <input id="input" type="text" placeholder="Type your message…" maxlength="1000" autocomplete="off">
@@ -288,6 +330,8 @@
     </form>
   </section>
 </main>
+<div class="picker" id="emojiPicker"><h3>😊</h3><div class="grid" id="emojiGrid"></div></div>
+<div class="picker" id="gamesPanel"><h3>🎮</h3><div class="game-btns" id="gameBtns"></div></div>
 
 <footer data-i18n="footer">Strange Talk — free anonymous chat. Be kind, and never share personal information.</footer>
 
@@ -501,11 +545,44 @@
     d.className = 'sys'; d.textContent = text;
     messagesEl.appendChild(d); scrollDown();
   }
-  function addMsg(text, mine) {
+  var replyTo = null, reactTarget = null, msgSeq = 0;
+  function translateInto(el, text) {
+    var tl = document.documentElement.lang || 'en';
+    var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' + tl + '&dt=t&q=' + encodeURIComponent(text);
+    fetch(url).then(function(r){return r.json();}).then(function(j){
+      var out = (j && j[0] || []).map(function(x){return x[0];}).join('');
+      if (out && out.trim().toLowerCase() !== text.trim().toLowerCase()) el.textContent = '🌐 ' + out;
+    }).catch(function(){
+      fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=Autodetect|' + tl)
+        .then(function(r){return r.json();}).then(function(j){
+          var out = j && j.responseData && j.responseData.translatedText;
+          if (out && out.indexOf('MYMEMORY WARNING') !== 0 && out.trim().toLowerCase() !== text.trim().toLowerCase()) el.textContent = '🌐 ' + out;
+        }).catch(function(){});
+    });
+  }
+  function addMsg(text, mine, id, reply) {
+    id = id || ('m' + Date.now() + (++msgSeq));
+    var wrap = document.createElement('div');
+    wrap.className = 'msg-wrap ' + (mine ? 'me' : 'them'); wrap.dataset.id = id;
+    if (reply && reply.text) {
+      var q = document.createElement('div'); q.className = 'quote'; q.textContent = '↩ ' + reply.text; wrap.appendChild(q);
+    }
     var d = document.createElement('div');
-    d.className = 'msg ' + (mine ? 'me' : 'them');
-    d.textContent = text;
-    messagesEl.appendChild(d); scrollDown();
+    d.className = 'msg ' + (mine ? 'me' : 'them'); d.textContent = text; wrap.appendChild(d);
+    if (!mine) { var tr = document.createElement('div'); tr.className = 'trans'; wrap.appendChild(tr); translateInto(tr, text); }
+    var act = document.createElement('div'); act.className = 'msg-actions';
+    var rb = document.createElement('button'); rb.textContent = '↩'; rb.title = 'Reply';
+    rb.onclick = function(){ replyTo = { id:id, text:text }; document.getElementById('replyText').textContent = '↩ ' + text; document.getElementById('replyBar').classList.add('open'); input.focus(); };
+    var eb = document.createElement('button'); eb.textContent = '😊'; eb.title = 'React';
+    eb.onclick = function(){ reactTarget = id; document.getElementById('emojiPicker').classList.toggle('open'); document.getElementById('gamesPanel').classList.remove('open'); };
+    act.appendChild(rb); act.appendChild(eb); wrap.appendChild(act);
+    messagesEl.appendChild(wrap); scrollDown();
+    return id;
+  }
+  function showReaction(id, emoji) {
+    var wrap = messagesEl.querySelector('[data-id="' + id + '"]'); if (!wrap) return;
+    var old = wrap.querySelector('.reaction'); if (old) old.remove();
+    var r = document.createElement('div'); r.className = 'reaction'; r.textContent = emoji; wrap.appendChild(r); scrollDown();
   }
   function scrollDown() { messagesEl.scrollTop = messagesEl.scrollHeight; }
   function setComposer(on) { input.disabled = !on; sendBtn.disabled = !on; if (on) input.focus(); }
@@ -538,7 +615,11 @@
         sysMsg(where ? T.hiFrom.replace('{where}', where) : T.hi);
       } else if (m.t === 'msg') {
         typingEl.textContent = '';
-        addMsg(m.text, false);
+        addMsg(m.text, false, m.id, m.reply);
+      } else if (m.t === 'react') {
+        showReaction(m.id, m.emoji);
+      } else if (m.t === 'game') {
+        sysMsg(m.text);
       } else if (m.t === 'typing') {
         typingEl.textContent = T.typing;
         clearTimeout(typingTimer);
@@ -580,8 +661,10 @@
     e.preventDefault();
     var text = input.value.trim();
     if (!text || !connected) return;
-    send({ t: 'msg', text: text });
-    addMsg(text, true);
+    var id = 'm' + Date.now() + (++msgSeq);
+    send({ t: 'msg', text: text, id: id, reply: replyTo });
+    addMsg(text, true, id, replyTo);
+    replyTo = null; document.getElementById('replyBar').classList.remove('open');
     input.value = '';
   };
   input.addEventListener('input', function () {
@@ -589,6 +672,56 @@
     if (connected && now - lastTypingSent > 1500) { lastTypingSent = now; send({ t: 'typing' }); }
   });
 
+  // Dark mode toggle
+  var themeBtn = document.getElementById('themeBtn');
+  function setTheme(dark){ document.body.classList.toggle('dark', dark); themeBtn.textContent = dark ? '☀️' : '🌙'; try{localStorage.setItem('theme', dark?'dark':'light');}catch(e){} }
+  try { setTheme(localStorage.getItem('theme') === 'dark'); } catch(e) {}
+  themeBtn.onclick = function(){ setTheme(!document.body.classList.contains('dark')); };
+  document.getElementById('replyCancel').onclick = function(){ replyTo = null; document.getElementById('replyBar').classList.remove('open'); };
+  // Emoji reactions + sound stickers
+  var EMOJIS = '❤️ 😂 😍 🥰 😘 😊 😎 🤣 😅 🙈 💕 💖 ✨ 🔥 👍 👏 🙏 💯 😢 😭 😱 🤔 😴 🥳 🎉 🌹 🌸 🦋 🐱 🐶 🍓 🍰 ☕ 🌙 ⭐ 💋 🤗 😜 😇 🤩 😋 🥺 💪 👀 🙌 💃 🕺 🎵 💌 🌈 🍫 🧸 👑 💎 🫶 😻 🙀 💘 💝'.split(' ');
+  var grid = document.getElementById('emojiGrid');
+  EMOJIS.forEach(function(e){
+    var b = document.createElement('button'); b.textContent = e;
+    b.onclick = function(){
+      if (reactTarget) { showReaction(reactTarget, e); send({ t:'react', id:reactTarget, emoji:e }); }
+      document.getElementById('emojiPicker').classList.remove('open');
+    };
+    grid.appendChild(b);
+  });
+  var SOUNDS = [['😂','ههههههه'],['❤️','بحبك'],['😍','واااو'],['🥳','ياااي'],['👏','برافو عليك'],['😱','يا نهار أبيض'],['💋','مواه'],['🔥','نار يا حبيبي نار']];
+  SOUNDS.forEach(function(pair){
+    var b = document.createElement('button'); b.textContent = '🔊' + pair[0]; b.title = pair[1];
+    b.onclick = function(){
+      try { var u = new SpeechSynthesisUtterance(pair[1]); u.lang = 'ar-EG'; speechSynthesis.speak(u); } catch(e) {}
+      var id = 'm' + Date.now() + (++msgSeq);
+      send({ t:'msg', text: pair[0] + ' 🔊 ' + pair[1], id:id, reply:null });
+      addMsg(pair[0] + ' 🔊 ' + pair[1], true, id, null);
+      document.getElementById('emojiPicker').classList.remove('open');
+    };
+    grid.appendChild(b);
+  });
+  // Games for girls and boys
+  var GAMES = [
+    ['💘 لو خيروك', '💘 لو خيروك: تسافر حول العالم 🌍 ولا تعيش في قصر 🏰؟ جاوب واختار للي معاك سؤال!'],
+    ['🤫 صراحة', '🤫 لعبة صراحة: إيه أكتر حاجة بتخليك تضحك من قلبك؟'],
+    ['🌸 أسئلة بنات', '🌸 للبنات: إيه لونك المفضل وليه؟ وإيه حلمك اللي نفسك تحققيه؟'],
+    ['⚽ تحدي الشباب', '⚽ تحدي: فريقك المفضل إيه؟ ولو كسبت مليون هتعمل بيه إيه؟'],
+    ['🔢 خمن الرقم', '🔢 خمن الرقم: أنا اخترت رقم من 1 لـ 20، خمنه!'],
+    ['✂️ حجر ورقة مقص', '✂️ حجر ورقة مقص: اكتب اختيارك 🪨 أو 📄 أو ✂️ في نفس الوقت!'],
+    ['🎭 لو كنت', '🎭 لو كنت حيوان كنت هتبقى إيه وليه؟'],
+    ['💌 رسالة لطيفة', '💌 كل واحد يكتب للتاني كلمة حلوة تفرحه النهارده']
+  ];
+  var gb = document.getElementById('gameBtns');
+  GAMES.forEach(function(g){
+    var b = document.createElement('button'); b.textContent = g[0];
+    b.onclick = function(){ sysMsg(g[1]); send({ t:'game', text:g[1] }); document.getElementById('gamesPanel').classList.remove('open'); };
+    gb.appendChild(b);
+  });
+  document.getElementById('gamesBtn').onclick = function(){
+    document.getElementById('gamesPanel').classList.toggle('open');
+    document.getElementById('emojiPicker').classList.remove('open');
+  };
   connect();
 })();
 </script>
