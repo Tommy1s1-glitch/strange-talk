@@ -147,6 +147,11 @@ wss.on('connection', (ws, req) => {
       if (ws.msgTimes.length >= 12) { send(ws, { t: 'slow_down' }); return; }
       ws.msgTimes.push(now);
       send(clients.get(ws.partnerId), { t: 'msg', text, id: String(m.id||'').slice(0,40), reply: m.reply ? { id:String(m.reply.id||'').slice(0,40), text:String(m.reply.text||'').slice(0,200) } : null });
+    } else if (m.t === 'voice') {
+      const data = String(m.data || '');
+      if (ws.partnerId && data.startsWith('data:audio/') && data.length < 1500000) {
+        send(clients.get(ws.partnerId), { t: 'voice', data, id: String(m.id||'').slice(0,40) });
+      }
     } else if (m.t === 'react') {
       if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'react', id: String(m.id||'').slice(0,40), emoji: String(m.emoji||'').slice(0,16) });
     } else if (m.t === 'game') {

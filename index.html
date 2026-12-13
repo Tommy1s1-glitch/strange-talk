@@ -291,6 +291,11 @@
     .picker{inset-inline:6px;bottom:76px;max-height:52dvh}
     footer{font-size:11px;padding:10px}
   }
+
+  #voiceBtn{background:#fffdf5;border:2px solid #3B2B21;border-radius:18px;padding:0 16px;font-size:20px;cursor:pointer}
+  #voiceBtn.rec{background:#ff5c6c;color:#fff;animation:pulse 1s infinite}
+  body.dark #voiceBtn{background:#241d3a;color:#f3ead8;border-color:#f7d774}
+  .msg audio{width:210px;max-width:70vw;height:38px}
 </style>
 </head>
 <body>
@@ -355,6 +360,7 @@
     <div id="typing"></div>
     <div id="replyBar"><span id="replyText"></span><button id="replyCancel" type="button">✖</button></div>
     <form class="composer" id="composer">
+      <button id="voiceBtn" type="button" title="Voice">🎤</button>
       <button id="send" type="submit" data-i18n="send">Send</button>
       <input id="input" type="text" placeholder="Type your message…" maxlength="1000" autocomplete="off">
       <button class="bar-btn next" id="nextBtn" type="button" data-i18n="next">Skip</button>
@@ -648,6 +654,8 @@
         typingEl.textContent = '';
         addMsg(m.text, false, m.id, m.reply);
         if (m.text.indexOf('🔊') !== -1) { try { var su = new SpeechSynthesisUtterance(m.text.split('🔊')[1].trim()); su.lang = 'ar-EG'; speechSynthesis.speak(su); } catch(e) {} }
+      } else if (m.t === 'voice') {
+        typingEl.textContent = ''; addVoice(m.data, false, m.id);
       } else if (m.t === 'react') {
         showReaction(m.id, m.emoji);
       } else if (m.t === 'game') {
@@ -753,6 +761,34 @@
   document.getElementById('gamesBtn').onclick = function(){
     document.getElementById('gamesPanel').classList.toggle('open');
     document.getElementById('emojiPicker').classList.remove('open');
+  };
+  // Voice messages
+  var recorder = null, chunks = [];
+  function addVoice(data, mine, id) {
+    var wrap = document.createElement('div'); wrap.className = 'msg-wrap ' + (mine?'me':'them'); wrap.dataset.id = id || ('v'+Date.now());
+    var d = document.createElement('div'); d.className = 'msg ' + (mine?'me':'them');
+    var a = document.createElement('audio'); a.controls = true; a.src = data; d.appendChild(a); wrap.appendChild(d);
+    messagesEl.appendChild(wrap); scrollDown();
+  }
+  document.getElementById('voiceBtn').onclick = function(){
+    var btn = this;
+    if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
+    if (!connected) return;
+    navigator.mediaDevices.getUserMedia({ audio:true }).then(function(stream){
+      chunks = []; recorder = new MediaRecorder(stream);
+      recorder.ondataavailable = function(e){ if (e.data.size) chunks.push(e.data); };
+      recorder.onstop = function(){
+        btn.classList.remove('rec'); btn.textContent = '🎤';
+        stream.getTracks().forEach(function(t){t.stop();});
+        var blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+        if (blob.size > 1000000) { sysMsg('🎤'); return; }
+        var rd = new FileReader();
+        rd.onload = function(){ var id='v'+Date.now(); send({t:'voice', data:rd.result, id:id}); addVoice(rd.result, true, id); };
+        rd.readAsDataURL(blob);
+      };
+      recorder.start(); btn.classList.add('rec'); btn.textContent = '⏹️';
+      setTimeout(function(){ if (recorder && recorder.state==='recording') recorder.stop(); }, 60000);
+    }).catch(function(){ sysMsg('🎤'); });
   };
   connect();
 })();
