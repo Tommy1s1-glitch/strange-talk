@@ -26,6 +26,39 @@ const server = http.createServer((req, res) => {
 
 const wss = new WebSocketServer({ server });
 
+// Country lookup by IP (shown to the partner on match: flag + country name).
+// Only the country is kept in memory for the session; IPs are never stored or shown.
+const geoCache = new Map();
+function lookupCountry(ip) {
+  if (!ip || /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::1|::ffff:127\.)/.test(ip)) {
+    return Promise.resolve(null);
+  }
+  if (geoCache.has(ip)) return Promise.resolve(geoCache.get(ip));
+  return new Promise((resolve) => {
+    const req = http.get(
+      'http://ip-api.com/json/' + encodeURIComponent(ip) + '?fields=status,country,countryCode',
+      { timeout: 3000 },
+      (res) => {
+        let data = '';
+        res.on('data', (c) => { data += c; });
+        res.on('end', () => {
+          let out = null;
+          try {
+            const j = JSON.parse(data);
+            if (j.status === 'success' && j.country && j.countryCode) {
+              out = { name: j.country, code: j.countryCode };
+            }
+          } catch {}
+          geoCache.set(ip, out);
+          resolve(out);
+        });
+      }
+    );
+    req.on('timeout', () => { req.destroy(); resolve(null); });
+    req.on('error', () => resolve(null));
+  });
+}
+
 let nextId = 1;
 const clients = new Map(); // id -> ws
 const queue = [];          // ids waiting for a match
@@ -71,16 +104,20 @@ function tryMatch(ws) {
     cand.partnerId = ws.id;
     ws.lastPartnerId = candId;
     cand.lastPartnerId = ws.id;
-    send(ws, { t: 'matched' });
-    send(cand, { t: 'matched' });
+    send(ws, { t: 'matched', country: cand.country || null });
+    send(cand, { t: 'matched', country: ws.country || null });
     return;
   }
   if (!queue.includes(ws.id)) queue.push(ws.id);
   send(ws, { t: 'searching' });
 }
 
-wss.on('connection', (ws) => {
+wss.on('connection', (ws, req) => {
   ws.id = nextId++;
+  ws.country = null;
+  const fwd = (req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const ip = fwd || (req.socket && req.socket.remoteAddress) || '';
+  lookupCountry(ip.replace(/^::ffff:/, '')).then((c) => { ws.country = c; });
   ws.partnerId = null;
   ws.lastPartnerId = null;
   ws.isAlive = true;

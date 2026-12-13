@@ -57,7 +57,7 @@
   }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: pulse 1.8s infinite; }
   @keyframes pulse { 50% { opacity: .45; } }
-  main { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 780px; margin: 0 auto; padding: 10px 16px 18px; }
+  main { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 920px; margin: 0 auto; padding: 6px 10px 12px; min-height: 0; }
   .screen { display: none; flex: 1; flex-direction: column; }
   .screen.active { display: flex; }
 
@@ -120,7 +120,8 @@
   /* Chat */
   #chat {
     background: var(--glass); border: 1px solid var(--border); border-radius: 26px;
-    backdrop-filter: blur(16px); padding: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    backdrop-filter: blur(16px); padding: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    min-height: calc(100dvh - 118px);
   }
   .chat-bar { display: flex; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
   .avatar {
@@ -135,7 +136,7 @@
   }
   .bar-btn.next { background: linear-gradient(135deg, var(--violet), var(--pink)); color: #fff; border: 0; box-shadow: 0 8px 22px rgba(255,92,168,.4); }
   .bar-btn.danger { color: var(--danger); }
-  #messages { flex: 1; overflow-y: auto; padding: 16px 2px; display: flex; flex-direction: column; gap: 8px; min-height: 240px; }
+  #messages { flex: 1; overflow-y: auto; padding: 16px 2px; display: flex; flex-direction: column; gap: 8px; min-height: 55dvh; }
   .msg { max-width: 82%; padding: 11px 15px; border-radius: 20px; line-height: 1.55; font-size: 16px; word-break: break-word; white-space: pre-wrap; animation: pop .18s ease-out; }
   @keyframes pop { from { transform: translateY(6px) scale(.97); opacity: 0; } }
   .msg.me { background: var(--me); align-self: flex-end; border-bottom-right-radius: 6px; box-shadow: 0 8px 22px rgba(124,92,255,.35); }
@@ -203,7 +204,7 @@
   <!-- Chat -->
   <section id="chat" class="screen">
     <div class="chat-bar">
-      <div class="avatar">👤</div>
+      <div class="avatar" id="partnerFlag">👤</div>
       <div class="status"><span id="chatStatus">Connected to a stranger</span>
         <small>Anonymous chat — messages are never stored</small></div>
       <button class="bar-btn danger" id="reportBtn">Report</button>
@@ -266,9 +267,18 @@
       } else if (m.t === 'matched') {
         connected = true;
         messagesEl.innerHTML = '';
-        statusEl.textContent = 'Connected to a stranger';
+        var flag = '👤', where = '';
+        if (m.country && m.country.code) {
+          flag = m.country.code.toUpperCase().replace(/./g, function (ch) {
+            return String.fromCodePoint(127397 + ch.charCodeAt(0));
+          });
+          where = flag + ' ' + m.country.name;
+        }
+        document.getElementById('partnerFlag').textContent = flag;
+        statusEl.textContent = where ? 'Connected — stranger from ' + where : 'Connected to a stranger';
         show('chat'); setComposer(true);
-        sysMsg('You are connected to a stranger. Say hi 👋');
+        sysMsg(where ? 'You are connected to a stranger from ' + where + '. Say hi 👋'
+                     : 'You are connected to a stranger. Say hi 👋');
       } else if (m.t === 'msg') {
         typingEl.textContent = '';
         addMsg(m.text, false);
