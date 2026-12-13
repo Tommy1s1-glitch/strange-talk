@@ -135,6 +135,15 @@
     padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer;
   }
   .bar-btn.next { background: linear-gradient(135deg, var(--violet), var(--pink)); color: #fff; border: 0; box-shadow: 0 8px 22px rgba(255,92,168,.4); }
+  .composer .next { padding: 14px 26px; font-size: 16px; border-radius: 18px; flex: none; }
+  .chat-online { flex: none; font-weight: 800; color: var(--text); }
+  .avatar { font-size: 26px; }
+  @media (max-width: 560px) {
+    .chat-online { padding: 6px 10px; font-size: 12px; }
+    .status small { display: none; }
+    .bar-btn { padding: 8px 12px; font-size: 13px; }
+    .composer .next { padding: 14px 18px; }
+  }
   .bar-btn.danger { color: var(--danger); }
   #messages { flex: 1; overflow-y: auto; padding: 16px 2px; display: flex; flex-direction: column; gap: 8px; min-height: 55dvh; }
   .msg { max-width: 82%; padding: 11px 15px; border-radius: 20px; line-height: 1.55; font-size: 16px; word-break: break-word; white-space: pre-wrap; animation: pop .18s ease-out; }
@@ -167,7 +176,7 @@
     </span>
     Strange&nbsp;<span class="grad">Talk</span>
   </div>
-  <div class="online"><span class="dot"></span><span id="onlineCount">online now: …</span></div>
+  <div class="online"><span class="dot"></span><span class="onlineCount">online now: …</span></div>
 </header>
 
 <main>
@@ -207,13 +216,14 @@
       <div class="avatar" id="partnerFlag">👤</div>
       <div class="status"><span id="chatStatus">Connected to a stranger</span>
         <small>Anonymous chat — messages are never stored</small></div>
+      <div class="online chat-online"><span class="dot"></span><span class="onlineCount">online now: …</span></div>
       <button class="bar-btn danger" id="reportBtn">Report</button>
       <button class="bar-btn" id="endBtn">End</button>
-      <button class="bar-btn next" id="nextBtn">Next ⏭</button>
     </div>
     <div id="messages"></div>
     <div id="typing"></div>
     <form class="composer" id="composer">
+      <button class="bar-btn next" id="nextBtn" type="button">Next</button>
       <input id="input" type="text" placeholder="Type your message…" maxlength="1000" autocomplete="off">
       <button id="send" type="submit">Send</button>
     </form>
@@ -234,7 +244,8 @@
   var sendBtn = document.getElementById('send');
   var typingEl = document.getElementById('typing');
   var statusEl = document.getElementById('chatStatus');
-  var onlineEl = document.getElementById('onlineCount');
+  var onlineEls = document.querySelectorAll('.onlineCount');
+  function setOnline(text) { onlineEls.forEach(function (el) { el.textContent = text; }); }
   var ws = null, connected = false, typingTimer = null, lastTypingSent = 0;
 
   function show(name) {
@@ -261,7 +272,7 @@
     ws.onmessage = function (ev) {
       var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
       if (m.t === 'online') {
-        onlineEl.textContent = 'online now: ' + m.n;
+        setOnline('online now: ' + m.n);
       } else if (m.t === 'searching') {
         show('searching');
       } else if (m.t === 'matched') {
@@ -301,7 +312,7 @@
     };
     ws.onclose = function () {
       connected = false;
-      onlineEl.textContent = 'connection lost… retrying';
+      setOnline('connection lost… retrying');
       setTimeout(connect, 2000);
     };
   }
