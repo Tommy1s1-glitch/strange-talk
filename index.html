@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strange Talk: Talk to Strangers in a Free Anonymous Chat</title>
+<meta name="description" content="One tap and you are matched with a random stranger for an anonymous, text-only chat. No names, no sign-up. Messages are relayed between the two of you and never stored.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #070812; --text: #f4f6ff; --muted: #9aa3c7;
+    --violet: #7c5cff; --pink: #ff5ca8; --amber: #ffb340; --cyan: #38e1ff;
+    --me: linear-gradient(135deg, #7c5cff, #ff5ca8);
+    --them: rgba(255,255,255,.08);
+    --danger: #ff5c6c; --ok: #2ee6a8;
+    --glass: rgba(255,255,255,.055);
+    --border: rgba(255,255,255,.12);
+  }
+  html, body { height: 100%; }
+  body {
+    font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg); color: var(--text);
+    display: flex; flex-direction: column; min-height: 100dvh;
+    overflow-x: hidden; position: relative;
+  }
+  /* animated aurora background */
+  .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+  .aurora i {
+    position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55;
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+  .aurora i:nth-child(1) { width: 55vw; height: 55vw; background: #4a2fd6; top: -18vw; left: -12vw; }
+  .aurora i:nth-child(2) { width: 46vw; height: 46vw; background: #b81d6e; top: 22vh; right: -16vw; animation-delay: -6s; }
+  .aurora i:nth-child(3) { width: 38vw; height: 38vw; background: #0b5e73; bottom: -16vw; left: 22vw; animation-delay: -11s; }
+  @keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(6vw, 4vh) scale(1.18); }
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 23px; font-weight: 900; letter-spacing: .2px; }
+  .logo .mark {
+    width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--violet), var(--pink));
+    box-shadow: 0 8px 24px rgba(255,92,168,.45);
+  }
+  .logo span.grad {
+    background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .online {
+    font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 7px;
+    background: var(--glass); border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 999px; backdrop-filter: blur(10px);
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 50% { opacity: .45; } }
+  main { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 780px; margin: 0 auto; padding: 10px 16px 18px; }
+  .screen { display: none; flex: 1; flex-direction: column; }
+  .screen.active { display: flex; }
+
+  /* Landing */
+  #landing { align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 24px 0 10px; }
+  .badge {
+    font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--cyan); background: rgba(56,225,255,.09);
+    border: 1px solid rgba(56,225,255,.35); padding: 7px 16px; border-radius: 999px;
+  }
+  #landing h1 { font-size: clamp(44px, 11vw, 76px); font-weight: 900; line-height: 1.04; letter-spacing: -1px; }
+  #landing h1 .grad {
+    background: linear-gradient(90deg, var(--amber), var(--pink), var(--violet));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  #landing p.lead { font-size: clamp(16px, 4vw, 20px); color: var(--muted); line-height: 1.7; max-width: 560px; }
+  /* floating chat preview */
+  .preview { display: flex; flex-direction: column; gap: 8px; width: min(420px, 92vw); }
+  .bubble {
+    max-width: 80%; padding: 11px 16px; border-radius: 20px; font-size: 15px; line-height: 1.5;
+    backdrop-filter: blur(10px); animation: floaty 4.5s ease-in-out infinite;
+  }
+  .bubble.them { align-self: flex-start; background: var(--them); border: 1px solid var(--border); border-bottom-left-radius: 6px; }
+  .bubble.me { align-self: flex-end; background: var(--me); border-bottom-right-radius: 6px; animation-delay: -2.2s; box-shadow: 0 10px 28px rgba(124,92,255,.4); }
+  @keyframes floaty { 50% { transform: translateY(-6px); } }
+  .big-btn {
+    background: linear-gradient(135deg, var(--violet), var(--pink));
+    color: #fff; border: 0; cursor: pointer; font-weight: 900;
+    font-size: 23px; padding: 19px 58px; border-radius: 999px;
+    box-shadow: 0 14px 38px rgba(255,92,168,.45); transition: transform .12s, box-shadow .12s;
+  }
+  .big-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 44px rgba(255,92,168,.55); }
+  .big-btn:active { transform: scale(.97); }
+  .features { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .feat {
+    background: var(--glass); border: 1px solid var(--border); border-radius: 999px;
+    padding: 9px 17px; font-size: 14px; color: var(--muted); backdrop-filter: blur(10px);
+  }
+  .feat b { color: var(--text); }
+  .rules { font-size: 13px; color: var(--muted); line-height: 1.8; max-width: 540px; }
+
+  /* Searching */
+  #searching { align-items: center; justify-content: center; text-align: center; gap: 20px; }
+  .radar {
+    width: 110px; height: 110px; border-radius: 50%; position: relative;
+    background: radial-gradient(circle, rgba(124,92,255,.35) 0%, rgba(124,92,255,.06) 65%, transparent 72%);
+    display: grid; place-items: center; font-size: 40px;
+  }
+  .radar::before, .radar::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    border: 2px solid rgba(255,92,168,.55); animation: ping 1.8s ease-out infinite;
+  }
+  .radar::after { animation-delay: .9s; }
+  @keyframes ping { from { transform: scale(.55); opacity: 1; } to { transform: scale(1.45); opacity: 0; } }
+  .ghost-btn {
+    background: var(--glass); color: var(--muted); border: 1px solid var(--border);
+    padding: 12px 36px; border-radius: 999px; font-size: 16px; cursor: pointer; backdrop-filter: blur(10px);
+  }
+
+  /* Chat */
+  #chat {
+    background: var(--glass); border: 1px solid var(--border); border-radius: 26px;
+    backdrop-filter: blur(16px); padding: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+  .chat-bar { display: flex; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .avatar {
+    width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 20px;
+    background: linear-gradient(135deg, var(--cyan), var(--violet)); flex: none;
+  }
+  .status { flex: 1; font-size: 15px; font-weight: 800; }
+  .status small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .bar-btn {
+    border: 1px solid var(--border); background: rgba(255,255,255,.05); color: var(--text);
+    padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .bar-btn.next { background: linear-gradient(135deg, var(--violet), var(--pink)); color: #fff; border: 0; box-shadow: 0 8px 22px rgba(255,92,168,.4); }
+  .bar-btn.danger { color: var(--danger); }
+  #messages { flex: 1; overflow-y: auto; padding: 16px 2px; display: flex; flex-direction: column; gap: 8px; min-height: 240px; }
+  .msg { max-width: 82%; padding: 11px 15px; border-radius: 20px; line-height: 1.55; font-size: 16px; word-break: break-word; white-space: pre-wrap; animation: pop .18s ease-out; }
+  @keyframes pop { from { transform: translateY(6px) scale(.97); opacity: 0; } }
+  .msg.me { background: var(--me); align-self: flex-end; border-bottom-right-radius: 6px; box-shadow: 0 8px 22px rgba(124,92,255,.35); }
+  .msg.them { background: var(--them); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 6px; }
+  .sys { align-self: center; color: var(--muted); font-size: 13px; background: rgba(255,255,255,.05); border: 1px solid var(--border); padding: 6px 14px; border-radius: 999px; text-align: center; }
+  #typing { height: 22px; font-size: 13px; color: var(--cyan); padding: 0 4px; }
+  .composer { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+  #input {
+    flex: 1; background: rgba(255,255,255,.06); border: 1px solid var(--border); color: var(--text);
+    border-radius: 999px; padding: 14px 18px; font-size: 16px; outline: none;
+  }
+  #input:focus { border-color: var(--pink); }
+  #send {
+    background: linear-gradient(135deg, var(--violet), var(--pink)); color: #fff;
+    border: 0; border-radius: 999px; padding: 0 28px; font-size: 16px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 8px 22px rgba(255,92,168,.4);
+  }
+  #send:disabled, #input:disabled { opacity: .45; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 14px; }
+</style>
+</head>
+<body>
+<div class="aurora"><i></i><i></i><i></i></div>
+<header>
+  <div class="logo">
+    <span class="mark">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H9l-5 4V5z" fill="#fff" opacity=".95"/><path d="M20 9a3 3 0 0 1 3 3v5l-4-3h-2a3 3 0 0 1-3-3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+    Strange&nbsp;<span class="grad">Talk</span>
+  </div>
+  <div class="online"><span class="dot"></span><span id="onlineCount">online now: …</span></div>
+</header>
+
+<main>
+  <!-- Landing -->
+  <section id="landing" class="screen active">
+    <div class="badge">Anonymous · Free · No sign-up</div>
+    <h1>Talk to someone <span class="grad">new</span>.</h1>
+    <p class="lead">One tap and you are matched with a random stranger for an
+      anonymous, text-only chat. No names, no sign-up. Messages are relayed
+      between the two of you and never stored.</p>
+    <div class="preview" aria-hidden="true">
+      <div class="bubble them">Hey stranger 👋 where are you from?</div>
+      <div class="bubble me">Somewhere far away… and you?</div>
+    </div>
+    <button class="big-btn" id="startBtn">Start Chatting</button>
+    <div class="features">
+      <div class="feat"><b>100% anonymous</b> — no account</div>
+      <div class="feat"><b>Text only</b> — no camera</div>
+      <div class="feat"><b>Free</b> — always</div>
+    </div>
+    <p class="rules">By tapping “Start Chatting” you confirm you are 18 or older
+      and agree to be respectful. Never share personal information with a
+      stranger. If someone bothers you, tap “Report” or “Next” right away.</p>
+  </section>
+
+  <!-- Searching -->
+  <section id="searching" class="screen">
+    <div class="radar">🛰️</div>
+    <h2>Looking for a stranger…</h2>
+    <p style="color:var(--muted)">Hang on a few seconds — you will connect as soon as someone joins.</p>
+    <button class="ghost-btn" id="cancelBtn">Cancel</button>
+  </section>
+
+  <!-- Chat -->
+  <section id="chat" class="screen">
+    <div class="chat-bar">
+      <div class="avatar">👤</div>
+      <div class="status"><span id="chatStatus">Connected to a stranger</span>
+        <small>Anonymous chat — messages are never stored</small></div>
+      <button class="bar-btn danger" id="reportBtn">Report</button>
+      <button class="bar-btn" id="endBtn">End</button>
+      <button class="bar-btn next" id="nextBtn">Next ⏭</button>
+    </div>
+    <div id="messages"></div>
+    <div id="typing"></div>
+    <form class="composer" id="composer">
+      <input id="input" type="text" placeholder="Type your message…" maxlength="1000" autocomplete="off">
+      <button id="send" type="submit">Send</button>
+    </form>
+  </section>
+</main>
+
+<footer>Strange Talk — free anonymous chat. Be kind, and never share personal information.</footer>
+
+<script>
+(function () {
+  var screens = {
+    landing: document.getElementById('landing'),
+    searching: document.getElementById('searching'),
+    chat: document.getElementById('chat')
+  };
+  var messagesEl = document.getElementById('messages');
+  var input = document.getElementById('input');
+  var sendBtn = document.getElementById('send');
+  var typingEl = document.getElementById('typing');
+  var statusEl = document.getElementById('chatStatus');
+  var onlineEl = document.getElementById('onlineCount');
+  var ws = null, connected = false, typingTimer = null, lastTypingSent = 0;
+
+  function show(name) {
+    for (var k in screens) screens[k].classList.toggle('active', k === name);
+  }
+  function sysMsg(text) {
+    var d = document.createElement('div');
+    d.className = 'sys'; d.textContent = text;
+    messagesEl.appendChild(d); scrollDown();
+  }
+  function addMsg(text, mine) {
+    var d = document.createElement('div');
+    d.className = 'msg ' + (mine ? 'me' : 'them');
+    d.textContent = text;
+    messagesEl.appendChild(d); scrollDown();
+  }
+  function scrollDown() { messagesEl.scrollTop = messagesEl.scrollHeight; }
+  function setComposer(on) { input.disabled = !on; sendBtn.disabled = !on; if (on) input.focus(); }
+
+  function connect() {
+    if (ws && ws.readyState <= 1) return;
+    var proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
+    ws = new WebSocket(proto + location.host);
+    ws.onmessage = function (ev) {
+      var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+      if (m.t === 'online') {
+        onlineEl.textContent = 'online now: ' + m.n;
+      } else if (m.t === 'searching') {
+        show('searching');
+      } else if (m.t === 'matched') {
+        connected = true;
+        messagesEl.innerHTML = '';
+        statusEl.textContent = 'Connected to a stranger';
+        show('chat'); setComposer(true);
+        sysMsg('You are connected to a stranger. Say hi 👋');
+      } else if (m.t === 'msg') {
+        typingEl.textContent = '';
+        addMsg(m.text, false);
+      } else if (m.t === 'typing') {
+        typingEl.textContent = 'Stranger is typing…';
+        clearTimeout(typingTimer);
+        typingTimer = setTimeout(function () { typingEl.textContent = ''; }, 2500);
+      } else if (m.t === 'partner_left') {
+        connected = false; setComposer(false);
+        statusEl.textContent = 'Stranger disconnected';
+        typingEl.textContent = '';
+        sysMsg('The stranger disconnected. Tap “Next” to talk to someone new.');
+      } else if (m.t === 'reported') {
+        connected = false; setComposer(false);
+        statusEl.textContent = 'Reported';
+        sysMsg('Thanks — reported and chat ended. Tap “Next” for a new stranger.');
+      } else if (m.t === 'slow_down') {
+        sysMsg('Slow down a little between messages 🙂');
+      }
+    };
+    ws.onclose = function () {
+      connected = false;
+      onlineEl.textContent = 'connection lost… retrying';
+      setTimeout(connect, 2000);
+    };
+  }
+  function send(obj) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); }
+  function findStranger() { connect(); var iv = setInterval(function () {
+    if (ws && ws.readyState === 1) { clearInterval(iv); send({ t: 'find' }); }
+  }, 100); show('searching'); }
+
+  document.getElementById('startBtn').onclick = findStranger;
+  document.getElementById('nextBtn').onclick = findStranger;
+  document.getElementById('cancelBtn').onclick = function () { send({ t: 'cancel' }); show('landing'); };
+  document.getElementById('endBtn').onclick = function () {
+    send({ t: 'leave' }); connected = false; show('landing');
+  };
+  document.getElementById('reportBtn').onclick = function () {
+    if (connected) send({ t: 'report' });
+  };
+  document.getElementById('composer').onsubmit = function (e) {
+    e.preventDefault();
+    var text = input.value.trim();
+    if (!text || !connected) return;
+    send({ t: 'msg', text: text });
+    addMsg(text, true);
+    input.value = '';
+  };
+  input.addEventListener('input', function () {
+    var now = Date.now();
+    if (connected && now - lastTypingSent > 1500) { lastTypingSent = now; send({ t: 'typing' }); }
+  });
+
+  connect();
+})();
+</script>
+</body>
+</html>

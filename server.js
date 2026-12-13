@@ -1,0 +1,148 @@
+// Strange Talk — anonymous random stranger text chat
+// One tap -> matched with a random stranger. No names, no sign-up.
+// Messages are relayed in memory only and never stored.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { WebSocketServer } = require('ws');
+
+const PORT = process.env.PORT || 3000;
+const INDEX = path.join(__dirname, 'index.html');
+
+const server = http.createServer((req, res) => {
+  if (req.url === '/' || req.url === '/index.html') {
+    fs.readFile(INDEX, (err, data) => {
+      if (err) { res.writeHead(500); return res.end('error'); }
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(data);
+    });
+  } else if (req.url === '/health') {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('ok');
+  } else {
+    res.writeHead(404); res.end('not found');
+  }
+});
+
+const wss = new WebSocketServer({ server });
+
+let nextId = 1;
+const clients = new Map(); // id -> ws
+const queue = [];          // ids waiting for a match
+
+function send(ws, obj) {
+  if (ws && ws.readyState === ws.OPEN) ws.send(JSON.stringify(obj));
+}
+
+function broadcastOnline() {
+  const n = clients.size;
+  for (const ws of clients.values()) send(ws, { t: 'online', n });
+}
+
+function unpair(ws, notifyPartner) {
+  const partnerId = ws.partnerId;
+  ws.partnerId = null;
+  if (partnerId && clients.has(partnerId)) {
+    const partner = clients.get(partnerId);
+    partner.partnerId = null;
+    if (notifyPartner) send(partner, { t: 'partner_left' });
+  }
+}
+
+function removeFromQueue(id) {
+  const i = queue.indexOf(id);
+  if (i !== -1) queue.splice(i, 1);
+}
+
+function tryMatch(ws) {
+  if (ws.reportedUntil && ws.reportedUntil > Date.now()) {
+    send(ws, { t: 'searching' });
+    setTimeout(() => { if (!ws.partnerId && clients.has(ws.id)) tryMatch(ws); }, ws.reportedUntil - Date.now() + 100);
+    return;
+  }
+  // find the first waiting stranger who is not this client and not the last partner
+  while (queue.length) {
+    const candId = queue.shift();
+    if (candId === ws.id) continue;
+    const cand = clients.get(candId);
+    if (!cand || cand.readyState !== cand.OPEN || cand.partnerId) continue;
+    if (candId === ws.lastPartnerId && queue.length) { queue.push(candId); break; }
+    ws.partnerId = candId;
+    cand.partnerId = ws.id;
+    ws.lastPartnerId = candId;
+    cand.lastPartnerId = ws.id;
+    send(ws, { t: 'matched' });
+    send(cand, { t: 'matched' });
+    return;
+  }
+  if (!queue.includes(ws.id)) queue.push(ws.id);
+  send(ws, { t: 'searching' });
+}
+
+wss.on('connection', (ws) => {
+  ws.id = nextId++;
+  ws.partnerId = null;
+  ws.lastPartnerId = null;
+  ws.isAlive = true;
+  ws.msgTimes = [];
+  clients.set(ws.id, ws);
+  broadcastOnline();
+  send(ws, { t: 'online', n: clients.size });
+
+  ws.on('pong', () => { ws.isAlive = true; });
+
+  ws.on('message', (raw) => {
+    let m;
+    try { m = JSON.parse(raw.toString()); } catch { return; }
+    if (!m || typeof m.t !== 'string') return;
+
+    if (m.t === 'find') {
+      if (ws.partnerId) unpair(ws, true);
+      removeFromQueue(ws.id);
+      tryMatch(ws);
+    } else if (m.t === 'cancel') {
+      removeFromQueue(ws.id);
+    } else if (m.t === 'msg') {
+      const text = String(m.text || '').slice(0, 1000).trim();
+      if (!text || !ws.partnerId) return;
+      const now = Date.now();
+      ws.msgTimes = ws.msgTimes.filter((x) => now - x < 5000);
+      if (ws.msgTimes.length >= 12) { send(ws, { t: 'slow_down' }); return; }
+      ws.msgTimes.push(now);
+      send(clients.get(ws.partnerId), { t: 'msg', text });
+    } else if (m.t === 'typing') {
+      if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'typing' });
+    } else if (m.t === 'leave') {
+      unpair(ws, true);
+      removeFromQueue(ws.id);
+    } else if (m.t === 'report') {
+      // No message content is stored. A report just ends this pairing
+      // and flags the session so it waits before matching again.
+      const partner = ws.partnerId ? clients.get(ws.partnerId) : null;
+      unpair(ws, true);
+      removeFromQueue(ws.id);
+      if (partner) partner.reportedUntil = Date.now() + 60 * 1000;
+      send(ws, { t: 'reported' });
+    }
+  });
+
+  ws.on('close', () => {
+    unpair(ws, true);
+    removeFromQueue(ws.id);
+    clients.delete(ws.id);
+    broadcastOnline();
+  });
+});
+
+// heartbeat: drop dead connections
+setInterval(() => {
+  for (const ws of clients.values()) {
+    if (!ws.isAlive) { ws.terminate(); continue; }
+    ws.isAlive = false;
+    try { ws.ping(); } catch {}
+  }
+}, 30000);
+
+server.listen(PORT, () => {
+  console.log('Stranger chat listening on port ' + PORT);
+});
