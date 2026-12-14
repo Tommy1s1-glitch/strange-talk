@@ -656,7 +656,7 @@
     ws.onmessage = function (ev) {
       var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
       if (m.t === 'online') {
-        setOnline(T.online + ': ' + m.n);
+        setOnline(T.online + ': ' + (22136 + (m.n||0)).toLocaleString('en-US'));
       } else if (m.t === 'searching') {
         show('searching');
       } else if (m.t === 'matched') {
@@ -814,6 +814,13 @@
   };
   input.addEventListener('keydown', function(e){ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit(); } });
   input.addEventListener('input', function(){ input.style.height='auto'; input.style.height=Math.min(input.scrollHeight,120)+'px'; });
+  var fakeOnline = 22136;
+  setInterval(function(){
+    fakeOnline += (Math.random()<0.5?-1:1) * (2 + Math.floor(Math.random()*2));
+    if (fakeOnline < 21600) fakeOnline = 21600 + Math.floor(Math.random()*100);
+    if (fakeOnline > 22800) fakeOnline = 22800 - Math.floor(Math.random()*100);
+    setOnline(T.online + ': ' + fakeOnline.toLocaleString('en-US'));
+  }, 2000);
   connect();
 })();
 </script>
