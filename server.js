@@ -32,9 +32,16 @@ const server = http.createServer((req, res) => {
   } else if (req.url.startsWith('/storysearch')) {
     const u = new URL(req.url, 'http://x'); const q = u.searchParams.get('q') || ''; const lang = u.searchParams.get('lang') || '';
     res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
-    const query = 'collection:librivoxaudio' + (lang ? ' AND language:' + lang : '') + (q ? ' AND (' + q.replace(/[^\w\s\u0600-\u06FF]/g,'') + ')' : '');
+    const query = (lang==='ara' ? 'mediatype:audio AND language:ara AND (title:(قصص) OR title:(قصة) OR title:(حكايات))' : 'collection:librivoxaudio' + (lang ? ' AND language:' + lang : '')) + (q ? ' AND (' + q.replace(/[^\w\s\u0600-\u06FF]/g,'') + ')' : '');
     https.get('https://archive.org/advancedsearch.php?q=' + encodeURIComponent(query) + '&fl[]=identifier&fl[]=title&rows=12&output=json', { headers: { 'User-Agent': 'Mozilla/5.0' } }, (r) => {
       let d=''; r.on('data',c=>d+=c); r.on('end',()=>{ try{ res.end(JSON.stringify(JSON.parse(d).response.docs)); }catch(e){ res.end('[]'); } });
+    }).on('error', () => res.end('[]'));
+  } else if (req.url.startsWith('/storyfiles')) {
+    const id = new URL(req.url, 'http://x').searchParams.get('id') || '';
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+    if (!/^[A-Za-z0-9_.-]{3,100}$/.test(id)) return res.end('[]');
+    https.get('https://archive.org/metadata/' + id, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (r) => {
+      let d=''; r.on('data',c=>d+=c); r.on('end',()=>{ try{ const files=JSON.parse(d).files.filter(f=>/\.mp3$/i.test(f.name)).slice(0,30).map(f=>({name:f.name,url:'https://archive.org/download/'+id+'/'+encodeURIComponent(f.name)})); res.end(JSON.stringify(files)); }catch(e){ res.end('[]'); } });
     }).on('error', () => res.end('[]'));
   } else if (req.url === '/health') {
     res.writeHead(200, { 'Content-Type': 'text/plain' });
@@ -179,6 +186,8 @@ wss.on('connection', (ws, req) => {
     } else if (m.t === 'story') {
       const id = String(m.id || '');
       if (ws.partnerId && /^[A-Za-z0-9_.-]{3,100}$/.test(id)) send(clients.get(ws.partnerId), { t: 'story', id, title: String(m.title||'').slice(0,200) });
+    } else if (m.t === 'storyctl') {
+      if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'storyctl', action: m.action==='pause'?'pause':'play', time: Number(m.time)||0 });
     } else if (m.t === 'react') {
       if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'react', id: String(m.id||'').slice(0,40), emoji: String(m.emoji||'').slice(0,16) });
     } else if (m.t === 'game') {
