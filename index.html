@@ -519,6 +519,7 @@ function poolPhysics(){var steps=0,pocketed=0;var iv=setInterval(function(){step
  drawPool();
  if(!moving||steps>600){clearInterval(iv);bgState.lastPocketed=pocketed;bgSend();renderGame();}},16);}
 document.getElementById('bgClose').onclick=function(){document.getElementById('boardGamesBox').style.display='none';};
+window.addEventListener('message',function(e){if(e.data&&e.data.t==='webnav'){try{send({t:'web',url:e.data.url,title:''})}catch(x){}}});
 </script>
 <div id="guessBox" style="display:none;position:fixed;top:70px;left:50%;transform:translateX(-50%);width:min(94vw,420px);z-index:54;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.4);padding:14px;text-align:center">
 <div style="display:flex;justify-content:space-between"><b>❓ لعبة خمن</b><button id="guessClose" type="button">✖</button></div>
