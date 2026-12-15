@@ -50,7 +50,7 @@ const server = http.createServer((req, res) => {
     const q = new URL(req.url, 'http://x').searchParams.get('q') || '';
     res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
     if (!q) return res.end('[]');
-    https.get('https://www.bing.com/search?q=' + encodeURIComponent(q), { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ar,en' } }, (r) => {
+    https.get('https://html.duckduckgo.com/html/?q=' + encodeURIComponent(q), { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ar,en' } }, (r) => {
       let d=''; r.on('data',c=>d+=c); r.on('end',()=>{ const out=[]; const re=/<h2[^>]*><a[^>]+href="(https?:[^"]+)"[^>]*>(.*?)<\/a>/g; let m; while((m=re.exec(d))&&out.length<10){ out.push({url:m[1],title:m[2].replace(/<[^>]+>/g,'')}); } res.end(JSON.stringify(out)); });
     }).on('error', () => res.end('[]'));
   } else if (req.url.startsWith('/proxy')) {
