@@ -50,6 +50,17 @@ const server = http.createServer((req, res) => {
     https.get('https://www.bing.com/search?q=' + encodeURIComponent(q), { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ar,en' } }, (r) => {
       let d=''; r.on('data',c=>d+=c); r.on('end',()=>{ const out=[]; const re=/<h2[^>]*><a[^>]+href="(https?:[^"]+)"[^>]*>(.*?)<\/a>/g; let m; while((m=re.exec(d))&&out.length<10){ out.push({url:m[1],title:m[2].replace(/<[^>]+>/g,'')}); } res.end(JSON.stringify(out)); });
     }).on('error', () => res.end('[]'));
+  } else if (req.url.startsWith('/proxy')) {
+    const target = new URL(req.url, 'http://x').searchParams.get('url') || '';
+    if (!/^https:\/\//.test(target)) { res.writeHead(400); return res.end('bad'); }
+    https.get(target, { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ar,en' } }, (r) => {
+      if (r.statusCode>=300 && r.statusCode<400 && r.headers.location) { res.writeHead(302,{Location:'/proxy?url='+encodeURIComponent(new URL(r.headers.location,target).href),'Access-Control-Allow-Origin':'*'}); return res.end(); }
+      let d=''; r.on('data',c=>d+=c); r.on('end',()=>{
+        const base=new URL(target).origin;
+        d=d.replace(/(href|src)="\/(?!\/)/g,'$1="'+base+'/').replace(/<script[\s\S]*?<\/script>/gi,'');
+        res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Access-Control-Allow-Origin':'*'}); res.end(d.slice(0,500000));
+      });
+    }).on('error',()=>{res.writeHead(502);res.end('تعذر فتح الموقع');});
   } else if (req.url === '/health') {
     res.writeHead(200, { 'Content-Type': 'text/plain' });
     res.end('ok');
