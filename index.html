@@ -519,7 +519,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
     <form class="composer" id="composer">
       
       <textarea id="input" rows="2" autocomplete="off"></textarea>
-      <button id="send" type="submit" data-i18n="send">Send</button>
+      <button id="send" type="submit" >↑</button>
       <button class="bar-btn next" id="nextBtn" type="button" data-i18n="next">Skip</button>
     </form>
   </section>
@@ -897,7 +897,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
     replyTo = null; document.getElementById('replyBar').classList.remove('open');
     input.value = '';
   };
-  input.addEventListener('input', function () { document.getElementById('voiceBtn').style.display=input.value?'none':'';
+  input.addEventListener('input', function () { document.getElementById('send').textContent=input.value.trim()?'↑':'🎤';
     var now = Date.now();
     if (connected && now - lastTypingSent > 1500) { lastTypingSent = now; send({ t: 'typing' }); }
   });
