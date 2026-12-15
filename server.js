@@ -85,13 +85,14 @@ const server = http.createServer((req, res) => {
       if (out.length < 3) {
         for (const wiki of ['ar','en']) {
           try {
-            const d = await get('https://'+wiki+'.wikipedia.org/w/api.php?action=opensearch&limit=8&namespace=0&format=json&search='+encodeURIComponent(q), 'ar,en');
+            const d = await get('https://'+wiki+'.wikipedia.org/w/api.php?action=opensearch&limit=8&namespace=0&format=json&search='+encodeURIComponent(q.replace(/فيلم|مشاهدة|اون لاين/g,'').trim()||q), 'ar,en');
             const j = JSON.parse(d);
             (j[1]||[]).forEach((t,i)=>{ if(j[3]&&j[3][i]&&!out.some(o=>o.url===j[3][i])) out.push({url:j[3][i],title:t+' - Wikipedia'}); });
           } catch(e) {}
           if (out.length >= 5) break;
         }
       }
+      if (/فيلم|مشاهدة|film|movie/i.test(q)) out.unshift({url:'https://www.youtube.com/results?search_query='+encodeURIComponent(q),title:'▶️ '+q+' - YouTube'});
       out = out.slice(0,10);
       if (out.length) global.__wsCache.set(q.toLowerCase(), {t:Date.now(), v:out});
       res.end(JSON.stringify(out));
