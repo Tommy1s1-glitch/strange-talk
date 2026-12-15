@@ -267,6 +267,10 @@ wss.on('connection', (ws, req) => {
     } else if (m.t === 'yt') {
       const id = String(m.id || '');
       if (ws.partnerId && /^[A-Za-z0-9_-]{11}$/.test(id)) send(clients.get(ws.partnerId), { t: 'yt', id });
+    } else if (m.t === 'ytsearch') {
+      if (ws.partnerId) send(clients.get(ws.partnerId), { t:'ytsearch', q:String(m.q||'').slice(0,200), results:Array.isArray(m.results)?m.results.slice(0,12).filter(v=>v&&/^[A-Za-z0-9_-]{11}$/.test(v.id)).map(v=>({id:v.id,title:String(v.title||'').slice(0,200)})):null });
+    } else if (m.t === 'ytstate') {
+      if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'ytstate', state: m.state===1?1:2 });
     } else if (m.t === 'story') {
       const id = String(m.id || '');
       if (ws.partnerId && /^[A-Za-z0-9_.-]{3,100}$/.test(id)) send(clients.get(ws.partnerId), { t: 'story', id, title: String(m.title||'').slice(0,200) });
