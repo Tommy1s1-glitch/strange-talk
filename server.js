@@ -235,7 +235,7 @@ wss.on('connection', (ws, req) => {
   ws.country = null;
   const fwd = (req.headers['x-forwarded-for'] || '').split(',')[0].trim();
   const ip = fwd || (req.socket && req.socket.remoteAddress) || '';
-  lookupCountry(ip.replace(/^::ffff:/, '')).then((c) => { ws.country = c; });
+  lookupCountry(ip.replace(/^::ffff:/, '')).then((c) => { ws.country = c; if (c && c.code) send(ws, { t: 'selfcountry', code: c.code }); });
   ws.partnerId = null;
   ws.lastPartnerId = null;
   ws.isAlive = true;
