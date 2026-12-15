@@ -104,12 +104,16 @@ const server = http.createServer((req, res) => {
       let d=''; r.on('data',c=>d+=c); r.on('end',()=>{
         const base=new URL(target).origin;
         d=d.replace(/(href|src)="\/(?!\/)/g,'$1="'+base+'/');
+        const inj='<script>(function(){var T='+JSON.stringify(target)+';function P(u){try{return "/proxy?url="+encodeURIComponent(new URL(u,T).href)}catch(e){return u}}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&!/^(javascript:|#|mailto:|tel:)/.test(a.getAttribute("href"))){e.preventDefault();location.href=P(a.href)}},true);document.addEventListener("submit",function(e){e.preventDefault();var f=e.target;var u=new URL(f.getAttribute("action")||T,T);new FormData(f).forEach(function(v,k){u.searchParams.set(k,v)});location.href=P(u.href)},true)})()<\/script>';
+        d=d.includes('</body>')?d.replace('</body>',inj+'</body>'):d+inj;
         res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Access-Control-Allow-Origin':'*'}); res.end(d.slice(0,500000));
       });
     }).on('error',()=>{res.writeHead(502);res.end('تعذر فتح الموقع');});
   } else if (req.url === '/health') {
     res.writeHead(200, { 'Content-Type': 'text/plain' });
     res.end('ok');
+  } else if (req.url.startsWith('/search')) {
+    res.writeHead(302,{Location:'/proxy?url='+encodeURIComponent('https://www.google.com'+req.url)}); res.end();
   } else {
     res.writeHead(404); res.end('not found');
   }
