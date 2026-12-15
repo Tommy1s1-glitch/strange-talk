@@ -346,6 +346,7 @@
 #chat #send{position:absolute;left:22px;bottom:21px;width:34px;height:34px;min-width:34px;padding:0 !important;border-radius:50%;z-index:3;display:grid;place-items:center;font-size:15px;line-height:1}
 #chat #send.rec{background:#ff5c6c !important;color:#fff;animation:pulse 1s infinite}
 @media (max-width:560px){#chat #send{left:22px;bottom:21px}}
+#send.rec{background:#ff3b30!important;color:#fff;animation:pulse 1s infinite}
 </style>
 <meta name="google-site-verification" content="sslGgWfQx2eBtI_llMuGt3GmAzjU6yfeBRoL5O3zcdY" /></head>
 <body>
@@ -529,7 +530,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
     <form class="composer" id="composer">
       
       <textarea dir="auto" id="input" rows="2" autocomplete="off"></textarea>
-      <button id="send" type="submit" aria-label="Voice or send">🎤</button>
+      <button id="send" type="submit" aria-label="Voice or send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button>
       <button class="bar-btn next" id="nextBtn" type="button" data-i18n="next">Skip</button>
     </form>
   </section>
@@ -905,9 +906,9 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
     send({ t: 'msg', text: text, id: id, reply: replyTo });
     addMsg(text, true, id, replyTo);
     replyTo = null; document.getElementById('replyBar').classList.remove('open');
-    input.value = ''; sendBtn.textContent='🎤';
+    input.value = ''; sendBtn.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>';
   };
-  input.addEventListener('input', function () { if(!(window.__recording)) document.getElementById('send').textContent=input.value.trim()?'↑':'🎤';
+  input.addEventListener('input', function () { if(!(window.__recording)) document.getElementById('send').innerHTML=input.value.trim()?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>';
     var now = Date.now();
     if (connected && now - lastTypingSent > 1500) { lastTypingSent = now; send({ t: 'typing' }); }
   });
@@ -1035,7 +1036,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
       chunks = []; recorder = new MediaRecorder(stream);
       recorder.ondataavailable = function(e){ if (e.data.size) chunks.push(e.data); };
       recorder.onstop = function(){
-        window.__recording=false; btn.classList.remove('rec'); btn.textContent = input.value.trim()?'↑':'🎤';
+        window.__recording=false; btn.classList.remove('rec'); btn.innerHTML = input.value.trim()?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>';
         stream.getTracks().forEach(function(t){t.stop();});
         var blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
         if (blob.size > 1000000) { sysMsg('🎤 الفويس طويل أوي، سجّل أقصر'); return; }
@@ -1045,7 +1046,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
       };
       recorder.start(); window.__recording=true; btn.classList.add('rec'); btn.textContent = '⏹️'; sysMsg('🎤 بتسجّل… اضغط ⏹️ للإرسال');
       setTimeout(function(){ if (recorder && recorder.state==='recording') recorder.stop(); }, 60000);
-    }).catch(function(){ window.__recording=false; btn.classList.remove('rec'); btn.textContent='🎤'; sysMsg('🎤 اسمح بالمايك من المتصفح عشان تسجّل فويس'); });
+    }).catch(function(){ window.__recording=false; btn.classList.remove('rec'); btn.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>'; sysMsg('🎤 اسمح بالمايك من المتصفح عشان تسجّل فويس'); });
   });
   input.addEventListener('keydown', function(e){ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); document.getElementById('composer').requestSubmit(); } });
   input.addEventListener('input', function(){ input.style.height='auto'; input.style.height=Math.min(input.scrollHeight,120)+'px'; });
