@@ -340,6 +340,12 @@
 #composer{background:#222;border-radius:999px}#send{background:#2f7cff;color:#fff;border-radius:50%}
 #input{padding-left:56px;padding-right:56px}
 #send{width:34px;height:34px;bottom:6px}
+/* v95 voice/send inner button: fully inside input, text never under it */
+#chat #composer{position:relative}
+#chat #input{padding:12px 16px 12px 52px !important;box-sizing:border-box}
+#chat #send{position:absolute;left:22px;bottom:21px;width:34px;height:34px;min-width:34px;padding:0 !important;border-radius:50%;z-index:3;display:grid;place-items:center;font-size:15px;line-height:1}
+#chat #send.rec{background:#ff5c6c !important;color:#fff;animation:pulse 1s infinite}
+@media (max-width:560px){#chat #send{left:22px;bottom:21px}}
 </style>
 <meta name="google-site-verification" content="sslGgWfQx2eBtI_llMuGt3GmAzjU6yfeBRoL5O3zcdY" /></head>
 <body>
@@ -523,7 +529,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
     <form class="composer" id="composer">
       
       <textarea dir="auto" id="input" rows="2" autocomplete="off"></textarea>
-      <button id="send" type="submit" >↑</button>
+      <button id="send" type="submit" aria-label="Voice or send">🎤</button>
       <button class="bar-btn next" id="nextBtn" type="button" data-i18n="next">Skip</button>
     </form>
   </section>
@@ -899,9 +905,9 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
     send({ t: 'msg', text: text, id: id, reply: replyTo });
     addMsg(text, true, id, replyTo);
     replyTo = null; document.getElementById('replyBar').classList.remove('open');
-    input.value = '';
+    input.value = ''; sendBtn.textContent='🎤';
   };
-  input.addEventListener('input', function () { document.getElementById('send').textContent=input.value.trim()?'↑':'🎤';
+  input.addEventListener('input', function () { if(!(window.__recording)) document.getElementById('send').textContent=input.value.trim()?'↑':'🎤';
     var now = Date.now();
     if (connected && now - lastTypingSent > 1500) { lastTypingSent = now; send({ t: 'typing' }); }
   });
@@ -1005,7 +1011,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
   document.getElementById('guessBtn').onclick=function(){newGuess(true);};
   document.getElementById('guessNew').onclick=function(){newGuess(true);};
   document.getElementById('guessClose').onclick=function(){document.getElementById('guessBox').style.display='none';};
-  document.getElementById('emojiBtn').onclick=function(){document.getElementById('emojiPicker').classList.toggle('open');};
+  var _eb=document.getElementById('emojiBtn'); if(_eb)_eb.onclick=function(){document.getElementById('emojiPicker').classList.toggle('open');};
   document.getElementById('gamesBtn').onclick = function(){
     document.getElementById('gamesPanel').classList.toggle('open');
     document.getElementById('emojiPicker').classList.remove('open');
@@ -1018,27 +1024,30 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
     var a = document.createElement('audio'); a.controls = true; a.src = data; d.appendChild(a); wrap.appendChild(d);
     messagesEl.appendChild(wrap); scrollDown();
   }
-  document.getElementById('send').addEventListener('click',function(e){if(!input.value.trim()){e.preventDefault();}}); document.getElementById('voiceBtn')&&(document.getElementById('voiceBtn').onclick = function(){
-    var btn = this;
+  sendBtn.addEventListener('click', function(e){
+    if (input.value.trim() && !(recorder && recorder.state==='recording')) return; // text: normal submit = send
+    e.preventDefault();
+    var btn = sendBtn;
     if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
-    if (!connected) return;
+    if (!connected) { sysMsg('🎤 استنى لما يتوصل شريك الأول'); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder==='undefined') { sysMsg('🎤 التسجيل مش متاح في المتصفح ده، جرّب Chrome'); return; }
     navigator.mediaDevices.getUserMedia({ audio:true }).then(function(stream){
       chunks = []; recorder = new MediaRecorder(stream);
       recorder.ondataavailable = function(e){ if (e.data.size) chunks.push(e.data); };
       recorder.onstop = function(){
-        btn.classList.remove('rec'); btn.textContent = '🎤';
+        window.__recording=false; btn.classList.remove('rec'); btn.textContent = input.value.trim()?'↑':'🎤';
         stream.getTracks().forEach(function(t){t.stop();});
         var blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
-        if (blob.size > 1000000) { sysMsg('🎤'); return; }
+        if (blob.size > 1000000) { sysMsg('🎤 الفويس طويل أوي، سجّل أقصر'); return; }
         var rd = new FileReader();
         rd.onload = function(){ var id='v'+Date.now(); send({t:'voice', data:rd.result, id:id}); addVoice(rd.result, true, id); };
         rd.readAsDataURL(blob);
       };
-      recorder.start(); btn.classList.add('rec'); btn.textContent = '⏹️';
+      recorder.start(); window.__recording=true; btn.classList.add('rec'); btn.textContent = '⏹️'; sysMsg('🎤 بتسجّل… اضغط ⏹️ للإرسال');
       setTimeout(function(){ if (recorder && recorder.state==='recording') recorder.stop(); }, 60000);
-    }).catch(function(){ sysMsg('🎤'); });
-  };
-  input.addEventListener('keydown', function(e){ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); form.requestSubmit(); } });
+    }).catch(function(){ window.__recording=false; btn.classList.remove('rec'); btn.textContent='🎤'; sysMsg('🎤 اسمح بالمايك من المتصفح عشان تسجّل فويس'); });
+  });
+  input.addEventListener('keydown', function(e){ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); document.getElementById('composer').requestSubmit(); } });
   input.addEventListener('input', function(){ input.style.height='auto'; input.style.height=Math.min(input.scrollHeight,120)+'px'; });
   var fakeOnline = 22136;
   setInterval(function(){
