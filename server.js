@@ -99,6 +99,19 @@ const server = http.createServer((req, res) => {
   } else if (req.url.startsWith('/proxy')) {
     const target = new URL(req.url, 'http://x').searchParams.get('url') || '';
     if (!/^https:\/\//.test(target)) { res.writeHead(400); return res.end('bad'); }
+    if (/google\.[a-z.]+\/search/.test(target)) {
+      const q = new URL(target).searchParams.get('q') || '';
+      https.get('https://www.bing.com/search?format=rss&q=' + encodeURIComponent(q), { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ar,en' } }, (r) => {
+        let d=''; r.on('data',c=>d+=c); r.on('end',()=>{
+          const out=[]; const re=/<item><title>(.*?)<\/title><link>(https?:.*?)<\/link><description>(.*?)<\/description>/g; let m;
+          while((m=re.exec(d))&&out.length<10) out.push(m);
+          const esc=x=>String(x).replace(/</g,'&lt;');
+          const html='<!doctype html><html dir="auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(q)+'</title><style>body{font-family:sans-serif;padding:16px}a{color:#1a0dab;font-size:18px;text-decoration:none}.r{margin:18px 0}.d{color:#444;font-size:14px}</style></head><body><h3>نتائج: '+esc(q)+'</h3>'+out.map(m=>'<div class="r"><a href="/proxy?url='+encodeURIComponent(m[2])+'">'+esc(m[1])+'</a><div class="d">'+esc(m[3])+'</div></div>').join('')+'</body></html>';
+          res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Access-Control-Allow-Origin':'*'}); res.end(html);
+        });
+      }).on('error',()=>{res.writeHead(502);res.end('تعذر البحث');});
+      return;
+    }
     https.get(target, { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ar,en' } }, (r) => {
       if (r.statusCode>=300 && r.statusCode<400 && r.headers.location) { res.writeHead(302,{Location:'/proxy?url='+encodeURIComponent(new URL(r.headers.location,target).href),'Access-Control-Allow-Origin':'*'}); return res.end(); }
       let d=''; r.on('data',c=>d+=c); r.on('end',()=>{
