@@ -405,7 +405,7 @@
       <div class="status"><small id="chatStatus"></small></div>
       <div class="chat-online-top"><span class="onlineCount">online now: …</span></div>
       <button class="bar-btn" id="gamesBtn">🎮</button><button class="bar-btn" id="ytBtn" title="YouTube" style="display:inline-flex;align-items:center;gap:5px"><svg width="22" height="16" viewBox="0 0 28 20"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><b>YouTube</b></button>
-      <button class="bar-btn" id="storyBtn">📚 قصص</button><button class="bar-btn" id="boardBtn">🎲 ألعاب</button><button class="bar-btn" id="inviteBtn">👥 دعوة أصدقاء</button><button class="bar-btn" id="guessBtn">❓ خمن</button><button class="bar-btn" id="googleBtn"><b><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></b></button>
+      <button class="bar-btn" id="storyBtn">📚 قصص</button><button class="bar-btn" id="boardBtn">🎲 ألعاب</button><button class="bar-btn" id="inviteBtn">👥 دعوة أصدقاء</button><button class="bar-btn" id="googleBtn"><b><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></b></button>
       
     </div>
     <div id="ytBox" style="display:none;position:fixed;top:70px;left:10px;width:min(92vw,420px);z-index:50;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px"><b>▶️ YouTube</b><span><button id="ytBig" type="button">⛶ تكبير</button> <button id="ytClose" type="button">✖</button></span></div><div style="display:flex;gap:6px;padding:0 10px 8px"><input id="ytQ" placeholder="ابحث في يوتيوب 🔍" style="flex:1;padding:8px;border-radius:10px;border:1px solid #ccc"><button id="ytSearchBtn" type="button">بحث</button></div><div id="ytResults" style="max-height:180px;overflow:auto;padding:0 10px"></div><div id="ytFrame" style="aspect-ratio:16/9;background:#000"></div></div><div id="storyBox" style="display:none;position:fixed;top:70px;right:10px;width:min(92vw,420px);z-index:51;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden">
@@ -1010,7 +1010,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
     sysMsg('🎯 الإجابة الصح: '+guessAnswer+' | اختيارك: '+guessMine+' | اختيار الشريك: '+guessPartner);
     updateGuessScore();}
   function updateGuessScore(){document.getElementById('guessScore').textContent='🔴 نقاطك: '+guessScore.a+' | 🔵 الشريك: '+guessScore.b;}
-  document.getElementById('guessBtn').onclick=function(){newGuess(true);};
+  var gb=document.getElementById('guessBtn'); if(gb) gb.onclick=function(){newGuess(true);};
   document.getElementById('guessNew').onclick=function(){newGuess(true);};
   document.getElementById('guessClose').onclick=function(){document.getElementById('guessBox').style.display='none';};
   var _eb=document.getElementById('emojiBtn'); if(_eb)_eb.onclick=function(){document.getElementById('emojiPicker').classList.toggle('open');};
