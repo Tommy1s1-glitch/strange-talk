@@ -190,7 +190,7 @@ wss.on('connection', (ws, req) => {
       if (/(https?:\/\/|www\.|[a-z0-9-]+\.(com|net|org|io|me|co|dev|app|site|online|xyz|info|biz|tv|gg|link|page|pages\.dev)\b|t\.me\/|wa\.me\/|bit\.ly|tinyurl)/i.test(text)) { send(ws, { t: 'link_blocked' }); return; }
       const now = Date.now();
       ws.msgTimes = ws.msgTimes.filter((x) => now - x < 5000);
-      if (ws.msgTimes.length >= 12) { send(ws, { t: 'slow_down' }); return; }
+      if (ws.msgTimes.length >= 60) { send(ws, { t: 'slow_down' }); return; }
       ws.msgTimes.push(now);
       send(clients.get(ws.partnerId), { t: 'msg', text, id: String(m.id||'').slice(0,40), reply: m.reply ? { id:String(m.reply.id||'').slice(0,40), text:String(m.reply.text||'').slice(0,200) } : null });
     } else if (m.t === 'voice') {
