@@ -275,6 +275,17 @@ wss.on('connection', (ws, req) => {
     } else if (m.t === 'web') {
       const url = String(m.url || '');
       if (ws.partnerId && /^https:\/\//.test(url)) send(clients.get(ws.partnerId), { t: 'web', url: url.slice(0,500), title: String(m.title||'').slice(0,200) });
+    } else if (m.t === 'websearch') {
+      // Shared Google-style search: same query + same result list on both sides,
+      // so either partner can pick a result and control the same search.
+      if (ws.partnerId) {
+        const results = Array.isArray(m.results) ? m.results.slice(0,10)
+          .filter((v) => v && /^https:\/\//.test(String(v.url||'')))
+          .map((v) => ({ url: String(v.url).slice(0,500), title: String(v.title||'').slice(0,200) })) : null;
+        send(clients.get(ws.partnerId), { t: 'websearch', q: String(m.q||'').slice(0,200), results });
+      }
+    } else if (m.t === 'webopen' || m.t === 'webclose') {
+      if (ws.partnerId) send(clients.get(ws.partnerId), { t: m.t });
     } else if (m.t === 'guess' || m.t === 'guessq') {
       if (ws.partnerId) send(clients.get(ws.partnerId), m);
     } else if (m.t === 'react') {
