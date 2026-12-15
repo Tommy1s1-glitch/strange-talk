@@ -494,7 +494,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
     <div id="replyBar"><span id="replyText"></span><button id="replyCancel" type="button">✖</button></div>
     <form class="composer" id="composer">
       <button id="voiceBtn" type="button" title="Voice">🎤</button>
-      <button id="send" type="submit" data-i18n="send">Send</button>
+      <button id="send" type="submit" data-i18n="send">Send</button><button id="emojiBtn" type="button" style="font-size:14px;padding:4px 7px;border-radius:10px">😊</button>
       <textarea id="input" rows="2" autocomplete="off"></textarea>
       <button class="bar-btn next" id="nextBtn" type="button" data-i18n="next">Skip</button>
     </form>
@@ -748,7 +748,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
     rb.onclick = function(){ replyTo = { id:id, text:text }; document.getElementById('replyText').textContent = '↩ ' + text; document.getElementById('replyBar').classList.add('open'); input.focus(); };
     var eb = document.createElement('button'); eb.textContent = '😊'; eb.title = 'React';
     eb.onclick = function(){ reactTarget = id; document.getElementById('emojiPicker').classList.toggle('open'); document.getElementById('gamesPanel').classList.remove('open'); };
-    act.appendChild(rb); act.appendChild(eb); wrap.appendChild(act);
+    /* reply/react removed */
     messagesEl.appendChild(wrap); scrollDown();
     return id;
   }
@@ -889,8 +889,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
   var grid = document.getElementById('emojiGrid');
   EMOJIS.forEach(function(e){
     var b = document.createElement('button'); b.textContent = e;
-    b.onclick = function(){
-      if (reactTarget) { showReaction(reactTarget, e); send({ t:'react', id:reactTarget, emoji:e }); }
+    b.onclick = function(){ input.value += e; input.focus();
       document.getElementById('emojiPicker').classList.remove('open');
     };
     grid.appendChild(b);
@@ -978,6 +977,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
   document.getElementById('guessBtn').onclick=function(){newGuess(true);};
   document.getElementById('guessNew').onclick=function(){newGuess(true);};
   document.getElementById('guessClose').onclick=function(){document.getElementById('guessBox').style.display='none';};
+  document.getElementById('emojiBtn').onclick=function(){document.getElementById('emojiPicker').classList.toggle('open');};
   document.getElementById('gamesBtn').onclick = function(){
     document.getElementById('gamesPanel').classList.toggle('open');
     document.getElementById('emojiPicker').classList.remove('open');
