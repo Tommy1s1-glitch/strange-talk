@@ -65,7 +65,17 @@ const server = http.createServer((req, res) => {
     (async () => {
       const arabic = /[\u0600-\u06FF]/.test(q);
       let out = [];
-      for (const lang of ['ar,en','ar-EG,ar;q=0.9,en;q=0.8','en-US,en;q=0.9']) {
+      try {
+        const bd = await get('https://www.bing.com/search?q=' + encodeURIComponent(q) + '&setlang=ar', 'ar-EG,ar;q=0.9');
+        const bre = /<h2><a[^>]+href="https:\/\/www\.bing\.com\/ck\/a\?[^"]*?&amp;u=a1([A-Za-z0-9+/=_-]+)[^"]*"[^>]*>(.*?)<\/a><\/h2>/g; let bm;
+        while ((bm = bre.exec(bd)) && out.length < 10) {
+          try { const url = Buffer.from(bm[1].replace(/-/g,'+').replace(/_/g,'/'), 'base64').toString('utf8');
+            const title = dec(bm[2].replace(/<[^>]+>/g,'')).trim();
+            if (/^https?:\/\//.test(url) && title && !out.some(o=>o.url===url)) out.push({url,title,desc:dec((bm[3]||'').replace(/<[^>]+>/g,'')).trim().slice(0,220)});
+          } catch(e) {}
+        }
+      } catch(e) {}
+      for (const lang of (out.length>=5?[]:['ar,en','ar-EG,ar;q=0.9,en;q=0.8','en-US,en;q=0.9'])) {
         const d = await get('https://www.bing.com/search?format=rss&q=' + encodeURIComponent(q), lang);
         const re=/<item><title>(.*?)<\/title><link>(https?:.*?)<\/link>/g; let m; const found=[];
         while((m=re.exec(d))&&found.length<10){
@@ -285,7 +295,7 @@ wss.on('connection', (ws, req) => {
       if (ws.partnerId) {
         const results = Array.isArray(m.results) ? m.results.slice(0,10)
           .filter((v) => v && /^https:\/\//.test(String(v.url||'')))
-          .map((v) => ({ url: String(v.url).slice(0,500), title: String(v.title||'').slice(0,200) })) : null;
+          .map((v) => ({ url: String(v.url).slice(0,500), title: String(v.title||'').slice(0,200), desc: String(v.desc||'').slice(0,220) })) : null;
         send(clients.get(ws.partnerId), { t: 'websearch', q: String(m.q||'').slice(0,200), results });
       }
     } else if (m.t === 'webopen' || m.t === 'webclose') {
