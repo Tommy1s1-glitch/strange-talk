@@ -67,7 +67,7 @@ const server = http.createServer((req, res) => {
       let out = [];
       try {
         const bd = await get('https://www.bing.com/search?q=' + encodeURIComponent(q) + '&setlang=ar', 'ar-EG,ar;q=0.9');
-        const bre = /<h2><a[^>]+href="https:\/\/www\.bing\.com\/ck\/a\?[^"]*?&amp;u=a1([A-Za-z0-9+/=_-]+)[^"]*"[^>]*>(.*?)<\/a><\/h2>/g; let bm;
+        const bre = /<h2><a[^>]+href="https:\/\/www\.bing\.com\/ck\/a\?[^"]*?&amp;u=a1([A-Za-z0-9+/=_-]+)[^"]*"[^>]*>(.*?)<\/a><\/h2>(?:[\s\S]{0,300}?<p[^>]*>([\s\S]*?)<\/p>)?/g; let bm;
         while ((bm = bre.exec(bd)) && out.length < 10) {
           try { const url = Buffer.from(bm[1].replace(/-/g,'+').replace(/_/g,'/'), 'base64').toString('utf8');
             const title = dec(bm[2].replace(/<[^>]+>/g,'')).trim();
