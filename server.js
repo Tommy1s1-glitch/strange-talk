@@ -47,12 +47,55 @@ const server = http.createServer((req, res) => {
       let d=''; r.on('data',c=>d+=c); r.on('end',()=>{ try{ const files=JSON.parse(d).files.filter(f=>/\.mp3$/i.test(f.name)).slice(0,30).map(f=>({name:f.name,url:'https://archive.org/download/'+id+'/'+encodeURIComponent(f.name)})); res.end(JSON.stringify(files)); }catch(e){ res.end('[]'); } });
     }).on('error', () => res.end('[]'));
   } else if (req.url.startsWith('/websearch')) {
-    const q = new URL(req.url, 'http://x').searchParams.get('q') || '';
+    const q = (new URL(req.url, 'http://x').searchParams.get('q') || '').trim();
     res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
     if (!q) return res.end('[]');
-    https.get('https://www.bing.com/search?format=rss&q=' + encodeURIComponent(q), { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ar,en' } }, (r) => {
-      let d=''; r.on('data',c=>d+=c); r.on('end',()=>{ const out=[]; const re=/<item><title>(.*?)<\/title><link>(https?:.*?)<\/link>/g; let m; while((m=re.exec(d))&&out.length<10){ out.push({url:m[2],title:m[1]}); } res.end(JSON.stringify(out)); });
-    }).on('error', () => res.end('[]'));
+    // Bing RSS is flaky for Arabic (often [] or junk) -> retry, filter junk,
+    // cache hits, and fall back to Wikipedia so search is never empty.
+    global.__wsCache = global.__wsCache || new Map();
+    const hit = global.__wsCache.get(q.toLowerCase());
+    if (hit && Date.now() - hit.t < 600000) return res.end(JSON.stringify(hit.v));
+    const dec = (x) => x.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+    const get = (url, lang) => new Promise((resolve) => {
+      const rq = https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': lang } }, (r) => {
+        let d=''; r.on('data',c=>d+=c); r.on('end',()=>resolve(d));
+      });
+      rq.on('error', () => resolve('')); rq.setTimeout(8000, () => { rq.destroy(); resolve(''); });
+    });
+    (async () => {
+      const arabic = /[\u0600-\u06FF]/.test(q);
+      let out = [];
+      for (const lang of ['ar,en','ar-EG,ar;q=0.9,en;q=0.8','en-US,en;q=0.9']) {
+        const d = await get('https://www.bing.com/search?format=rss&q=' + encodeURIComponent(q), lang);
+        const re=/<item><title>(.*?)<\/title><link>(https?:.*?)<\/link>/g; let m; const found=[];
+        while((m=re.exec(d))&&found.length<10){
+          const title=dec(m[1]).trim(), url=dec(m[2]).trim();
+          if (/^(Bing|Search - Microsoft Bing)$/i.test(title)) continue;
+          if (arabic && !/[\u0600-\u06FF]/.test(title) && !url.toLowerCase().includes(encodeURIComponent(q).toLowerCase())) continue;
+          found.push({url,title});
+        }
+        if (found.length) {
+          const norm=(x)=>x.toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/(.)\1+/g,'$1');
+          const toks=q.split(/\s+/).filter(t=>t.length>=3).map(norm);
+          const rel=found.filter(f=>toks.some(t=>norm(f.title+' '+decodeURIComponent(f.url)).includes(t)));
+          out = rel.length>=2 ? rel : (arabic && !rel.length ? [] : found);
+          if (out.length) break;
+        }
+      }
+      if (out.length < 3) {
+        for (const wiki of ['ar','en']) {
+          try {
+            const d = await get('https://'+wiki+'.wikipedia.org/w/api.php?action=opensearch&limit=8&namespace=0&format=json&search='+encodeURIComponent(q), 'ar,en');
+            const j = JSON.parse(d);
+            (j[1]||[]).forEach((t,i)=>{ if(j[3]&&j[3][i]&&!out.some(o=>o.url===j[3][i])) out.push({url:j[3][i],title:t+' - Wikipedia'}); });
+          } catch(e) {}
+          if (out.length >= 5) break;
+        }
+      }
+      out = out.slice(0,10);
+      if (out.length) global.__wsCache.set(q.toLowerCase(), {t:Date.now(), v:out});
+      res.end(JSON.stringify(out));
+    })();
   } else if (req.url.startsWith('/proxy')) {
     const target = new URL(req.url, 'http://x').searchParams.get('url') || '';
     if (!/^https:\/\//.test(target)) { res.writeHead(400); return res.end('bad'); }
