@@ -10,7 +10,10 @@ const { WebSocketServer } = require('ws');
 const PORT = process.env.PORT || 3000;
 const INDEX = path.join(__dirname, 'index.html');
 
+const refs={};
 const server = http.createServer((req, res) => {
+  if(req.url.startsWith('/ref?')){const to=new URL(req.url,'http://x').searchParams.get('to');if(to)refs[to]=(refs[to]||0)+1;res.setHeader('Access-Control-Allow-Origin','*');return res.end('ok');}
+  if(req.url.startsWith('/refcount')){const id=new URL(req.url,'http://x').searchParams.get('id');res.setHeader('Access-Control-Allow-Origin','*');res.setHeader('Content-Type','application/json');return res.end(JSON.stringify({count:refs[id]||0}));}
   if (req.url === '/' || req.url === '/index.html') {
     fs.readFile(INDEX, (err, data) => {
       if (err) { res.writeHead(500); return res.end('error'); }
