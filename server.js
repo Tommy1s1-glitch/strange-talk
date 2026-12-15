@@ -92,7 +92,12 @@ const server = http.createServer((req, res) => {
           if (out.length >= 5) break;
         }
       }
-      if (/فيلم|مشاهدة|film|movie/i.test(q)) out.unshift({url:'https://www.youtube.com/results?search_query='+encodeURIComponent(q),title:'▶️ '+q+' - YouTube'});
+      if (/فيلم|مشاهدة|film|movie/i.test(q)) {
+        const yd = await get('https://www.youtube.com/results?search_query=' + encodeURIComponent(q), 'ar,en');
+        const yre = /"videoId":"([A-Za-z0-9_-]{11})".*?"title":\{"runs":\[\{"text":"([^"]+)"/g; let ym; const yout=[]; const seen=new Set();
+        while ((ym=yre.exec(yd)) && yout.length<5) { if(!seen.has(ym[1])){seen.add(ym[1]); yout.push({url:'https://www.youtube-nocookie.com/embed/'+ym[1]+'?autoplay=1&rel=0',title:'▶️ '+ym[2]});} }
+        out = yout.concat(out);
+      }
       out = out.slice(0,10);
       if (out.length) global.__wsCache.set(q.toLowerCase(), {t:Date.now(), v:out});
       res.end(JSON.stringify(out));
