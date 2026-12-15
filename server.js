@@ -55,7 +55,7 @@ const server = http.createServer((req, res) => {
     global.__wsCache = global.__wsCache || new Map();
     const hit = global.__wsCache.get(q.toLowerCase());
     if (hit && Date.now() - hit.t < 600000) return res.end(JSON.stringify(hit.v));
-    const dec = (x) => x.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+    const dec = (x) => x.replace(/&#(\d+);/g,(m,n)=>String.fromCharCode(+n)).replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');
     const get = (url, lang) => new Promise((resolve) => {
       const rq = https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': lang } }, (r) => {
         let d=''; r.on('data',c=>d+=c); r.on('end',()=>resolve(d));
@@ -71,7 +71,7 @@ const server = http.createServer((req, res) => {
         while ((bm = bre.exec(bd)) && out.length < 10) {
           try { const url = Buffer.from(bm[1].replace(/-/g,'+').replace(/_/g,'/'), 'base64').toString('utf8');
             const title = dec(bm[2].replace(/<[^>]+>/g,'')).trim();
-            if (/^https?:\/\//.test(url) && title && !out.some(o=>o.url===url)) out.push({url,title,desc:dec((bm[3]||'').replace(/<[^>]+>/g,'')).trim().slice(0,220)});
+            if (/^https?:\/\//.test(url) && title && !out.some(o=>o.url===url)) out.push({url,title,desc:dec((bm[3]||'').replace(/<[^>]+>/g,'')).replace(/قراءة المزيد\s*$/,'').trim().slice(0,220)});
           } catch(e) {}
         }
       } catch(e) {}
