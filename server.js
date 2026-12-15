@@ -78,7 +78,7 @@ const server = http.createServer((req, res) => {
           const norm=(x)=>x.toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/(.)\1+/g,'$1');
           const toks=q.split(/\s+/).filter(t=>t.length>=3).map(norm);
           const rel=found.filter(f=>toks.some(t=>norm(f.title+' '+decodeURIComponent(f.url)).includes(t)));
-          out = rel.length>=2 ? rel : (arabic && !rel.length ? [] : found);
+          out = rel.length ? rel : found;
           if (out.length) break;
         }
       }
