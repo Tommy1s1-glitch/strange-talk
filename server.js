@@ -2,6 +2,7 @@
 // One tap -> matched with a random stranger. No names, no sign-up.
 // Messages are relayed in memory only and never stored.
 const http = require('http');
+const https = require('https');
 const fs = require('fs');
 const path = require('path');
 const { WebSocketServer } = require('ws');
@@ -16,6 +17,18 @@ const server = http.createServer((req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       res.end(data);
     });
+  } else if (req.url.startsWith('/ytsearch')) {
+    const q = new URL(req.url, 'http://x').searchParams.get('q') || '';
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+    if (!q) return res.end('[]');
+    https.get('https://www.youtube.com/results?search_query=' + encodeURIComponent(q), { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ar,en' } }, (r) => {
+      let d = ''; r.on('data', (c) => d += c); r.on('end', () => {
+        const out = []; const seen = new Set();
+        const re = /"videoId":"([A-Za-z0-9_-]{11})".*?"title":\{"runs":\[\{"text":"([^"]+)"/g; let m;
+        while ((m = re.exec(d)) && out.length < 12) { if (!seen.has(m[1])) { seen.add(m[1]); out.push({ id: m[1], title: m[2] }); } }
+        res.end(JSON.stringify(out));
+      });
+    }).on('error', () => res.end('[]'));
   } else if (req.url === '/health') {
     res.writeHead(200, { 'Content-Type': 'text/plain' });
     res.end('ok');
@@ -142,6 +155,7 @@ wss.on('connection', (ws, req) => {
     } else if (m.t === 'msg') {
       const text = String(m.text || '').slice(0, 1000).trim();
       if (!text || !ws.partnerId) return;
+      if (/(https?:\/\/|www\.|[a-z0-9-]+\.(com|net|org|io|me|co|dev|app|site|online|xyz|info|biz|tv|gg|link|page|pages\.dev)\b|t\.me\/|wa\.me\/|bit\.ly|tinyurl)/i.test(text)) { send(ws, { t: 'link_blocked' }); return; }
       const now = Date.now();
       ws.msgTimes = ws.msgTimes.filter((x) => now - x < 5000);
       if (ws.msgTimes.length >= 12) { send(ws, { t: 'slow_down' }); return; }
@@ -152,6 +166,9 @@ wss.on('connection', (ws, req) => {
       if (ws.partnerId && data.startsWith('data:audio/') && data.length < 1500000) {
         send(clients.get(ws.partnerId), { t: 'voice', data, id: String(m.id||'').slice(0,40) });
       }
+    } else if (m.t === 'yt') {
+      const id = String(m.id || '');
+      if (ws.partnerId && /^[A-Za-z0-9_-]{11}$/.test(id)) send(clients.get(ws.partnerId), { t: 'yt', id });
     } else if (m.t === 'react') {
       if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'react', id: String(m.id||'').slice(0,40), emoji: String(m.emoji||'').slice(0,16) });
     } else if (m.t === 'game') {
