@@ -323,7 +323,8 @@
 
   #chat #input{flex:1 1 auto;resize:none;line-height:1.45;max-height:120px;overflow-y:auto}
   @media (max-width:560px){ #chat #input{min-height:58px;font-size:16px} }
-.chat-bar .bar-btn{font-size:13px;padding:6px 9px;border-radius:12px;white-space:nowrap}.chat-bar{gap:6px;justify-content:center}
+.chat-bar .bar-btn{font-size:11px;padding:4px 7px;border-radius:10px;white-space:nowrap}#messages{flex:1;min-height:55vh}.chat-bar{padding:6px}.chat-bar{gap:6px;justify-content:center}
+.chat-bar .bar-btn{background:#fff;border:1px solid #e3d3ac;box-shadow:0 2px 6px rgba(0,0,0,.06);font-weight:700}.msg{border-radius:18px}
 </style>
 <meta name="google-site-verification" content="sslGgWfQx2eBtI_llMuGt3GmAzjU6yfeBRoL5O3zcdY" /></head>
 <body>
@@ -828,12 +829,20 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
           box.appendChild(b);});
       } else if (m.t === 'guess') {
         guessPartner=m.choice;document.getElementById('guessBox').style.display='block';sysMsg('✅ شريكك اختار');checkGuessReveal();
+      } else if (m.t === 'no_partner') {
+        connected = false; setComposer(false); typingEl.textContent = '';
+        statusEl.textContent = T.disconnected; sysMsg(T.disconnectedMsg);
       } else if (m.t === 'link_blocked') {
         sysMsg('🚫 ممنوع إرسال روابط في الشات');
       }
     };
     ws.onclose = function () {
       setOnline(T.connLost);
+      if (connected) {
+        connected = false; setComposer(false); typingEl.textContent = '';
+        statusEl.textContent = T.disconnected;
+        sysMsg('⚠️ انقطع الاتصال فانتهت المحادثة دي. دوس «تخطي» عشان تتكلم مع حد جديد.');
+      }
       setTimeout(connect, 1000);
     };
     ws.onopen = function(){ if(connected){} };
@@ -855,7 +864,9 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
   document.getElementById('composer').onsubmit = function (e) {
     e.preventDefault();
     var text = input.value.trim();
-    if (!text) return; if(!ws||ws.readyState!==1){connect(); sysMsg('⏳ جاري إعادة الاتصال… اضغط إرسال تاني'); return;}
+    if (!text) return;
+    if (!connected) { sysMsg(T.disconnectedMsg); return; }
+    if(!ws||ws.readyState!==1){connect(); sysMsg('⏳ جاري إعادة الاتصال… اضغط إرسال تاني'); return;}
     var id = 'm' + Date.now() + (++msgSeq);
     send({ t: 'msg', text: text, id: id, reply: replyTo });
     addMsg(text, true, id, replyTo);
@@ -1008,7 +1019,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
     if (fakeOnline > 22800) fakeOnline = 22800 - Math.floor(Math.random()*100);
     setOnline(T.online + ': ' + fakeOnline.toLocaleString('en-US'));
   }, 2000);
-  setInterval(function(){ if(ws&&ws.readyState===1) send({t:'typing'}); },25000);
+  setInterval(function(){ if(ws&&ws.readyState===1) send({t:'ping'}); },25000);
   connect();
 })();
 </script>

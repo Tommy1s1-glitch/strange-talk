@@ -184,9 +184,12 @@ wss.on('connection', (ws, req) => {
       tryMatch(ws);
     } else if (m.t === 'cancel') {
       removeFromQueue(ws.id);
+    } else if (m.t === 'ping') {
+      send(ws, { t: 'pong' });
     } else if (m.t === 'msg') {
       const text = String(m.text || '').slice(0, 1000).trim();
-      if (!text || !ws.partnerId) return;
+      if (!text) return;
+      if (!ws.partnerId) { send(ws, { t: 'no_partner' }); return; }
       if (/(https?:\/\/|www\.|[a-z0-9-]+\.(com|net|org|io|me|co|dev|app|site|online|xyz|info|biz|tv|gg|link|page|pages\.dev)\b|t\.me\/|wa\.me\/|bit\.ly|tinyurl)/i.test(text)) { send(ws, { t: 'link_blocked' }); return; }
       const now = Date.now();
       ws.msgTimes = ws.msgTimes.filter((x) => now - x < 5000);
