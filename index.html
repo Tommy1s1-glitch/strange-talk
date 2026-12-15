@@ -383,7 +383,7 @@
       <button class="bar-btn danger" id="reportBtn" data-i18n="report">Report</button>
       <button class="bar-btn" id="endBtn" data-i18n="end">End</button>
     </div>
-    <div id="ytBox" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px"><b>▶️ YouTube</b><button id="ytClose" type="button">✖</button></div><div style="display:flex;gap:6px;padding:0 10px 8px"><input id="ytQ" placeholder="ابحث في يوتيوب 🔍" style="flex:1;padding:8px;border-radius:10px;border:1px solid #ccc"><button id="ytSearchBtn" type="button">بحث</button></div><div id="ytResults" style="max-height:180px;overflow:auto;padding:0 10px"></div><div id="ytFrame" style="aspect-ratio:16/9;background:#000"></div></div><div id="messages"></div>
+    <div id="ytBox" style="display:none;position:fixed;top:70px;left:10px;width:min(92vw,420px);z-index:50;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px"><b>▶️ YouTube</b><span><button id="ytBig" type="button">⛶ تكبير</button> <button id="ytClose" type="button">✖</button></span></div><div style="display:flex;gap:6px;padding:0 10px 8px"><input id="ytQ" placeholder="ابحث في يوتيوب 🔍" style="flex:1;padding:8px;border-radius:10px;border:1px solid #ccc"><button id="ytSearchBtn" type="button">بحث</button></div><div id="ytResults" style="max-height:180px;overflow:auto;padding:0 10px"></div><div id="ytFrame" style="aspect-ratio:16/9;background:#000"></div></div><div id="messages"></div>
     <div id="typing"></div>
     <div id="replyBar"><span id="replyText"></span><button id="replyCancel" type="button">✖</button></div>
     <form class="composer" id="composer">
@@ -790,6 +790,11 @@
     gb.appendChild(b);
   });
   function showYT(id){ if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))return; document.getElementById('ytBox').style.display='block'; document.getElementById('ytFrame').innerHTML='<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="YouTube" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; }
+  (function(){ var box=document.getElementById('ytBox'),bar=box.firstElementChild,drag=null; bar.style.cursor='move'; bar.style.touchAction='none';
+  bar.addEventListener('pointerdown',function(e){ if(e.target.tagName==='BUTTON')return; drag={x:e.clientX-box.offsetLeft,y:e.clientY-box.offsetTop}; bar.setPointerCapture(e.pointerId); });
+  bar.addEventListener('pointermove',function(e){ if(!drag)return; box.style.left=Math.max(0,Math.min(innerWidth-box.offsetWidth,e.clientX-drag.x))+'px'; box.style.top=Math.max(0,Math.min(innerHeight-60,e.clientY-drag.y))+'px'; });
+  bar.addEventListener('pointerup',function(){drag=null;}); })();
+  document.getElementById('ytBig').onclick=function(){ var f=document.querySelector('#ytFrame iframe'); if(f&&f.requestFullscreen)f.requestFullscreen(); };
   document.getElementById('ytClose').onclick=function(){document.getElementById('ytBox').style.display='none';document.getElementById('ytFrame').innerHTML='';};
   document.getElementById('ytSearchBtn').onclick=function(){ var q=document.getElementById('ytQ').value.trim(); if(!q)return; var box=document.getElementById('ytResults'); box.innerHTML='جاري البحث…'; fetch('https://strangetalk.up.railway.app/ytsearch?q='+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(list){ box.innerHTML=''; if(!list.length){box.textContent='لا نتائج، جرب كلمة تانية أو الصق لينك';return;} list.forEach(function(v){ var b=document.createElement('button'); b.type='button'; b.style.cssText='display:block;width:100%;text-align:right;padding:8px;margin:4px 0;border-radius:10px'; b.textContent='▶️ '+v.title; b.onclick=function(){showYT(v.id); send({t:'yt',id:v.id});}; box.appendChild(b); }); }).catch(function(){box.textContent='البحث مش متاح دلوقتي، الصق لينك فيديو';}); };
   document.getElementById('ytBtn').onclick=function(){ document.getElementById('ytBox').style.display='block'; document.getElementById('ytQ').focus(); };
