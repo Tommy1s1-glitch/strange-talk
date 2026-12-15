@@ -380,14 +380,18 @@
         <small id="chatStatus"></small></div>
       <div class="chat-online-top"><span class="onlineCount">online now: …</span></div>
       <button class="bar-btn" id="gamesBtn">🎮</button><button class="bar-btn" id="ytBtn" title="YouTube" style="display:inline-flex;align-items:center;gap:5px"><svg width="22" height="16" viewBox="0 0 28 20"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><b>YouTube</b></button>
-      <button class="bar-btn" id="storyBtn">📚 قصص</button><button class="bar-btn danger" id="reportBtn" data-i18n="report">Report</button>
-      <button class="bar-btn" id="endBtn" data-i18n="end">End</button>
+      <button class="bar-btn" id="storyBtn">📚 قصص</button><button class="bar-btn" id="googleBtn"><b><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></b></button>
+      
     </div>
     <div id="ytBox" style="display:none;position:fixed;top:70px;left:10px;width:min(92vw,420px);z-index:50;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px"><b>▶️ YouTube</b><span><button id="ytBig" type="button">⛶ تكبير</button> <button id="ytClose" type="button">✖</button></span></div><div style="display:flex;gap:6px;padding:0 10px 8px"><input id="ytQ" placeholder="ابحث في يوتيوب 🔍" style="flex:1;padding:8px;border-radius:10px;border:1px solid #ccc"><button id="ytSearchBtn" type="button">بحث</button></div><div id="ytResults" style="max-height:180px;overflow:auto;padding:0 10px"></div><div id="ytFrame" style="aspect-ratio:16/9;background:#000"></div></div><div id="storyBox" style="display:none;position:fixed;top:70px;right:10px;width:min(92vw,420px);z-index:51;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden">
 <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;cursor:move"><b>📚 قصص عربي وأجنبي</b><button id="storyClose" type="button">✖</button></div>
 <div style="display:flex;gap:6px;padding:0 10px 8px"><select id="storyLang"><option value="ara">العربية</option><option value="eng">English</option><option value="fre">Français</option><option value="spa">Español</option><option value="ger">Deutsch</option><option value="rus">Русский</option><option value="tur">Türkçe</option><option value="">كل اللغات</option></select><input id="storyQ" placeholder="ابحث عن قصة 🔍" style="flex:1;padding:8px;border-radius:10px;border:1px solid #ccc"><button id="storySearchBtn" type="button">بحث</button></div>
 <div id="storyResults" style="max-height:180px;overflow:auto;padding:0 10px"></div>
-<div id="storyFrame"></div></div><div id="messages"></div>
+<div id="storyFrame"></div></div><div id="googleBox" style="display:none;position:fixed;top:70px;left:10px;width:min(94vw,460px);z-index:52;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;cursor:move"><b>🔍 بحث جوجل</b><span><button id="googleBig" type="button">⛶ تكبير</button> <button id="googleClose" type="button">✖</button></span></div>
+<div style="display:flex;gap:6px;padding:0 10px 8px"><input id="googleQ" placeholder="ابحث في جوجل 🔍" style="flex:1;padding:8px;border-radius:10px;border:1px solid #ccc"><button id="googleSearchBtn" type="button">بحث</button></div>
+<div id="googleResults" style="max-height:180px;overflow:auto;padding:0 10px"></div>
+<div id="googleFrame"></div></div><div id="messages"></div>
     <div id="typing"></div>
     <div id="replyBar"><span id="replyText"></span><button id="replyCancel" type="button">✖</button></div>
     <form class="composer" id="composer">
@@ -712,6 +716,8 @@
         showStory(m.id, m.title); sysMsg('📚 شريكك شغّل قصة، بتسمعوا مع بعض');
       } else if (m.t === 'storyctl') {
         if (storyAudio) { if (Math.abs(storyAudio.currentTime-(m.time||0))>2) storyAudio.currentTime=m.time||0; if (m.action==='play') storyAudio.play().catch(function(){}); else storyAudio.pause(); }
+      } else if (m.t === 'web') {
+        showWeb(m.url, m.title); sysMsg('🔍 شريكك عرض حاجة من البحث، بتتفرجوا مع بعض');
       } else if (m.t === 'link_blocked') {
         sysMsg('🚫 ممنوع إرسال روابط في الشات');
       }
@@ -730,10 +736,10 @@
   document.getElementById('startBtn').onclick = findStranger;
   document.getElementById('nextBtn').onclick = findStranger;
   document.getElementById('cancelBtn').onclick = function () { send({ t: 'cancel' }); show('landing'); };
-  document.getElementById('endBtn').onclick = function () {
+  var _e=document.getElementById('endBtn'); if(_e)_e.onclick = function () {
     send({ t: 'leave' }); connected = false; show('landing');
   };
-  document.getElementById('reportBtn').onclick = function () {
+  var _r=document.getElementById('reportBtn'); if(_r)_r.onclick = function () {
     if (connected) send({ t: 'report' });
   };
   document.getElementById('composer').onsubmit = function (e) {
@@ -815,6 +821,11 @@
   document.getElementById('storyClose').onclick=function(){document.getElementById('storyBox').style.display='none';document.getElementById('storyFrame').innerHTML='';};
   document.getElementById('storyBtn').onclick=function(){document.getElementById('storyBox').style.display='block';};
   document.getElementById('storySearchBtn').onclick=function(){ var q=document.getElementById('storyQ').value.trim(),lang=document.getElementById('storyLang').value,box=document.getElementById('storyResults'); box.innerHTML='جاري البحث…'; fetch('https://strangetalk.up.railway.app/storysearch?q='+encodeURIComponent(q)+'&lang='+lang).then(function(r){return r.json();}).then(function(list){ box.innerHTML=''; if(!list.length){box.textContent='لا نتائج، جرب لغة أو كلمة تانية';return;} list.forEach(function(v){ var b=document.createElement('button'); b.type='button'; b.style.cssText='display:block;width:100%;text-align:right;padding:8px;margin:4px 0;border-radius:10px'; b.textContent='📚 '+v.title; b.onclick=function(){showStory(v.identifier,v.title); send({t:'story',id:v.identifier,title:v.title});}; box.appendChild(b); }); }).catch(function(){box.textContent='البحث مش متاح دلوقتي';}); };
+  function showWeb(url,title){ document.getElementById('googleBox').style.display='block'; document.getElementById('googleFrame').innerHTML='<div style="padding:8px"><b>'+String(title||'').replace(/</g,'')+'</b><iframe id="googleIframe" width="100%" height="320" src="'+url.replace(/"/g,'')+'" frameborder="0" allowfullscreen></iframe></div>'; }
+  document.getElementById('googleClose').onclick=function(){document.getElementById('googleBox').style.display='none';document.getElementById('googleFrame').innerHTML='';};
+  document.getElementById('googleBig').onclick=function(){ var f=document.getElementById('googleIframe'); if(f&&f.requestFullscreen)f.requestFullscreen(); };
+  document.getElementById('googleBtn').onclick=function(){document.getElementById('googleBox').style.display='block';document.getElementById('googleQ').focus();};
+  document.getElementById('googleSearchBtn').onclick=function(){ var q=document.getElementById('googleQ').value.trim(),box=document.getElementById('googleResults'); if(!q)return; box.innerHTML='جاري البحث…'; fetch('https://strangetalk.up.railway.app/websearch?q='+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(list){ box.innerHTML=''; if(!list.length){box.textContent='لا نتائج';return;} list.forEach(function(v){ var b=document.createElement('button'); b.type='button'; b.style.cssText='display:block;width:100%;text-align:right;padding:8px;margin:4px 0;border-radius:10px'; b.textContent='🔍 '+v.title; b.onclick=function(){showWeb(v.url,v.title); send({t:'web',url:v.url,title:v.title});}; box.appendChild(b); }); }).catch(function(){box.textContent='البحث مش متاح دلوقتي';}); };
   document.getElementById('gamesBtn').onclick = function(){
     document.getElementById('gamesPanel').classList.toggle('open');
     document.getElementById('emojiPicker').classList.remove('open');

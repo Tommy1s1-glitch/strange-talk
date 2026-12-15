@@ -43,6 +43,13 @@ const server = http.createServer((req, res) => {
     https.get('https://archive.org/metadata/' + id, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (r) => {
       let d=''; r.on('data',c=>d+=c); r.on('end',()=>{ try{ const files=JSON.parse(d).files.filter(f=>/\.mp3$/i.test(f.name)).slice(0,30).map(f=>({name:f.name,url:'https://archive.org/download/'+id+'/'+encodeURIComponent(f.name)})); res.end(JSON.stringify(files)); }catch(e){ res.end('[]'); } });
     }).on('error', () => res.end('[]'));
+  } else if (req.url.startsWith('/websearch')) {
+    const q = new URL(req.url, 'http://x').searchParams.get('q') || '';
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+    if (!q) return res.end('[]');
+    https.get('https://www.bing.com/search?q=' + encodeURIComponent(q), { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ar,en' } }, (r) => {
+      let d=''; r.on('data',c=>d+=c); r.on('end',()=>{ const out=[]; const re=/<h2[^>]*><a[^>]+href="(https?:[^"]+)"[^>]*>(.*?)<\/a>/g; let m; while((m=re.exec(d))&&out.length<10){ out.push({url:m[1],title:m[2].replace(/<[^>]+>/g,'')}); } res.end(JSON.stringify(out)); });
+    }).on('error', () => res.end('[]'));
   } else if (req.url === '/health') {
     res.writeHead(200, { 'Content-Type': 'text/plain' });
     res.end('ok');
@@ -188,6 +195,9 @@ wss.on('connection', (ws, req) => {
       if (ws.partnerId && /^[A-Za-z0-9_.-]{3,100}$/.test(id)) send(clients.get(ws.partnerId), { t: 'story', id, title: String(m.title||'').slice(0,200) });
     } else if (m.t === 'storyctl') {
       if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'storyctl', action: m.action==='pause'?'pause':'play', time: Number(m.time)||0 });
+    } else if (m.t === 'web') {
+      const url = String(m.url || '');
+      if (ws.partnerId && /^https:\/\//.test(url)) send(clients.get(ws.partnerId), { t: 'web', url: url.slice(0,500), title: String(m.title||'').slice(0,200) });
     } else if (m.t === 'react') {
       if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'react', id: String(m.id||'').slice(0,40), emoji: String(m.emoji||'').slice(0,16) });
     } else if (m.t === 'game') {
