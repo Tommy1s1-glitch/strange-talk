@@ -198,6 +198,8 @@ wss.on('connection', (ws, req) => {
     } else if (m.t === 'web') {
       const url = String(m.url || '');
       if (ws.partnerId && /^https:\/\//.test(url)) send(clients.get(ws.partnerId), { t: 'web', url: url.slice(0,500), title: String(m.title||'').slice(0,200) });
+    } else if (m.t === 'guess' || m.t === 'guessq') {
+      if (ws.partnerId) send(clients.get(ws.partnerId), m);
     } else if (m.t === 'react') {
       if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'react', id: String(m.id||'').slice(0,40), emoji: String(m.emoji||'').slice(0,16) });
     } else if (m.t === 'game') {
