@@ -347,6 +347,8 @@
 #chat #send.rec{background:#ff5c6c !important;color:#fff;animation:pulse 1s infinite}
 @media (max-width:560px){#chat #send{left:22px;bottom:21px}}
 #send.rec{background:#ff3b30!important;color:#fff;animation:pulse 1s infinite}
+#chat #send{left:14px!important;bottom:14px!important}
+#chat #send{width:40px!important;height:40px!important;min-width:40px!important}
 </style>
 <meta name="google-site-verification" content="sslGgWfQx2eBtI_llMuGt3GmAzjU6yfeBRoL5O3zcdY" /></head>
 <body>
@@ -381,9 +383,7 @@
       <div class="feat" data-i18n-html="feat2"></div>
       <div class="feat" data-i18n-html="feat3"></div>
     </div>
-    <p class="rules" data-i18n="rules">By tapping “Start Chatting” you confirm you are 18 or older
-      and agree to be respectful. Never share personal information with a
-      stranger. If someone bothers you, tap “Report” or “Skip” right away.</p>
+    
   </section>
 
   <!-- Searching -->
@@ -538,7 +538,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
 <div class="picker" id="emojiPicker"><h3>😊</h3><div class="grid" id="emojiGrid"></div></div>
 <div class="picker" id="gamesPanel"><h3>🎮</h3><div class="game-btns" id="gameBtns"></div></div>
 
-<footer data-i18n="footer">Strange Talk — free anonymous chat. Be kind, and never share personal information.</footer>
+
 
 <script>
 (function () {
@@ -1044,7 +1044,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
         rd.onload = function(){ var id='v'+Date.now(); send({t:'voice', data:rd.result, id:id}); addVoice(rd.result, true, id); };
         rd.readAsDataURL(blob);
       };
-      recorder.start(); window.__recording=true; btn.classList.add('rec'); btn.textContent = '⏹️'; sysMsg('🎤 بتسجّل… اضغط ⏹️ للإرسال');
+      recorder.start(); window.__recording=true; btn.classList.add('rec'); btn.textContent = '⏹️'; 
       setTimeout(function(){ if (recorder && recorder.state==='recording') recorder.stop(); }, 60000);
     }).catch(function(){ window.__recording=false; btn.classList.remove('rec'); btn.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>'; sysMsg('🎤 اسمح بالمايك من المتصفح عشان تسجّل فويس'); });
   });
