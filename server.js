@@ -271,7 +271,7 @@ wss.on('connection', (ws, req) => {
       send(clients.get(ws.partnerId), { t: 'msg', text, id: String(m.id||'').slice(0,40), reply: m.reply ? { id:String(m.reply.id||'').slice(0,40), text:String(m.reply.text||'').slice(0,200) } : null });
     } else if (m.t === 'voice') {
       const data = String(m.data || '');
-      if (ws.partnerId && data.startsWith('data:audio/') && data.length < 1500000) {
+      if (ws.partnerId && data.startsWith('data:audio/') && data.length < 6000000) {
         send(clients.get(ws.partnerId), { t: 'voice', data, id: String(m.id||'').slice(0,40) });
       }
     } else if (m.t === 'yt') {
@@ -279,7 +279,7 @@ wss.on('connection', (ws, req) => {
       if (ws.partnerId && /^[A-Za-z0-9_-]{11}$/.test(id)) send(clients.get(ws.partnerId), { t: 'yt', id });
     } else if (m.t === 'ytsearch') {
       if (ws.partnerId) send(clients.get(ws.partnerId), { t:'ytsearch', q:String(m.q||'').slice(0,200), results:Array.isArray(m.results)?m.results.slice(0,12).filter(v=>v&&/^[A-Za-z0-9_-]{11}$/.test(v.id)).map(v=>({id:v.id,title:String(v.title||'').slice(0,200)})):null });
-    } else if (m.t === 'karaoke') { if (ws.partnerId && /^[A-Za-z0-9_-]{11}$/.test(m.id||'')) send(clients.get(ws.partnerId), {t:'karaoke',id:m.id,lyrics:String(m.lyrics||'').slice(0,20000),title:String(m.title||'').slice(0,200)}); } else if (m.t === 'ytstate') {
+    } else if (m.t === 'karaokeclose') { if (ws.partnerId) send(clients.get(ws.partnerId), {t:'karaokeclose'}); } else if (m.t === 'karaoke') { if (ws.partnerId && /^[A-Za-z0-9_-]{11}$/.test(m.id||'')) send(clients.get(ws.partnerId), {t:'karaoke',id:m.id,lyrics:String(m.lyrics||'').slice(0,20000),title:String(m.title||'').slice(0,200)}); } else if (m.t === 'ytstate') {
       if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'ytstate', state: m.state===1?1:2 });
     } else if (m.t === 'story') {
       const id = String(m.id || '');
