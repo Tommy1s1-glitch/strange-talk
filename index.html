@@ -336,6 +336,10 @@
 #composer{transition:all .25s}#input{transition:all .25s;border-radius:24px}#input:focus{flex:2!important}
 #input{background:#fff;border:1.5px solid #e3d3ac;border-radius:24px;padding:12px 16px}
 #composer{background:#222;border-radius:28px;padding:6px;gap:6px}#input{background:transparent;border:none;color:#fff}#send{border-radius:50%;width:40px;height:40px}
+#composer{position:relative}#send{position:absolute;inset-inline-start:8px;bottom:8px}
+#composer{background:#222;border-radius:999px}#send{background:#2f7cff;color:#fff;border-radius:50%}
+#input{padding-left:56px;padding-right:56px}
+#send{width:34px;height:34px;bottom:6px}
 </style>
 <meta name="google-site-verification" content="sslGgWfQx2eBtI_llMuGt3GmAzjU6yfeBRoL5O3zcdY" /></head>
 <body>
@@ -518,7 +522,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
     <div id="replyBar"><span id="replyText"></span><button id="replyCancel" type="button">✖</button></div>
     <form class="composer" id="composer">
       
-      <textarea id="input" rows="2" autocomplete="off"></textarea>
+      <textarea dir="auto" id="input" rows="2" autocomplete="off"></textarea>
       <button id="send" type="submit" >↑</button>
       <button class="bar-btn next" id="nextBtn" type="button" data-i18n="next">Skip</button>
     </form>
@@ -1014,7 +1018,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
     var a = document.createElement('audio'); a.controls = true; a.src = data; d.appendChild(a); wrap.appendChild(d);
     messagesEl.appendChild(wrap); scrollDown();
   }
-  document.getElementById('voiceBtn').onclick = function(){
+  document.getElementById('send').addEventListener('click',function(e){if(!input.value.trim()){e.preventDefault();}}); document.getElementById('voiceBtn')&&(document.getElementById('voiceBtn').onclick = function(){
     var btn = this;
     if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
     if (!connected) return;
