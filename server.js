@@ -214,7 +214,7 @@ wss.on('connection', (ws, req) => {
     } else if (m.t === 'react') {
       if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'react', id: String(m.id||'').slice(0,40), emoji: String(m.emoji||'').slice(0,16) });
     } else if (m.t === 'game') {
-      if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'game', text: String(m.text||'').slice(0,500) });
+      if (ws.partnerId) send(clients.get(ws.partnerId), m.game ? { t:'game', game:m.game, data:m.data } : { t:'game', text:String(m.text||'').slice(0,500) });
     } else if (m.t === 'typing') {
       if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'typing' });
     } else if (m.t === 'leave') {

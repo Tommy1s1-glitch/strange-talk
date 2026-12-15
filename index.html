@@ -323,6 +323,7 @@
 
   #chat #input{flex:1 1 auto;resize:none;line-height:1.45;max-height:120px;overflow-y:auto}
   @media (max-width:560px){ #chat #input{min-height:58px;font-size:16px} }
+.chat-bar .bar-btn{font-size:13px;padding:6px 9px;border-radius:12px;white-space:nowrap}.chat-bar{gap:6px;justify-content:center}
 </style>
 <meta name="google-site-verification" content="sslGgWfQx2eBtI_llMuGt3GmAzjU6yfeBRoL5O3zcdY" /></head>
 <body>
@@ -372,12 +373,12 @@
 
   <!-- Chat -->
   <section id="chat" class="screen">
-    <div class="chat-bar">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px 0"><span style="font-size:22px;font-weight:900;letter-spacing:.3px">Two Strangers</span><span class="onlineCount" style="font-size:12px;opacity:.75"></span></div>
+    <div class="chat-bar" style="flex-wrap:wrap">
       <span class="chat-logo-mark">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H9l-5 4V5z" fill="#3a2f1d"/><path d="M20 9a3 3 0 0 1 3 3v5l-4-3h-2a3 3 0 0 1-3-3" stroke="#3a2f1d" stroke-width="2" stroke-linecap="round"/></svg>
       </span>
-      <div class="status"><span class="chat-name">Two Strangers</span>
-        <small id="chatStatus"></small></div>
+      <div class="status"><small id="chatStatus"></small></div>
       <div class="chat-online-top"><span class="onlineCount">online now: …</span></div>
       <button class="bar-btn" id="gamesBtn">🎮</button><button class="bar-btn" id="ytBtn" title="YouTube" style="display:inline-flex;align-items:center;gap:5px"><svg width="22" height="16" viewBox="0 0 28 20"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><b>YouTube</b></button>
       <button class="bar-btn" id="storyBtn">📚 قصص</button><button class="bar-btn" id="boardBtn">🎲 ألعاب</button><button class="bar-btn" id="guessBtn">❓ خمن</button><button class="bar-btn" id="googleBtn"><b><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></b></button>
@@ -397,7 +398,7 @@
 <button type="button" onclick="startGame('ludo')">🎲 لودو</button>
 <button type="button" onclick="startGame('pool')">🎱 بلياردو</button>
 <button type="button" onclick="startGame('chess')">♟️ شطرنج</button>
-<button type="button" onclick="startGame('snake')">🪜🐍 السلم والثعبان</button>
+<button type="button" onclick="startGame('snake')">🪜🐍 السلم والثعبان</button><button type="button" onclick="startGame('bowling')">🎳 بولينج</button><button type="button" onclick="startGame('oldmaid')">🃏 الشايب</button>
 </div>
 <div id="bgArea" style="text-align:center"></div>
 </div>
@@ -407,21 +408,20 @@ function bgSend(){if(window.__send)window.__send({t:'game',game:bgGame,data:bgSt
 function startGame(g){bgGame=g;document.getElementById('boardGamesBox').style.display='block';myTurn=true;
  if(g==='ludo'||g==='snake'){bgState={a:0,b:0,turn:'a',dice:0};}
  if(g==='chess'){bgState={board:chessStart(),turn:'w',sel:null};}
- if(g==='pool'){bgState={balls:poolStart(),turn:'a',scoreA:0,scoreB:0};}
+ if(g==='pool'){bgState={balls:poolStart(),turn:'a',scoreA:0,scoreB:0};} if(g==='bowling'){bgState={pins:bowlingPins(),scoreA:0,scoreB:0,round:1};} if(g==='oldmaid'){var cards=['🂡 آس','🂢 اتنين','👴 الشايب'].sort(function(){return Math.random()-.5;});bgState={cards:cards,pickA:null,pickB:null,scoreA:0,scoreB:0};}
  bgSend();renderGame();}
 function chessStart(){var b=Array(64).fill('');var back=['r','n','b','q','k','b','n','r'];
  for(var i=0;i<8;i++){b[i]=back[i];b[8+i]='p';b[48+i]='P';b[56+i]=back[i].toUpperCase();}return b;}
-function poolStart(){var balls=[{x:80,y:130,vx:0,vy:0,c:'#fff',cue:1}];var cols=['#f00','#00f','#ff0','#f0f','#0a0','#000','#f80','#08f','#a0f','#0ff'];
- var n=0;for(var r=0;r<4;r++)for(var c=0;c<=r;c++){balls.push({x:280+r*18,y:130+(c-r/2)*18,vx:0,vy:0,c:cols[n++]});}return balls;}
+function poolStart(){var balls=[{x:80,y:130,vx:0,vy:0,c:'#fff',cue:1,n:0}];var cols=['#ffeb3b','#1565c0','#e53935','#6a1b9a','#fb8c00','#2e7d32','#8e24aa','#000','#ffeb3b','#1565c0','#e53935','#6a1b9a','#fb8c00','#2e7d32','#8e24aa'];var nums=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];var order=[1,9,2,8,10,3,11,4,12,5,13,6,14,7,15];var idx=0;for(var r=0;r<5;r++)for(var c=0;c<=r;c++){var num=order[idx++];balls.push({x:280+r*17,y:130+(c-r/2)*17,vx:0,vy:0,c:cols[num-1],n:num,stripe:num>8});}return balls;}
 var snakes={99:54,70:55,52:42,56:8,95:75,93:73,64:60,62:19,48:26,49:11,16:6};
 var ladders={2:38,7:14,8:31,15:34,21:42,28:84,36:44,51:67,71:91,80:100};
 function rollDice(){if(!myTurn)return;var d=1+Math.floor(Math.random()*6);bgState.dice=d;
- var p=bgState.turn;bgState[p]+=d;
+ var p='a';bgState[p]+=d;
  if(bgGame==='snake'){if(snakes[bgState[p]])bgState[p]=snakes[bgState[p]];if(ladders[bgState[p]])bgState[p]=ladders[bgState[p]];}
  if(bgState[p]>=100){bgState[p]=100;if(window.__sysMsg)window.__sysMsg(p==='a'?'🎉 كسبت!':'شريكك كسب');}
- bgState.turn=p==='a'?'b':'a';myTurn=false;bgSend();renderGame();}
+ bgState.turn='b';myTurn=false;bgSend();renderGame();}
 function renderGame(){var a=document.getElementById('bgArea');if(!bgState){a.innerHTML='اختر لعبة';return;}
- document.getElementById('bgTitle').textContent={ludo:'🎲 لودو',pool:'🎱 بلياردو',chess:'♟️ شطرنج',snake:'🪜🐍 السلم والثعبان'}[bgGame];
+ document.getElementById('bgTitle').textContent={ludo:'🎲 لودو',pool:'🎱 بلياردو',chess:'♟️ شطرنج',snake:'🪜🐍 السلم والثعبان',bowling:'🎳 بولينج',oldmaid:'🃏 الشايب'}[bgGame];
  if(bgGame==='ludo'||bgGame==='snake'){var cells='';
   for(var i=100;i>=1;i--){var bg=i%2?'#fff8e1':'#e3f2fd';var mark=(bgState.a===i?'🔴':'')+(bgState.b===i?'🔵':'')+(snakes[i]&&bgGame==='snake'?'🐍':'')+(ladders[i]&&bgGame==='snake'?'🪜':'');
    cells+='<div style="background:'+bg+';padding:3px;font-size:10px;border-radius:4px">'+i+mark+'</div>';}
@@ -429,17 +429,44 @@ function renderGame(){var a=document.getElementById('bgArea');if(!bgState){a.inn
  if(bgGame==='chess'){var pieces={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟',K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙'};var cells='';
   for(var i=0;i<64;i++){var dark=(Math.floor(i/8)+i)%2;cells+='<button type="button" onclick="chessClick('+i+')" style="height:42px;font-size:26px;background:'+(bgState.sel===i?'#ffd54f':dark?'#b58863':'#f0d9b5')+';border:0">'+(pieces[bgState.board[i]]||'')+'</button>';}
   a.innerHTML='<div>'+(myTurn?'دورك ♟️':'دور الشريك')+'</div><div style="display:grid;grid-template-columns:repeat(8,1fr)">'+cells+'</div>';}
- if(bgGame==='pool'){a.innerHTML='<div>🔴 نقاطك: '+bgState.scoreA+' | 🔵 الشريك: '+bgState.scoreB+'</div><canvas id="poolCanvas" width="400" height="260" style="width:100%;background:#0a6c03;border:12px solid #6d3b00;border-radius:14px;touch-action:none"></canvas><div>اسحب من الكرة البيضاء وسيب عشان تضرب 🎱</div>';
+ if(bgGame==='bowling'){a.innerHTML='<div>🔴 نقاطك: '+bgState.scoreA+' | 🔵 الشريك: '+bgState.scoreB+' | جولة '+bgState.round+'</div><canvas id="bowlCanvas" width="360" height="420" style="width:min(90vw,360px);background:linear-gradient(#d9a05b,#b97a35);border-radius:14px;touch-action:none"></canvas><div>حرّك الكرة يمين وشمال، واسحب لفوق بقوة عشان ترمي 🎳</div>';drawBowling();bowlTouch();}
+ if(bgGame==='oldmaid'){var reveal=bgState.pickA!==null&&bgState.pickB!==null;
+  a.innerHTML='<div>🔴 نقاطك: '+bgState.scoreA+' | 🔵 الشريك: '+bgState.scoreB+'</div><div>اختر بطاقة، اللي يختار الشايب 👴 يخسر!</div><div style="display:flex;gap:10px;justify-content:center;margin:12px">'+bgState.cards.map(function(card,i){return '<button type="button" onclick="pickOldMaid('+i+')" style="width:90px;height:130px;font-size:22px;border-radius:14px;background:'+(reveal?'#fff':'#7b1fa2')+';color:'+(reveal?'#000':'#fff')+'">'+(reveal?card:'🂠')+'</button>';}).join('')+'</div>'+(reveal?'<div>'+(bgState.cards[bgState.pickA].indexOf('الشايب')>=0?'😱 اخترت الشايب وخسرت!':'🎉 نجوت!')+'</div><button type="button" onclick="newOldMaid()">🔄 دور جديد</button>':'<div>مستني الطرفين يختاروا…</div>');}
+ if(bgGame==='pool'){a.innerHTML='<div>🔴 نقاطك: '+bgState.scoreA+' | 🔵 الشريك: '+bgState.scoreB+'</div><canvas id="poolCanvas" width="400" height="260" style="width:100%;background:#0a6c03;border:12px solid #6d3b00;border-radius:14px;touch-action:none"></canvas><div>صوّب بالسحب، خط التصويب والعصاية هيظهروا، وسيب عشان تضرب 🎱</div>';
   drawPool();poolTouch();}}
 function chessClick(i){if(!myTurn)return;var b=bgState.board;
  if(bgState.sel===null){if(b[i])bgState.sel=i;}
  else{if(bgState.sel!==i){b[i]=b[bgState.sel];b[bgState.sel]='';bgState.sel=null;myTurn=false;bgSend();}else bgState.sel=null;}
  renderGame();}
+function bowlingPins(){var pins=[];var n=0;for(var r=0;r<4;r++)for(var c=0;c<=r;c++){pins.push({x:180+(c-r/2)*36,y:60+r*34,down:false});}return pins;}
+function drawBowling(ball){var c=document.getElementById('bowlCanvas');if(!c)return;var x=c.getContext('2d');x.clearRect(0,0,360,420);
+ x.fillStyle='rgba(255,255,255,.25)';x.fillRect(150,0,60,420);
+ bgState.pins.forEach(function(p){if(p.down)return;x.fillStyle='#fff';x.beginPath();x.ellipse(p.x,p.y,11,16,0,0,7);x.fill();x.fillStyle='#e53935';x.fillRect(p.x-8,p.y-8,16,4);});
+ var b=ball||{x:180,y:380};x.fillStyle='#222';x.beginPath();x.arc(b.x,b.y,20,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(b.x-6,b.y-6,4,0,7);x.arc(b.x+6,b.y-6,4,0,7);x.arc(b.x,b.y+5,4,0,7);x.fill();}
+function bowlTouch(){var c=document.getElementById('bowlCanvas'),sx,sy;
+ c.onpointerdown=function(e){var r=c.getBoundingClientRect();sx=(e.clientX-r.left)*360/r.width;sy=(e.clientY-r.top)*420/r.height;};
+ c.onpointerup=function(e){if(!myTurn)return;var r=c.getBoundingClientRect();var ex=(e.clientX-r.left)*360/r.width,ey=(e.clientY-r.top)*420/r.height;
+  var vx=(ex-sx)/18,vy=(ey-sy)/18;if(vy>-2)vy=-8;myTurn=false;
+  var ball={x:180,y:380};var iv=setInterval(function(){ball.x+=vx;ball.y+=vy;
+   bgState.pins.forEach(function(p){if(!p.down&&Math.hypot(ball.x-p.x,ball.y-p.y)<28)p.down=true;});
+   drawBowling(ball);
+   if(ball.y<20){clearInterval(iv);var knocked=bgState.pins.filter(function(p){return p.down;}).length;
+    bgState.scoreA+=knocked;bgState.round++;bgState.pins=bowlingPins();bgSend();renderGame();
+    if(window.__sysMsg)window.__sysMsg('🎳 وقعت '+knocked+' من 10');}},16);};}
+function newOldMaid(){var cards=['🂡 آس','🂢 اتنين','👴 الشايب'].sort(function(){return Math.random()-.5;});
+ bgState.cards=cards;bgState.pickA=null;bgState.pickB=null;bgSend();renderGame();}
+function pickOldMaid(i){if(bgState.pickA!==null)return;bgState.pickA=i;
+ if(bgState.cards[i].indexOf('الشايب')>=0)bgState.scoreB++;else bgState.scoreA++;
+ bgSend();renderGame();}
 function drawPool(){var c=document.getElementById('poolCanvas');if(!c)return;var x=c.getContext('2d');x.clearRect(0,0,400,260);
  [[8,8],[200,8],[392,8],[8,252],[200,252],[392,252]].forEach(function(p){x.fillStyle='#000';x.beginPath();x.arc(p[0],p[1],13,0,7);x.fill();});
- bgState.balls.forEach(function(ball){x.fillStyle=ball.c;x.beginPath();x.arc(ball.x,ball.y,9,0,7);x.fill();x.strokeStyle='#333';x.stroke();});}
+ bgState.balls.forEach(function(ball){x.fillStyle=ball.stripe?'#fff':ball.c;x.beginPath();x.arc(ball.x,ball.y,9,0,7);x.fill();if(ball.stripe){x.fillStyle=ball.c;x.fillRect(ball.x-9,ball.y-4,18,8);}x.strokeStyle='#333';x.stroke();if(ball.n){x.fillStyle='#fff';x.beginPath();x.arc(ball.x,ball.y,5,0,7);x.fill();x.fillStyle='#000';x.font='bold 7px Arial';x.textAlign='center';x.fillText(ball.n,ball.x,ball.y+2.5);}});}
 function poolTouch(){var c=document.getElementById('poolCanvas'),sx,sy;
  c.onpointerdown=function(e){var r=c.getBoundingClientRect();sx=(e.clientX-r.left)*400/r.width;sy=(e.clientY-r.top)*260/r.height;};
+ c.onpointermove=function(e){if(sx===undefined)return;var r=c.getBoundingClientRect();var ex=(e.clientX-r.left)*400/r.width,ey=(e.clientY-r.top)*260/r.height;
+  drawPool();var x=c.getContext('2d');var cue=bgState.balls[0];var dx=sx-ex,dy=sy-ey;var len=Math.hypot(dx,dy)||1;
+  x.strokeStyle='rgba(255,255,255,.9)';x.setLineDash([6,6]);x.beginPath();x.moveTo(cue.x,cue.y);x.lineTo(cue.x+dx/len*160,cue.y+dy/len*160);x.stroke();x.setLineDash([]);
+  x.strokeStyle='#c68a3a';x.lineWidth=6;x.beginPath();x.moveTo(cue.x-dx/len*18,cue.y-dy/len*18);x.lineTo(cue.x-dx/len*120,cue.y-dy/len*120);x.stroke();x.lineWidth=1;};
  c.onpointerup=function(e){if(!myTurn)return;var r=c.getBoundingClientRect();var ex=(e.clientX-r.left)*400/r.width,ey=(e.clientY-r.top)*260/r.height;
   var cue=bgState.balls[0];cue.vx=(sx-ex)/6;cue.vy=(sy-ey)/6;myTurn=false;poolPhysics();};}
 function poolPhysics(){var steps=0;var iv=setInterval(function(){steps++;var moving=false;
@@ -711,7 +738,10 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
     }
     var d = document.createElement('div');
     d.className = 'msg ' + (mine ? 'me' : 'them'); d.textContent = text; wrap.appendChild(d);
-    if (!mine) { var tr = document.createElement('div'); tr.className = 'trans'; wrap.appendChild(tr); translateInto(tr, text); }
+    var tr = document.createElement('div'); tr.className = 'trans'; tr.style.display='none'; wrap.appendChild(tr);
+    var tb = document.createElement('button'); tb.textContent = '🌐 ترجمة'; tb.title='Translate'; tb.style.cssText='font-size:11px;padding:2px 8px;border-radius:10px;margin-top:2px';
+    tb.onclick=function(){ tr.style.display='block'; tr.textContent='🌐 جاري الترجمة…'; translateInto(tr, text); };
+    wrap.appendChild(tb);
     var act = document.createElement('div'); act.className = 'msg-actions';
     var rb = document.createElement('button'); rb.textContent = '↩'; rb.title = 'Reply';
     rb.onclick = function(){ replyTo = { id:id, text:text }; document.getElementById('replyText').textContent = '↩ ' + text; document.getElementById('replyBar').classList.add('open'); input.focus(); };
@@ -763,7 +793,7 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
         typingEl.textContent = ''; addVoice(m.data, false, m.id);
       } else if (m.t === 'react') {
         showReaction(m.id, m.emoji);
-      } else if (m.t === 'game') {
+      } else if (m.t === 'game' && !m.game) {
         sysMsg(m.text);
       } else if (m.t === 'typing') {
         typingEl.textContent = T.typing;
@@ -789,15 +819,15 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
       } else if (m.t === 'web') {
         showWeb(m.url, m.title); sysMsg('🔍 شريكك عرض حاجة من البحث، بتتفرجوا مع بعض');
       } else if (m.t === 'game') {
-        bgGame=m.game; bgState=m.data; myTurn=true; document.getElementById('boardGamesBox').style.display='block'; renderGame(); sysMsg('🎲 شريكك لعب، دورك دلوقتي');
+        bgGame=m.game; if(m.game==='oldmaid'&&bgState&&bgState.cards){bgState.pickB=m.data.pickA;bgState.scoreB=m.data.scoreA;bgState.scoreA=m.data.scoreB;}else if((m.game==='ludo'||m.game==='snake')&&m.data){bgState={a:m.data.b,b:m.data.a,turn:'a',dice:m.data.dice};}else{bgState=m.data;} myTurn=true; document.getElementById('boardGamesBox').style.display='block'; renderGame(); sysMsg('🎲 شريكك لعب، دورك دلوقتي');
       } else if (m.t === 'guessq') {
-        document.getElementById('guessBox').style.display='block';guessAnswer=m.answer;
+        document.getElementById('guessBox').style.display='block';guessAnswer=m.answer;guessMine=null;guessPartner=null;updateGuessScore();
         document.getElementById('guessQ').textContent=m.q;var box=document.getElementById('guessOpts');box.innerHTML='';
         m.opts.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;b.style.padding='12px';b.style.borderRadius='12px';
-          b.onclick=function(){if(o===guessAnswer){guessScore.b++;sysMsg('🎉 صح! نقطة ليك');}else{sysMsg('❌ غلط، الإجابة '+guessAnswer);}updateGuessScore();send({t:'guess',score:{a:guessScore.b,b:guessScore.a},answer:guessAnswer,correct:o===guessAnswer});};
+          b.onclick=function(){if(guessMine)return;guessMine=o;sysMsg('✅ اخترت، مستني الشريك يختار…');send({t:'guess',choice:o});checkGuessReveal();};
           box.appendChild(b);});
       } else if (m.t === 'guess') {
-        guessScore={a:m.score.b,b:m.score.a};updateGuessScore();sysMsg(m.correct?'🎉 شريكك جاوب صح وخد نقطة':'❌ شريكك جاوب غلط');
+        guessPartner=m.choice;document.getElementById('guessBox').style.display='block';sysMsg('✅ شريكك اختار');checkGuessReveal();
       } else if (m.t === 'link_blocked') {
         sysMsg('🚫 ممنوع إرسال روابط في الشات');
       }
@@ -919,16 +949,20 @@ document.getElementById('bgClose').onclick=function(){document.getElementById('b
   document.getElementById('googleBtn').onclick=function(){document.getElementById('googleBox').style.display='block';document.getElementById('googleQ').focus();};
   document.getElementById('googleSearchBtn').onclick=function(){ var q=document.getElementById('googleQ').value.trim(),box=document.getElementById('googleResults'); if(!q)return; box.innerHTML='جاري البحث…'; fetch('https://strangetalk.up.railway.app/websearch?q='+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(list){ box.innerHTML=''; if(!list.length){box.textContent='لا نتائج';return;} list.forEach(function(v){ var b=document.createElement('button'); b.type='button'; b.style.cssText='display:block;width:100%;text-align:right;padding:8px;margin:4px 0;border-radius:10px'; b.textContent='🔍 '+v.title; b.onclick=function(){showWeb(v.url,v.title); send({t:'web',url:v.url,title:v.title});}; box.appendChild(b); }); }).catch(function(){box.textContent='البحث مش متاح دلوقتي';}); };
   document.getElementById('boardBtn').onclick=function(){document.getElementById('boardGamesBox').style.display='block';};
-  var guessScore={a:0,b:0},guessAnswer=null;
+  var guessScore={a:0,b:0},guessAnswer=null,guessMine=null,guessPartner=null;
   var GUESS=[['أنا اخترت رقم من 1 لـ 10، خمنه!',['3','7','5','9']],['أنا اخترت لون، خمنه!',['أحمر 🔴','أزرق 🔵','أخضر 🟢','أصفر 🟡']],['أنا اخترت حيوان، خمنه!',['أسد 🦁','قطة 🐱','حصان 🐴','نسر 🦅']],['أنا اخترت فاكهة، خمنها!',['تفاح 🍎','موز 🍌','عنب 🍇','برتقال 🍊']],['أنا اخترت بلد، خمنها!',['مصر 🇪🇬','السعودية 🇸🇦','فرنسا 🇫🇷','اليابان 🇯🇵']],['أنا اخترت أكلة، خمنها!',['بيتزا 🍕','برجر 🍔','كشري 🍲','سوشي 🍣']],['أنا اخترت رقم من 20 لـ 30، خمنه!',['22','25','28','21']],['أنا اخترت رياضة، خمنها!',['كورة ⚽','سباحة 🏊','تنس 🎾','ملاكمة 🥊']],['أنا اخترت وسيلة مواصلات، خمنها!',['عربية 🚗','طيارة ✈️','قطار 🚆','مركب ⛵']],['أنا اخترت فصل من السنة، خمنه!',['صيف ☀️','شتا ❄️','ربيع 🌸','خريف 🍂']]];
   function newGuess(sendIt){var g=GUESS[Math.floor(Math.random()*GUESS.length)];var ans=g[1][Math.floor(Math.random()*g[1].length)];var opts3=[ans].concat(g[1].filter(function(o){return o!==ans;}).sort(function(){return Math.random()-.5;}).slice(0,2)).sort(function(){return Math.random()-.5;});g=[g[0],opts3];
-    guessAnswer=ans;document.getElementById('guessBox').style.display='block';
+    guessAnswer=ans;guessMine=null;guessPartner=null;document.getElementById('guessBox').style.display='block';
     document.getElementById('guessQ').textContent=g[0];
     var box=document.getElementById('guessOpts');box.innerHTML='';
     g[1].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;b.style.padding='12px';b.style.borderRadius='12px';
-      b.onclick=function(){if(o===guessAnswer){guessScore.a++;sysMsg('🎉 صح! الإجابة '+ans+' — نقطة ليك');}else{sysMsg('❌ غلط، الإجابة الصح '+ans);}updateGuessScore();send({t:'guess',score:guessScore,answer:ans,correct:o===guessAnswer});};
+      b.onclick=function(){if(guessMine)return;guessMine=o;sysMsg('✅ اخترت، مستني الشريك يختار…');send({t:'guess',choice:o});checkGuessReveal();};
       box.appendChild(b);});
-    if(sendIt)send({t:'guessq',q:g[0],opts:g[1],answer:ans});}
+    updateGuessScore();if(sendIt)send({t:'guessq',q:g[0],opts:g[1],answer:ans,score:guessScore});}
+  function checkGuessReveal(){if(!guessMine||!guessPartner)return;
+    if(guessMine===guessAnswer)guessScore.a++; if(guessPartner===guessAnswer)guessScore.b++;
+    sysMsg('🎯 الإجابة الصح: '+guessAnswer+' | اختيارك: '+guessMine+' | اختيار الشريك: '+guessPartner);
+    updateGuessScore();}
   function updateGuessScore(){document.getElementById('guessScore').textContent='🔴 نقاطك: '+guessScore.a+' | 🔵 الشريك: '+guessScore.b;}
   document.getElementById('guessBtn').onclick=function(){newGuess(true);};
   document.getElementById('guessNew').onclick=function(){newGuess(true);};
