@@ -50,7 +50,7 @@ const server = http.createServer((req, res) => {
     const q = new URL(req.url, 'http://x').searchParams.get('q') || '';
     res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
     if (!q) return res.end('[]');
-    https.get('https://html.duckduckgo.com/html/?q=' + encodeURIComponent(q), { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ar,en' } }, (r) => {
+    https.get('https://www.bing.com/search?format=rss&q=' + encodeURIComponent(q), { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'ar,en' } }, (r) => {
       let d=''; r.on('data',c=>d+=c); r.on('end',()=>{ const out=[]; const re=/<h2[^>]*><a[^>]+href="(https?:[^"]+)"[^>]*>(.*?)<\/a>/g; let m; while((m=re.exec(d))&&out.length<10){ out.push({url:m[1],title:m[2].replace(/<[^>]+>/g,'')}); } res.end(JSON.stringify(out)); });
     }).on('error', () => res.end('[]'));
   } else if (req.url.startsWith('/proxy')) {
@@ -60,7 +60,7 @@ const server = http.createServer((req, res) => {
       if (r.statusCode>=300 && r.statusCode<400 && r.headers.location) { res.writeHead(302,{Location:'/proxy?url='+encodeURIComponent(new URL(r.headers.location,target).href),'Access-Control-Allow-Origin':'*'}); return res.end(); }
       let d=''; r.on('data',c=>d+=c); r.on('end',()=>{
         const base=new URL(target).origin;
-        d=d.replace(/(href|src)="\/(?!\/)/g,'$1="'+base+'/').replace(/<script[\s\S]*?<\/script>/gi,'');
+        d=d.replace(/(href|src)="\/(?!\/)/g,'$1="'+base+'/');
         res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Access-Control-Allow-Origin':'*'}); res.end(d.slice(0,500000));
       });
     }).on('error',()=>{res.writeHead(502);res.end('تعذر فتح الموقع');});
