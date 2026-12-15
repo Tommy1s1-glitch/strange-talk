@@ -29,6 +29,13 @@ const server = http.createServer((req, res) => {
         res.end(JSON.stringify(out));
       });
     }).on('error', () => res.end('[]'));
+  } else if (req.url.startsWith('/storysearch')) {
+    const u = new URL(req.url, 'http://x'); const q = u.searchParams.get('q') || ''; const lang = u.searchParams.get('lang') || '';
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+    const query = 'collection:librivoxaudio' + (lang ? ' AND language:' + lang : '') + (q ? ' AND (' + q.replace(/[^\w\s\u0600-\u06FF]/g,'') + ')' : '');
+    https.get('https://archive.org/advancedsearch.php?q=' + encodeURIComponent(query) + '&fl[]=identifier&fl[]=title&rows=12&output=json', { headers: { 'User-Agent': 'Mozilla/5.0' } }, (r) => {
+      let d=''; r.on('data',c=>d+=c); r.on('end',()=>{ try{ res.end(JSON.stringify(JSON.parse(d).response.docs)); }catch(e){ res.end('[]'); } });
+    }).on('error', () => res.end('[]'));
   } else if (req.url === '/health') {
     res.writeHead(200, { 'Content-Type': 'text/plain' });
     res.end('ok');
@@ -169,6 +176,9 @@ wss.on('connection', (ws, req) => {
     } else if (m.t === 'yt') {
       const id = String(m.id || '');
       if (ws.partnerId && /^[A-Za-z0-9_-]{11}$/.test(id)) send(clients.get(ws.partnerId), { t: 'yt', id });
+    } else if (m.t === 'story') {
+      const id = String(m.id || '');
+      if (ws.partnerId && /^[A-Za-z0-9_.-]{3,100}$/.test(id)) send(clients.get(ws.partnerId), { t: 'story', id, title: String(m.title||'').slice(0,200) });
     } else if (m.t === 'react') {
       if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'react', id: String(m.id||'').slice(0,40), emoji: String(m.emoji||'').slice(0,16) });
     } else if (m.t === 'game') {
