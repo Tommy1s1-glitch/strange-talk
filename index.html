@@ -372,7 +372,16 @@
 @keyframes vipShine{from{text-shadow:0 0 6px currentColor;filter:brightness(1)}to{text-shadow:0 0 22px currentColor,0 0 42px #fff;filter:brightness(1.6)}}
 @keyframes vipColors{0%{color:#ffd60a}20%{color:#ff70a6}40%{color:#70d6ff}60%{color:#80ffdb}80%{color:#c77dff}100%{color:#ffd60a}}
 </style>
-<meta name="yandex-verification" content="376baea91a942ecf" /><meta name="google-site-verification" content="sslGgWfQx2eBtI_llMuGt3GmAzjU6yfeBRoL5O3zcdY" /></head>
+<meta name="yandex-verification" content="376baea91a942ecf" /><meta name="google-site-verification" content="sslGgWfQx2eBtI_llMuGt3GmAzjU6yfeBRoL5O3zcdY" /><style>
+[dir="rtl"] body,[dir="rtl"] input,[dir="rtl"] textarea{text-align:right}
+[dir="rtl"] input::placeholder,[dir="rtl"] textarea::placeholder{text-align:right}
+[dir="rtl"] .msg,[dir="rtl"] .sys{unicode-bidi:plaintext;text-align:right}
+[dir="rtl"] #ytResults button,[dir="rtl"] #karaokeResults button{text-align:right!important}
+[dir="rtl"] #featuresMenu{direction:rtl}
+[dir="rtl"] #messages{direction:rtl}
+[dir="rtl"] #input{direction:auto;unicode-bidi:plaintext}
+</style>
+</head>
 <body>
 <div class="aurora"><i></i><i></i><i></i></div>
 <header>
@@ -903,7 +912,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
         statusEl.textContent = T.disconnected;
         typingEl.textContent = '';
         sysMsg(T.disconnectedMsg); var rb=document.createElement('button');rb.textContent='🔁 إعادة الاتصال بنفس الشخص (لو وافق)';rb.style.cssText='display:block;margin:10px auto;padding:12px 18px;border-radius:99px;background:#ffe66d;color:#2b2118;font-weight:900;border:0;cursor:pointer';rb.onclick=function(){send({t:'rematch'});rb.textContent='⏳ مستني موافقته…';rb.disabled=true;};messagesEl.appendChild(rb);scrollDown();
-      } else if (m.t === 'rematch_request') { show('chat'); sysMsg('🔁 الطرف اللي فات عايز يرجع يكلمك'); var rb2=document.createElement('button');rb2.textContent='🔁 موافق، ارجع لنفس الشخص';rb2.style.cssText='display:block;margin:10px auto;padding:12px 18px;border-radius:99px;background:#ffe66d;color:#2b2118;font-weight:900;border:0;cursor:pointer';rb2.onclick=function(){send({t:'rematch'});rb2.disabled=true;rb2.textContent='⏳ بنرجع…';};messagesEl.appendChild(rb2);scrollDown(); } else if (m.t === 'rematch_waiting') { sysMsg('⏳ طلبك وصل، لو وافق هترجعوا لبعض'); } else if (m.t === 'rematch_vote') { sysMsg('🔁 الطرف التاني عايز يفضل معاك، دوس 🔁 في المميزات لو موافق'); } else if (m.t === 'rematch_confirmed') { sysMsg('✅ الطرفين وافقوا تفضلوا مع بعض'); } else if (m.t === 'reported') {
+      } else if (m.t === 'rematch_request') { show('chat'); sysMsg('🔁 الطرف اللي فات عايز يرجع يكلمك'); var rb2=document.createElement('button');rb2.textContent='🔁 موافق، ارجع لنفس الشخص';rb2.style.cssText='display:block;margin:10px auto;padding:12px 18px;border-radius:99px;background:#ffe66d;color:#2b2118;font-weight:900;border:0;cursor:pointer';rb2.onclick=function(){send({t:'rematch'});rb2.disabled=true;rb2.textContent='⏳ بنرجع…';};messagesEl.appendChild(rb2);scrollDown(); } else if (m.t === 'rematch_expired') { sysMsg('⌛ إعادة الاتصال بنفس الشخص ما عادتش متاحة، دوس بدء عشان تقابل حد جديد'); } else if (m.t === 'rematch_waiting') { sysMsg('⏳ طلبك وصل، لو وافق هترجعوا لبعض'); } else if (m.t === 'rematch_vote') { sysMsg('🔁 الطرف التاني عايز يفضل معاك، دوس 🔁 في المميزات لو موافق'); } else if (m.t === 'rematch_confirmed') { sysMsg('✅ الطرفين وافقوا تفضلوا مع بعض'); } else if (m.t === 'reported') {
         connected = false; setComposer(false);
         statusEl.textContent = T.reported;
         sysMsg(T.reportedMsg);

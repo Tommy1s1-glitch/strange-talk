@@ -215,21 +215,28 @@ function broadcastOnline() {
   for (const ws of clients.values()) send(ws, { t: 'online', n });
 }
 
-function unpair(ws, notifyPartner) {
+function unpair(ws, notifyPartner, allowRematch=true) {
   const partnerId = ws.partnerId;
-  ws.partnerId = null; ws.rematchVote=false;
+  ws.partnerId = null; ws.rematchVote=false; ws.rematchAsk=false;
   if (partnerId && clients.has(partnerId)) {
     const partner = clients.get(partnerId);
-    partner.partnerId = null; partner.rematchVote=false;
-    ws.rematchWith = partnerId; partner.rematchWith = ws.id;
-    ws.rematchUntil = partner.rematchUntil = Date.now()+60000;
+    partner.partnerId = null; partner.rematchVote=false; partner.rematchAsk=false;
+    if (allowRematch) {
+      ws.rematchWith = partnerId; partner.rematchWith = ws.id;
+      ws.rematchUntil = partner.rematchUntil = Date.now()+60000;
+    } else {
+      ws.rematchWith = partner.rematchWith = null;
+      ws.rematchUntil = partner.rematchUntil = 0;
+    }
     if (notifyPartner) send(partner, { t: 'partner_left' });
   }
 }
 function pairUp(a,b){
   removeFromQueue(a.id); removeFromQueue(b.id);
   a.partnerId=b.id; b.partnerId=a.id; a.lastPartnerId=b.id; b.lastPartnerId=a.id;
-  a.rematchWith=b.rematchWith=null; a.rematchAsk=b.rematchAsk=false;
+  a.rematchWith=b.rematchWith=null; a.rematchAsk=b.rematchAsk=false; a.rematchUntil=b.rematchUntil=0;
+  if (a.sessionToken) { const x=sessions.get(a.sessionToken); if(x) x.partnerId=b.id; }
+  if (b.sessionToken) { const x=sessions.get(b.sessionToken); if(x) x.partnerId=a.id; }
   send(a,{t:'matched',country:b.country||null,rematch:true});
   send(b,{t:'matched',country:a.country||null,rematch:true});
 }
@@ -245,17 +252,25 @@ function tryMatch(ws) {
     setTimeout(() => { if (!ws.partnerId && clients.has(ws.id)) tryMatch(ws); }, ws.reportedUntil - Date.now() + 100);
     return;
   }
-  // find the first waiting stranger who is not this client and not the last partner
-  while (queue.length) {
-    const candId = queue.shift();
+  // Find the first waiting stranger who is not this client. Inside the
+  // 60s rematch window the previous partner is never auto-matched again:
+  // getting back together then needs both sides to press rematch.
+  for (let i=0;i<queue.length;i++) {
+    const candId = queue[i];
     if (candId === ws.id) continue;
     const cand = clients.get(candId);
     if (!cand || cand.readyState !== cand.OPEN || cand.partnerId) continue;
-    if (candId === ws.lastPartnerId && queue.length) { queue.push(candId); break; }
+    if (candId === ws.lastPartnerId && ws.rematchWith === candId && ws.rematchUntil > Date.now()) {
+      const wait = ws.rematchUntil - Date.now() + 100;
+      setTimeout(() => { if (!ws.partnerId && clients.has(ws.id) && queue.includes(ws.id)) tryMatch(ws); }, wait);
+      continue;
+    }
+    queue.splice(i,1);
     ws.partnerId = candId;
     cand.partnerId = ws.id;
     ws.lastPartnerId = candId;
     cand.lastPartnerId = ws.id;
+    ws.rematchWith=cand.rematchWith=null; ws.rematchAsk=cand.rematchAsk=false; ws.rematchUntil=cand.rematchUntil=0;
     if (ws.sessionToken) { const a=sessions.get(ws.sessionToken); if(a) a.partnerId=candId; }
     if (cand.sessionToken) { const b=sessions.get(cand.sessionToken); if(b) b.partnerId=ws.id; }
     send(ws, { t: 'matched', country: cand.country || null });
@@ -310,6 +325,7 @@ wss.on('connection', (ws, req) => {
         }
       }
     } else if (m.t === 'find') {
+      ws.rematchAsk=false;
       if (ws.partnerId) unpair(ws, true);
       removeFromQueue(ws.id);
       tryMatch(ws);
@@ -370,10 +386,14 @@ wss.on('connection', (ws, req) => {
       if (ws.partnerId) { ws.rematchVote=true; const p=clients.get(ws.partnerId); send(p,{t:'rematch_vote'});
         if (p && p.rematchVote) { send(ws,{t:'rematch_confirmed'}); send(p,{t:'rematch_confirmed'}); }
       } else if (ws.rematchWith && ws.rematchUntil>Date.now()) {
-        ws.rematchAsk=true; const p=clients.get(ws.rematchWith);
-        if (p && p.rematchAsk && p.rematchWith===ws.id) { if(ws.partnerId)unpair(ws,true); if(p.partnerId)unpair(p,true); ws.rematchWith=p.id; p.rematchWith=ws.id; pairUp(ws,p); }
-        else { send(ws,{t:'rematch_waiting'}); if(p) send(p,{t:'rematch_request'}); }
-      }
+        const p=clients.get(ws.rematchWith);
+        if (!p || p.partnerId || p.rematchWith!==ws.id) { ws.rematchAsk=false; send(ws,{t:'rematch_expired'}); }
+        else {
+          ws.rematchAsk=true;
+          if (p.rematchAsk) pairUp(ws,p);
+          else { send(ws,{t:'rematch_waiting'}); send(p,{t:'rematch_request'}); }
+        }
+      } else { ws.rematchAsk=false; send(ws,{t:'rematch_expired'}); }
     } else if (m.t === 'leave') {
       unpair(ws, true);
       removeFromQueue(ws.id);
@@ -381,7 +401,7 @@ wss.on('connection', (ws, req) => {
       // No message content is stored. A report just ends this pairing
       // and flags the session so it waits before matching again.
       const partner = ws.partnerId ? clients.get(ws.partnerId) : null;
-      unpair(ws, true);
+      unpair(ws, true, false);
       removeFromQueue(ws.id);
       if (partner) partner.reportedUntil = Date.now() + 60 * 1000;
       send(ws, { t: 'reported' });
