@@ -17,7 +17,11 @@ let refs = {}, credited = {};
 try { const j = JSON.parse(fs.readFileSync(REFS_FILE, 'utf8')) || {};
   if (j.refs) { refs = j.refs; credited = j.credited || {}; } else refs = j;
 } catch {}
-function refCount(id){ return Array.isArray(refs[id]) ? refs[id].length : 0; }
+const KV='https://twostrangers-invites.cazacaza656.workers.dev';
+const kvCounts={};
+function refCount(id){ return Math.max(Array.isArray(refs[id])?refs[id].length:0, kvCounts[id]||0); }
+function kvFetch(id){ if(!id)return; https.get(KV+'/count?id='+encodeURIComponent(id),r=>{let d='';r.on('data',c=>d+=c);r.on('end',()=>{try{kvCounts[id]=JSON.parse(d).count||0;}catch{}});}).on('error',()=>{}); }
+function kvAdd(to,from){ const body=JSON.stringify({to,from,key:'ts-inv-2026-x7k9'}); const rq=https.request(KV+'/add',{method:'POST',headers:{'Content-Type':'application/json','Content-Length':Buffer.byteLength(body)}},r=>{let d='';r.on('data',c=>d+=c);r.on('end',()=>{try{kvCounts[to]=JSON.parse(d).count||kvCounts[to];}catch{}});}); rq.on('error',()=>{}); rq.end(body); }
 function vipTier(id){ const n = refCount(id); return n>=10 ? 'gold' : n>=5 ? 'silver' : n>=3 ? 'bronze' : null; }
 function saveRefs(){ try { fs.writeFileSync(REFS_FILE, JSON.stringify({refs, credited})); } catch {} }
 // An invite counts ONLY from a live socket that is actually matched in a chat,
@@ -29,7 +33,7 @@ function creditRef(ws, to){
   if (credited[from]) return false;
   if (!Array.isArray(refs[to])) refs[to] = [];
   if (refs[to].includes(from)) return false;
-  refs[to].push(from); credited[from] = to; saveRefs(); return true;
+  refs[to].push(from); credited[from] = to; saveRefs(); kvAdd(to,from); return true;
 }
 const server = http.createServer((req, res) => {
   if(req.url.startsWith('/ref?')){res.setHeader('Access-Control-Allow-Origin','*');return res.end('ok');} // legacy endpoint: counts nothing
@@ -287,7 +291,7 @@ wss.on('connection', (ws, req) => {
     if (!m || typeof m.t !== 'string') return;
 
     if (m.t === 'uid' && m.uid) {
-      ws.uid = String(m.uid).slice(0, 32);
+      ws.uid = String(m.uid).slice(0, 32); kvFetch(ws.uid);
     } else if (m.t === 'ref' && m.to) {
       creditRef(ws, String(m.to).slice(0, 32));
     } else if (m.t === 'session' && m.token) {
