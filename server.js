@@ -13,13 +13,26 @@ const INDEX = path.join(__dirname, 'index.html');
 // Invite tiers: inviter uid -> set of invitee uids who actually entered a chat.
 // Persisted to refs.json so counts survive a server restart (not a redeploy).
 const REFS_FILE = path.join(__dirname, 'refs.json');
-let refs = {};
-try { refs = JSON.parse(fs.readFileSync(REFS_FILE, 'utf8')) || {}; } catch {}
+let refs = {}, credited = {};
+try { const j = JSON.parse(fs.readFileSync(REFS_FILE, 'utf8')) || {};
+  if (j.refs) { refs = j.refs; credited = j.credited || {}; } else refs = j;
+} catch {}
 function refCount(id){ return Array.isArray(refs[id]) ? refs[id].length : 0; }
 function vipTier(id){ const n = refCount(id); return n>=10 ? 'gold' : n>=5 ? 'silver' : n>=3 ? 'bronze' : null; }
-function saveRefs(){ try { fs.writeFileSync(REFS_FILE, JSON.stringify(refs)); } catch {} }
+function saveRefs(){ try { fs.writeFileSync(REFS_FILE, JSON.stringify({refs, credited})); } catch {} }
+// An invite counts ONLY from a live socket that is actually matched in a chat,
+// once per invitee ever, never for oneself. Direct hits on /ref count nothing,
+// so gold cannot be minted by scripting the link with made-up ids.
+function creditRef(ws, to){
+  const from = ws.uid;
+  if (!to || !from || to === from || !ws.partnerId) return false;
+  if (credited[from]) return false;
+  if (!Array.isArray(refs[to])) refs[to] = [];
+  if (refs[to].includes(from)) return false;
+  refs[to].push(from); credited[from] = to; saveRefs(); return true;
+}
 const server = http.createServer((req, res) => {
-  if(req.url.startsWith('/ref?')){const p=new URL(req.url,'http://x').searchParams;const to=(p.get('to')||'').slice(0,32),from=(p.get('from')||'').slice(0,32);res.setHeader('Access-Control-Allow-Origin','*');if(to&&from&&to!==from){if(!Array.isArray(refs[to]))refs[to]=[];if(!refs[to].includes(from)){refs[to].push(from);saveRefs();}}return res.end('ok');}
+  if(req.url.startsWith('/ref?')){res.setHeader('Access-Control-Allow-Origin','*');return res.end('ok');} // legacy endpoint: counts nothing
   if(req.url.startsWith('/refcount')){const id=new URL(req.url,'http://x').searchParams.get('id');res.setHeader('Access-Control-Allow-Origin','*');res.setHeader('Content-Type','application/json');return res.end(JSON.stringify({count:refCount(id)}));}
   if (req.url === '/' || req.url === '/index.html') {
     fs.readFile(INDEX, (err, data) => {
@@ -266,6 +279,8 @@ wss.on('connection', (ws, req) => {
 
     if (m.t === 'uid' && m.uid) {
       ws.uid = String(m.uid).slice(0, 32);
+    } else if (m.t === 'ref' && m.to) {
+      creditRef(ws, String(m.to).slice(0, 32));
     } else if (m.t === 'session' && m.token) {
       ws.sessionToken = String(m.token).slice(0,64);
       let sess = sessions.get(ws.sessionToken);
