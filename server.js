@@ -275,7 +275,7 @@ function tryMatch(ws) {
     if (cand.sessionToken) { const b=sessions.get(cand.sessionToken); if(b) b.partnerId=ws.id; }
     send(ws, { t: 'matched', country: cand.country || null });
     send(cand, { t: 'matched', country: ws.country || null });
-    const tierWs = vipTier(ws.uid), tierCand = vipTier(cand.uid);
+    const tierWs = ws.owner ? 'owner' : vipTier(ws.uid), tierCand = cand.owner ? 'owner' : vipTier(cand.uid);
     if (tierWs) { send(ws, { t: 'vip', tier: tierWs, country: ws.country || null }); send(cand, { t: 'vip', tier: tierWs, country: ws.country || null }); }
     if (tierCand) { send(cand, { t: 'vip', tier: tierCand, country: cand.country || null }); send(ws, { t: 'vip', tier: tierCand, country: cand.country || null }); }
     return;
@@ -306,7 +306,7 @@ wss.on('connection', (ws, req) => {
     if (!m || typeof m.t !== 'string') return;
 
     if (m.t === 'uid' && m.uid) {
-      ws.uid = String(m.uid).slice(0, 32); kvFetch(ws.uid);
+      ws.uid = String(m.uid).slice(0, 32); kvFetch(ws.uid); ws.owner = !!m.owner && require('crypto').createHash('sha256').update(String(m.owner)).digest('hex') === '09bf1eead289934248d69d7b60b2208be309687d47a9dd2297d7cef7e7bc03e4';
     } else if (m.t === 'ref' && m.to) {
       creditRef(ws, String(m.to).slice(0, 32));
     } else if (m.t === 'session' && m.token) {
@@ -353,7 +353,7 @@ wss.on('connection', (ws, req) => {
       if (ws.partnerId && /^[A-Za-z0-9_-]{11}$/.test(id)) send(clients.get(ws.partnerId), { t: 'yt', id });
     } else if (m.t === 'ytsearch') {
       if (ws.partnerId) send(clients.get(ws.partnerId), { t:'ytsearch', q:String(m.q||'').slice(0,200), results:Array.isArray(m.results)?m.results.slice(0,12).filter(v=>v&&/^[A-Za-z0-9_-]{11}$/.test(v.id)).map(v=>({id:v.id,title:String(v.title||'').slice(0,200)})):null });
-    } else if (m.t === 'karaokeclose') { if (ws.partnerId) send(clients.get(ws.partnerId), {t:'karaokeclose'}); } else if (m.t === 'karaoke') { if (ws.partnerId && /^[A-Za-z0-9_-]{11}$/.test(m.id||'')) send(clients.get(ws.partnerId), {t:'karaoke',id:m.id,lyrics:String(m.lyrics||'').slice(0,20000),title:String(m.title||'').slice(0,200)}); } else if (['rtc','draw','gift'].includes(m.t)) { if(ws.partnerId) send(clients.get(ws.partnerId),m); } else if (m.t === 'ytmove') { if(ws.partnerId) send(clients.get(ws.partnerId),{t:'ytmove',x:+m.x||0,y:+m.y||0,w:+m.w||0}); } else if (m.t === 'ytstate') {
+    } else if (m.t === 'karaokeclose') { if (ws.partnerId) send(clients.get(ws.partnerId), {t:'karaokeclose'}); } else if (m.t === 'karaoke') { if (ws.partnerId && /^[A-Za-z0-9_-]{11}$/.test(m.id||'')) send(clients.get(ws.partnerId), {t:'karaoke',id:m.id,lyrics:String(m.lyrics||'').slice(0,20000),title:String(m.title||'').slice(0,200)}); } else if (['rtc','draw','gift','story'].includes(m.t)) { if(ws.partnerId) send(clients.get(ws.partnerId),m); } else if (m.t === 'ytmove') { if(ws.partnerId) send(clients.get(ws.partnerId),{t:'ytmove',x:+m.x||0,y:+m.y||0,w:+m.w||0}); } else if (m.t === 'ytstate') {
       if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'ytstate', state: m.state===1?1:2 });
     } else if (m.t === 'story') {
       const id = String(m.id || '');
