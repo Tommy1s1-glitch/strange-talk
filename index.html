@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chat Two Strangers — شات مع غرباء مجانًا بدون تسجيل</title>
+<title>Two Strangers — شات مع غرباء مجانًا بدون تسجيل</title>
 <meta name="keywords" content="شات, دردشة مع غرباء, شات عشوائي, chat with strangers, anonymous chat, random chat">
-<meta property="og:title" content="Chat Two Strangers">
+<meta property="og:title" content="Two Strangers">
 <meta property="og:description" content="غريبان اتقابلوا… يا يقربوا يا يطيروا 🔥 شات مجهول مجاني بدون تسجيل">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://twostrangerschat.pages.dev/">
@@ -355,7 +355,7 @@
 #chat .chat-bar{gap:4px!important;padding:3px 6px 5px!important;align-items:center!important}
 #chat .bar-btn{height:26px;line-height:1;display:inline-flex;align-items:center;gap:4px}
 </style>
-<meta name="google-site-verification" content="sslGgWfQx2eBtI_llMuGt3GmAzjU6yfeBRoL5O3zcdY" /></head>
+<meta name="yandex-verification" content="376baea91a942ecf" /><meta name="google-site-verification" content="sslGgWfQx2eBtI_llMuGt3GmAzjU6yfeBRoL5O3zcdY" /></head>
 <body>
 <div class="aurora"><i></i><i></i><i></i></div>
 <header>
@@ -393,7 +393,7 @@
 
   <!-- Searching -->
   <section id="searching" class="screen">
-    <div class="radar">💃🕺</div>
+    <div class="radar" id="flagRadar">🇪🇬</div>
     <h2 data-i18n="searchingTitle"></h2>
     <p style="color:var(--muted)" data-i18n="searchingSub">Hang on a few seconds — you will connect as soon as someone joins.</p>
     <button class="ghost-btn" id="cancelBtn" data-i18n="cancel">Cancel</button>
@@ -819,7 +819,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
         setOnline(T.online + ': ' + (22136 + (m.n||0)).toLocaleString('en-US'));
       } else if (m.t === 'searching') {
         show('searching');
-      } else if (m.t === 'matched') {
+      } else if (m.t === 'resumed') { connected=true; show('chat'); setComposer(true); sysMsg('✅ رجعت لنفس المحادثة'); } else if (m.t === 'matched') {
         connected = true;
         messagesEl.innerHTML = '';
         var flag = '👤', where = '';
@@ -894,14 +894,10 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
     };
     ws.onclose = function () {
       setOnline(T.connLost);
-      if (connected) {
-        connected = false; setComposer(false); typingEl.textContent = '';
-        statusEl.textContent = T.disconnected;
-        sysMsg('⚠️ انقطع الاتصال فانتهت المحادثة دي. دوس «تخطي» عشان تتكلم مع حد جديد.');
-      }
+      if (connected) { sysMsg('⏳ الاتصال بيحاول يرجع… المحادثة لسه مفتوحة'); }
       setTimeout(connect, 1000);
     };
-    ws.onopen = function(){ if(connected){} };
+    ws.onopen = function(){ var tok=localStorage.getItem('tsToken'); if(!tok){tok=Math.random().toString(36).slice(2)+Date.now();localStorage.setItem('tsToken',tok);} send({t:'session',token:tok}); };
   }
   function send(obj) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); } window.__send=send; window.__sysMsg=sysMsg;
   function findStranger() { connect(); var iv = setInterval(function () {
@@ -1099,5 +1095,7 @@ var q=new URLSearchParams(location.search);if(q.get('ref')&&!localStorage.getIte
 fetch('https://strangetalk.up.railway.app/refcount?id='+id).then(r=>r.json()).then(d=>{window.__verified=d.count>=10;var b=document.getElementById('inviteBtn');if(b)b.textContent='👥 دعوة '+d.count+'/10 أشخاص تحصل على توثيق ✔️'+(window.__verified?' ✔️':'');}).catch(function(){});
 var b=document.getElementById('inviteBtn');if(b)b.onclick=function(){var link=location.origin+'/?ref='+id;if(navigator.share)navigator.share({title:'Two Strangers',text:'تعالى العب واتكلم معايا',url:link});else{navigator.clipboard.writeText(link);alert('اتنسخ لينك الدعوة: '+link);}};
 })();
+</script><script>
+(function(){var flags=['🇪🇬','🇸🇦','🇮🇶','🇧🇷','🇪🇸','🇲🇽','🇵🇰','🇹🇷','🇫🇷','🇩🇪','🇮🇹','🇬🇧','🇺🇸','🇯🇵','🇮🇳','🇷🇺','🇦🇪','🇲🇦','🇩🇿','🇯🇴'];var i=0;setInterval(function(){var el=document.getElementById('flagRadar');if(el&&document.getElementById('searching').classList.contains('active')){i=(i+1)%flags.length;el.textContent=flags[i];}},700);})();
 </script></body>
 </html>

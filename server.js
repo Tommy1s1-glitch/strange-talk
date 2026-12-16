@@ -178,7 +178,8 @@ function lookupCountry(ip) {
 }
 
 let nextId = 1;
-const clients = new Map(); // id -> ws
+const clients = new Map();
+const sessions = new Map(); // token -> {wsId, partnerToken, timer} // id -> ws
 const queue = [];          // ids waiting for a match
 
 function send(ws, obj) {
@@ -222,6 +223,8 @@ function tryMatch(ws) {
     cand.partnerId = ws.id;
     ws.lastPartnerId = candId;
     cand.lastPartnerId = ws.id;
+    if (ws.sessionToken) { const a=sessions.get(ws.sessionToken); if(a) a.partnerId=candId; }
+    if (cand.sessionToken) { const b=sessions.get(cand.sessionToken); if(b) b.partnerId=ws.id; }
     send(ws, { t: 'matched', country: cand.country || null });
     send(cand, { t: 'matched', country: ws.country || null });
     return;
@@ -251,7 +254,22 @@ wss.on('connection', (ws, req) => {
     try { m = JSON.parse(raw.toString()); } catch { return; }
     if (!m || typeof m.t !== 'string') return;
 
-    if (m.t === 'find') {
+    if (m.t === 'session' && m.token) {
+      ws.sessionToken = String(m.token).slice(0,64);
+      let sess = sessions.get(ws.sessionToken);
+      if (!sess) { sess = {wsId: ws.id}; sessions.set(ws.sessionToken, sess); }
+      else {
+        if (sess.timer) { clearTimeout(sess.timer); sess.timer = null; }
+        const oldPartnerId = sess.partnerId;
+        sess.wsId = ws.id;
+        if (oldPartnerId && clients.has(oldPartnerId)) {
+          ws.partnerId = oldPartnerId;
+          const p = clients.get(oldPartnerId); p.partnerId = ws.id;
+          if (p.sessionToken) { const ps = sessions.get(p.sessionToken); if (ps) ps.partnerId = ws.id; }
+          send(ws, {t:'resumed', country: p.country||null});
+        }
+      }
+    } else if (m.t === 'find') {
       if (ws.partnerId) unpair(ws, true);
       removeFromQueue(ws.id);
       tryMatch(ws);
@@ -323,10 +341,13 @@ wss.on('connection', (ws, req) => {
   });
 
   ws.on('close', () => {
-    unpair(ws, true);
     removeFromQueue(ws.id);
     clients.delete(ws.id);
     broadcastOnline();
+    if (ws.sessionToken && ws.partnerId) {
+      const sess = sessions.get(ws.sessionToken);
+      if (sess) { sess.wsId = null; sess.timer = setTimeout(() => { const p = clients.get(ws.partnerId); if (p) unpair(p, true); sessions.delete(ws.sessionToken); }, 10*60*1000); }
+    } else unpair(ws, true);
   });
 });
 
