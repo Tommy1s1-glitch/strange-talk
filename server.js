@@ -10,10 +10,17 @@ const { WebSocketServer } = require('ws');
 const PORT = process.env.PORT || 3000;
 const INDEX = path.join(__dirname, 'index.html');
 
-const refs={};
+// Invite tiers: inviter uid -> set of invitee uids who actually entered a chat.
+// Persisted to refs.json so counts survive a server restart (not a redeploy).
+const REFS_FILE = path.join(__dirname, 'refs.json');
+let refs = {};
+try { refs = JSON.parse(fs.readFileSync(REFS_FILE, 'utf8')) || {}; } catch {}
+function refCount(id){ return Array.isArray(refs[id]) ? refs[id].length : 0; }
+function vipTier(id){ const n = refCount(id); return n>=10 ? 'gold' : n>=5 ? 'silver' : n>=3 ? 'bronze' : null; }
+function saveRefs(){ try { fs.writeFileSync(REFS_FILE, JSON.stringify(refs)); } catch {} }
 const server = http.createServer((req, res) => {
-  if(req.url.startsWith('/ref?')){const to=new URL(req.url,'http://x').searchParams.get('to');if(to)refs[to]=(refs[to]||0)+1;res.setHeader('Access-Control-Allow-Origin','*');return res.end('ok');}
-  if(req.url.startsWith('/refcount')){const id=new URL(req.url,'http://x').searchParams.get('id');res.setHeader('Access-Control-Allow-Origin','*');res.setHeader('Content-Type','application/json');return res.end(JSON.stringify({count:refs[id]||0}));}
+  if(req.url.startsWith('/ref?')){const p=new URL(req.url,'http://x').searchParams;const to=(p.get('to')||'').slice(0,32),from=(p.get('from')||'').slice(0,32);res.setHeader('Access-Control-Allow-Origin','*');if(to&&from&&to!==from){if(!Array.isArray(refs[to]))refs[to]=[];if(!refs[to].includes(from)){refs[to].push(from);saveRefs();}}return res.end('ok');}
+  if(req.url.startsWith('/refcount')){const id=new URL(req.url,'http://x').searchParams.get('id');res.setHeader('Access-Control-Allow-Origin','*');res.setHeader('Content-Type','application/json');return res.end(JSON.stringify({count:refCount(id)}));}
   if (req.url === '/' || req.url === '/index.html') {
     fs.readFile(INDEX, (err, data) => {
       if (err) { res.writeHead(500); return res.end('error'); }
@@ -227,6 +234,9 @@ function tryMatch(ws) {
     if (cand.sessionToken) { const b=sessions.get(cand.sessionToken); if(b) b.partnerId=ws.id; }
     send(ws, { t: 'matched', country: cand.country || null });
     send(cand, { t: 'matched', country: ws.country || null });
+    const tierWs = vipTier(ws.uid), tierCand = vipTier(cand.uid);
+    if (tierWs) { send(ws, { t: 'vip', tier: tierWs, country: ws.country || null }); send(cand, { t: 'vip', tier: tierWs, country: ws.country || null }); }
+    if (tierCand) { send(cand, { t: 'vip', tier: tierCand, country: cand.country || null }); send(ws, { t: 'vip', tier: tierCand, country: cand.country || null }); }
     return;
   }
   if (!queue.includes(ws.id)) queue.push(ws.id);
@@ -254,7 +264,9 @@ wss.on('connection', (ws, req) => {
     try { m = JSON.parse(raw.toString()); } catch { return; }
     if (!m || typeof m.t !== 'string') return;
 
-    if (m.t === 'session' && m.token) {
+    if (m.t === 'uid' && m.uid) {
+      ws.uid = String(m.uid).slice(0, 32);
+    } else if (m.t === 'session' && m.token) {
       ws.sessionToken = String(m.token).slice(0,64);
       let sess = sessions.get(ws.sessionToken);
       if (!sess) { sess = {wsId: ws.id}; sessions.set(ws.sessionToken, sess); }

@@ -167,24 +167,24 @@
 
   /* Chat screen — clean cream layout like the reference site */
   #chat.active {
-    position: fixed; inset: 0; z-index: 50; background: #fdf6e3; color: #2b2118;
+    position: fixed; inset: 0; z-index: 50; background: #171324; color: #f3ead8;
     border: 0; border-radius: 0; backdrop-filter: none; box-shadow: none;
     padding: 0; min-height: 100dvh;
   }
   #chat .chat-bar {
     display: flex; align-items: center; gap: 10px;
-    padding: 14px 18px; border-bottom: 1px solid #eadfc4; background: #fdf6e3;
+    padding: 14px 18px; border-bottom: 1px solid #332a52; background: #171324;
   }
   .chat-logo-mark {
     width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
     background: #f7d774; flex: none;
   }
   #chat .status { flex: 1; min-width: 0; }
-  .chat-name { font-size: 21px; font-weight: 800; color: #2b2118; }
-  #chat .status small { display: block; font-size: 14px; font-weight: 700; color: #6b5b3e; margin-top: 1px; }
-  .chat-online-top { font-size: 15px; font-weight: 700; color: #6b5b3e; flex: none; }
+  .chat-name { font-size: 21px; font-weight: 800; color: #f7d774; }
+  #chat .status small { display: block; font-size: 14px; font-weight: 700; color: #cbbfa5; margin-top: 1px; }
+  .chat-online-top { font-size: 15px; font-weight: 700; color: #cbbfa5; flex: none; }
   #chat .bar-btn {
-    border: 1px solid #e3d3ac; background: #fffdf5; color: #6b5b3e;
+    border: 1px solid #3a2f5a; background: #241d3a; color: #f3ead8;
     padding: 3px 7px; font-size: 10px;
   }
   #chat .bar-btn.danger { color: #c0392b; }
@@ -194,26 +194,26 @@
     box-shadow: 0 1px 3px rgba(90,70,20,.08); animation: pop .18s ease-out;
   }
   #chat .msg.them { background: #ffffff; border: 1px solid #e8dcc0; color: #2b2118; border-bottom-left-radius: 8px; }
-  #chat .msg.me { background: #f7d774; border: 1px solid #ecca5e; color: #2b2118; border-bottom-right-radius: 8px; box-shadow: none; }
+  #chat .msg.me { background: #ffe66d; border: 1px solid #ecca5e; color: #2b2118; border-bottom-right-radius: 8px; box-shadow: none; }
   #chat .sys {
-    background: none; border: 0; color: #8a7a5c; font-size: 16px; padding: 8px 0;
+    background: none; border: 0; color: #d9c48f; font-size: 16px; padding: 8px 0;
   }
-  #chat #typing { color: #8a7a5c; padding: 0 20px; }
+  #chat #typing { color: #cbbfa5; padding: 0 20px; }
   #chat .composer {
     direction: ltr;
     gap: 10px; padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
-    border-top: 1px solid #eadfc4; background: #fdf6e3;
+    border-top: 1px solid #332a52; background: #171324;
   }
   #chat .composer .next {
-    background: #fffdf5; color: #2b2118; border: 2px solid #2b2118;
+    background: #241d3a; color: #f3ead8; border: 2px solid #3a2f5a;
     border-radius: 18px; padding: 16px 30px; font-size: 17px; font-weight: 800; box-shadow: none;
   }
   #chat #input {
-    background: #fffdf5; border: 1px solid #e3d3ac; color: #2b2118;
+    background: #241d3a; border: 1px solid #3a2f5a; color: #f3ead8;
     border-radius: 18px; padding: 16px 20px; font-size: 17px;
   }
   #chat #input:focus { border-color: #ecca5e; }
-  #chat #input::placeholder { color: #b3a284; }
+  #chat #input::placeholder { color: #9d92b8; }
   #chat #send {
     background: #f7d774; color: #2b2118; border-radius: 18px;
     padding: 0 34px; font-size: 17px; font-weight: 800; box-shadow: none;
@@ -232,10 +232,10 @@
   body.dark .logo, body.dark .badge, body.dark .feat, body.dark .online { background:#241d3a; border-color:#3a2f5a; color:#f3ead8; }
   body.dark #landing h1, body.dark .logo span.grad { color:#f7d774; }
   body.dark #landing p.lead, body.dark .rules { color:#cbbfa5; }
-  body.dark .bubble.them { background:#241d3a; border-color:#3a2f5a; color:#f3ead8; }
+  body.dark .bubble.them { background:#ffffff; border-color:#e8dcc0; color:#2b2118; }
   body.dark #chat.active, body.dark #chat .chat-bar, body.dark #chat .composer { background:#171226; color:#f3ead8; border-color:#332a52; }
   body.dark #chat .chat-name { color:#f7d774; }
-  body.dark #chat .msg.them { background:#241d3a; border-color:#3a2f5a; color:#f3ead8; }
+  body.dark #chat .msg.them { background:#ffffff; border-color:#e8dcc0; color:#2b2118; }
   body.dark #chat #input, body.dark #chat .bar-btn, body.dark #chat .composer .next { background:#241d3a; border-color:#3a2f5a; color:#f3ead8; }
   .theme-btn { border:1px solid var(--border); background:#FEFBF2; border-radius:999px; padding:7px 13px; font-size:16px; cursor:pointer; }
   body.dark .theme-btn { background:#241d3a; }
@@ -354,6 +354,23 @@
 #chat .chat-logo-mark{width:30px;height:30px;border-radius:9px}
 #chat .chat-bar{gap:4px!important;padding:3px 6px 5px!important;align-items:center!important}
 #chat .bar-btn{height:26px;line-height:1;display:inline-flex;align-items:center;gap:4px}
+
+/* v158: features menu, WYR answers, ludo dice */
+#featuresMenu{display:none;position:fixed;top:104px;inset-inline:10px;z-index:60;background:#241d3a;border:1px solid #3a2f5a;border-radius:18px;padding:12px;box-shadow:0 14px 40px rgba(0,0,0,.45);grid-template-columns:1fr 1fr;gap:10px}
+#featuresMenu.open{display:grid}
+#featuresMenu .bar-btn{height:auto!important;min-height:52px!important;font-size:16px!important;padding:12px 10px!important;border-radius:14px!important;white-space:normal!important;justify-content:center;text-align:center}
+#featuresMenu #inviteBtn{grid-column:1/-1}
+#featuresBtn{height:40px!important;min-height:40px;font-size:15px!important;padding:8px 16px!important;border-radius:999px!important;font-weight:800}
+.wyr-opts{display:flex;gap:8px;align-self:center;width:min(94%,520px);margin:2px 0 8px}
+.wyr-opts button{flex:1;min-height:52px;font-size:16px;font-weight:800;border-radius:16px;border:2px solid #3B2B21;cursor:pointer;padding:10px}
+.wyr-opts button:first-child{background:#ffe66d;color:#2b2118}
+.wyr-opts button:last-child{background:#ffffff;color:#2b2118}
+.wyr-opts button:disabled{opacity:.55;cursor:default}
+.wyr-opts button.chosen{opacity:1;outline:3px solid #2a9d8f}
+#nextBtn.confirming{background:#c0392b!important;color:#fff!important;border-color:#c0392b!important}
+.vip-entry{align-self:center;text-align:center;font-size:26px;font-weight:900;padding:12px 22px;border-radius:999px;background:#241d3a;border:2px solid #e9c46a;animation:vipColors 1s linear infinite,vipShine .7s ease-in-out infinite alternate}
+@keyframes vipShine{from{text-shadow:0 0 6px currentColor;filter:brightness(1)}to{text-shadow:0 0 22px currentColor,0 0 42px #fff;filter:brightness(1.6)}}
+@keyframes vipColors{0%{color:#ffd60a}20%{color:#ff70a6}40%{color:#70d6ff}60%{color:#80ffdb}80%{color:#c77dff}100%{color:#ffd60a}}
 </style>
 <meta name="yandex-verification" content="376baea91a942ecf" /><meta name="google-site-verification" content="sslGgWfQx2eBtI_llMuGt3GmAzjU6yfeBRoL5O3zcdY" /></head>
 <body>
@@ -408,8 +425,8 @@
       </span>
       <div class="status"><small id="chatStatus"></small></div>
       <div class="chat-online-top"><span class="onlineCount">online now: …</span></div>
-      <button class="bar-btn" id="ytBtn" title="YouTube" style="display:inline-flex;align-items:center;gap:5px"><svg width="16" height="12" viewBox="0 0 28 20"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><b>YouTube</b></button>
-      <button class="bar-btn" id="karaokeBtn">🎤 كاريوكي</button><button class="bar-btn" id="boardBtn">🎲 ألعاب</button><button class="bar-btn" id="inviteBtn">👥 دعوة 0/10 أشخاص تحصل على توثيق ✔️</button><button class="bar-btn" id="gamesBtn" dir="ltr" style="height:26px;padding:4px 8px"><span style="font-size:13px;font-weight:900;background:linear-gradient(45deg,#4285F4,#EA4335,#FBBC05,#34A853);-webkit-background-clip:text;background-clip:text;color:transparent">؟</span> أسئلة</button><button class="bar-btn" id="googleBtn"><svg width="13" height="13" viewBox="0 0 48 48" style="vertical-align:-3px"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Google</button>
+      <button class="bar-btn" id="featuresBtn" type="button">☰ مميزات</button><div id="featuresMenu"><button class="bar-btn" id="ytBtn" title="YouTube" style="display:inline-flex;align-items:center;gap:5px"><svg width="16" height="12" viewBox="0 0 28 20"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><b>YouTube</b></button>
+      <button class="bar-btn" id="karaokeBtn">🎤 كاريوكي</button><button class="bar-btn" id="boardBtn">🎲 ألعاب</button><button class="bar-btn" id="inviteBtn">👥 دعوة 0/10 أشخاص تحصل على توثيق ✔️</button><button class="bar-btn" id="gamesBtn" dir="ltr" style="height:26px;padding:4px 8px"><span style="font-size:13px;font-weight:900;background:linear-gradient(45deg,#4285F4,#EA4335,#FBBC05,#34A853);-webkit-background-clip:text;background-clip:text;color:transparent">؟</span> أسئلة</button><button class="bar-btn" id="googleBtn"><svg width="13" height="13" viewBox="0 0 48 48" style="vertical-align:-3px"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Google</button></div>
       
     </div>
     <div id="karaokeBox" style="display:none;position:fixed;top:70px;left:10px;width:min(94vw,440px);z-index:52;background:#111;color:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.4);overflow:hidden"><div style="display:flex;justify-content:space-between;padding:8px 10px"><b>🎤 كاريوكي</b><button id="karaokeClose" type="button">✖</button></div><div style="display:flex;gap:6px;padding:0 10px 8px"><input id="karaokeQ" placeholder="اسم الأغنية والمغني 🎵" style="flex:1;padding:8px;border-radius:10px;border:1px solid #555"><button id="karaokeSearch" type="button">بحث</button></div><div style="padding:0 10px 8px;display:flex;gap:6px;flex-wrap:wrap;max-height:90px;overflow:auto"><button type="button" class="karaokePreset" data-q="تامر حسني" style="border-radius:99px;padding:6px 10px">تامر حسني</button><button type="button" class="karaokePreset" data-q="عمرو دياب" style="border-radius:99px;padding:6px 10px">عمرو دياب</button><button type="button" class="karaokePreset" data-q="أصالة" style="border-radius:99px;padding:6px 10px">أصالة</button><button type="button" class="karaokePreset" data-q="أنغام" style="border-radius:99px;padding:6px 10px">أنغام</button><button type="button" class="karaokePreset" data-q="شيرين" style="border-radius:99px;padding:6px 10px">شيرين</button><button type="button" class="karaokePreset" data-q="رامي صبري" style="border-radius:99px;padding:6px 10px">رامي صبري</button><button type="button" class="karaokePreset" data-q="ويجز" style="border-radius:99px;padding:6px 10px">ويجز</button><button type="button" class="karaokePreset" data-q="روبي" style="border-radius:99px;padding:6px 10px">روبي</button><button type="button" class="karaokePreset" data-q="تامر عاشور" style="border-radius:99px;padding:6px 10px">تامر عاشور</button><button type="button" class="karaokePreset" data-q="حماقي" style="border-radius:99px;padding:6px 10px">حماقي</button><button type="button" class="karaokePreset" data-q="أحمد سعد" style="border-radius:99px;padding:6px 10px">أحمد سعد</button><button type="button" class="karaokePreset" data-q="توليت" style="border-radius:99px;padding:6px 10px">توليت</button><button type="button" class="karaokePreset" data-q="محمد رمضان" style="border-radius:99px;padding:6px 10px">محمد رمضان</button><button type="button" class="karaokePreset" data-q="أم كلثوم" style="border-radius:99px;padding:6px 10px">أم كلثوم</button><button type="button" class="karaokePreset" data-q="محمد منير" style="border-radius:99px;padding:6px 10px">محمد منير</button><button type="button" class="karaokePreset" data-q="فيروز" style="border-radius:99px;padding:6px 10px">فيروز</button><button type="button" class="karaokePreset" data-q="كاظم الساهر" style="border-radius:99px;padding:6px 10px">كاظم الساهر</button><button type="button" class="karaokePreset" data-q="نانسي عجرم" style="border-radius:99px;padding:6px 10px">نانسي عجرم</button><button type="button" class="karaokePreset" data-q="إليسا" style="border-radius:99px;padding:6px 10px">إليسا</button><button type="button" class="karaokePreset" data-q="حسين الجسمي" style="border-radius:99px;padding:6px 10px">حسين الجسمي</button></div><div id="karaokeResults" style="max-height:150px;overflow:auto;padding:0 10px"></div><div id="karaokeFrame" style="aspect-ratio:16/9;background:#000"></div><div id="karaokeLyrics" style="height:130px;overflow:auto;padding:10px;text-align:center;font-size:18px;line-height:1.9"></div><div style="padding:10px;text-align:center"><button id="karaokeRec" type="button" style="padding:10px 18px;border-radius:99px;background:#e91e63;color:#fff;border:0">🎙️ غنّي وسجّل</button><div style="font-size:12px;opacity:.8;margin-top:6px">التسجيل بيبدأ أوتوماتيك وانت بتغني، وأول ما الأغنية تخلص صوتك هيتبعت فويس أوتوماتيك في المحادثة</div></div></div><div id="ytBox" style="display:none;position:fixed;top:70px;left:10px;width:min(92vw,420px);z-index:50;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px"><b>▶️ YouTube</b><span><button id="ytBig" type="button">⛶ تكبير</button> <button id="ytClose" type="button">✖</button></span></div><div style="display:flex;gap:6px;padding:0 10px 8px"><input id="ytQ" placeholder="ابحث في يوتيوب 🔍" style="flex:1;padding:8px;border-radius:10px;border:1px solid #ccc"><button id="ytSearchBtn" type="button">بحث</button></div><div id="ytResults" style="max-height:180px;overflow:auto;padding:0 10px"></div><div id="ytFrame" style="aspect-ratio:16/9;background:#000"></div></div><div id="storyBox" style="display:none;position:fixed;top:70px;right:10px;width:min(92vw,420px);z-index:51;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden">
@@ -459,7 +476,18 @@ function rollDice(){if(!myTurn)return;var d=1+Math.floor(Math.random()*6);bgStat
  bgState.turn='b';myTurn=false;bgSend();renderGame();}
 function renderGame(){var a=document.getElementById('bgArea');if(!bgState){a.innerHTML='اختر لعبة';return;}
  document.getElementById('bgTitle').textContent={ludo:'🎲 لودو',pool:'🎱 بلياردو',chess:'♟️ شطرنج',snake:'🪜🐍 السلم والثعبان',bowling:'🎳 بولينج',oldmaid:'🃏 الشايب'}[bgGame];
- if(bgGame==='ludo'||bgGame==='snake'){var cells='';
+ if(bgGame==='ludo'){var faces=['','⚀','⚁','⚂','⚃','⚄','⚅'];
+  function track(label,pos,color,pawn){var pct=Math.min(100,pos);
+   return '<div style="text-align:right;font-weight:800;margin:10px 0 4px">'+label+': '+pos+' / 100</div>'
+   +'<div style="position:relative;height:34px;background:#efe6ff;border:2px solid #3a2f5a;border-radius:999px;overflow:visible">'
+   +'<div style="position:absolute;top:0;bottom:0;right:0;width:'+pct+'%;background:'+color+';border-radius:999px"></div>'
+   +'<div style="position:absolute;top:50%;right:calc('+pct+'% - 14px);transform:translateY(-50%);font-size:26px;line-height:1">'+pawn+'</div>'
+   +'<div style="position:absolute;top:50%;left:6px;transform:translateY(-50%);font-size:18px">🏁</div></div>';}
+  a.innerHTML='<div style="font-size:18px;font-weight:800">'+(myTurn?'دورك، ارمي النرد 🎲':'دور الشريك…')+'</div>'
+   +'<div style="font-size:96px;line-height:1.1;color:#2b2118">'+(bgState.dice?faces[bgState.dice]:'🎲')+'</div>'
+   +'<button type="button" onclick="rollDice()" '+(myTurn?'':'disabled')+' style="min-height:52px;font-size:18px;font-weight:800;padding:12px 28px;border-radius:999px;background:#ffe66d;border:2px solid #3B2B21;cursor:pointer">🎲 ارمي النرد</button>'
+   +track('🔴 أنت',bgState.a,'#ffb3b3','♟️')+track('🔵 الشريك',bgState.b,'#b3d9ff','♟️');}
+ else if(bgGame==='snake'){var cells='';
   for(var i=100;i>=1;i--){var bg=i%2?'#fff8e1':'#e3f2fd';var mark=(bgState.a===i?'🔴':'')+(bgState.b===i?'🔵':'')+(snakes[i]&&bgGame==='snake'?'🐍':'')+(ladders[i]&&bgGame==='snake'?'🪜':'');
    cells+='<div style="background:'+bg+';padding:3px;font-size:10px;border-radius:4px">'+i+mark+'</div>';}
   a.innerHTML='<div>🔴 أنت: '+bgState.a+' | 🔵 الشريك: '+bgState.b+' | 🎲 '+(bgState.dice||'-')+'</div><button type="button" onclick="rollDice()" '+(myTurn?'':'disabled')+'>🎲 ارمي النرد</button><div style="display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin-top:8px">'+cells+'</div>';}
@@ -754,10 +782,30 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
   function show(name) {
     for (var k in screens) screens[k].classList.toggle('active', k === name);
   }
+    function showVip(fl){var d=document.createElement('div');d.className='vip-entry';d.textContent=(window.__vipText||'🦁 دخول عضو مميز فئة ذهبية ✔️')+' '+(fl||'');messagesEl.appendChild(d);messagesEl.scrollTop=messagesEl.scrollHeight;setTimeout(function(){d.remove();},10000);}
   function sysMsg(text) {
     var d = document.createElement('div');
     d.className = 'sys'; d.textContent = text;
     messagesEl.appendChild(d); scrollDown();
+  }
+  function showQuestion(text) {
+    sysMsg(text);
+    if (!text || text.indexOf('لو خيروك') === -1) return;
+    var q = text.split('؟')[0]; var ci = q.indexOf(':'); if (ci !== -1) q = q.slice(ci + 1);
+    var m = q.match(/^\s*(.+?)\s+ولا\s+(.+?)\s*$/); if (!m) return;
+    var box = document.createElement('div'); box.className = 'wyr-opts';
+    [m[1].trim(), m[2].trim()].forEach(function (opt) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = opt;
+      b.onclick = function () {
+        Array.prototype.forEach.call(box.children, function (x) { x.disabled = true; });
+        b.classList.add('chosen');
+        var id = 'm' + Date.now() + (++msgSeq);
+        send({ t: 'msg', text: opt, id: id, reply: null });
+        addMsg(opt, true, id, null);
+      };
+      box.appendChild(b);
+    });
+    messagesEl.appendChild(box); scrollDown();
   }
   var replyTo = null, reactTarget = null, msgSeq = 0;
   function translateInto(el, text) {
@@ -814,7 +862,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
     ws.onmessage = function (ev) {
       var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
       if (m.t === 'selfcountry' && m.code) {
-        applyLang((window.__langByCountry || {})[String(m.code).toUpperCase()] || 'en');
+        window.__myFlag=String(m.code).toUpperCase().replace(/./g,function(ch){return String.fromCodePoint(127397+ch.charCodeAt(0));});applyLang((window.__langByCountry || {})[String(m.code).toUpperCase()] || 'en');
       } else if (m.t === 'online') {
         setOnline(T.online + ': ' + (22136 + (m.n||0)).toLocaleString('en-US'));
       } else if (m.t === 'searching') {
@@ -829,9 +877,13 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
           });
           where = flag + ' ' + m.country.name;
         }
-        statusEl.textContent = where ? where : T.connected;
+        window.__partnerFlag=flag;statusEl.textContent = where ? where : T.connected;
         show('chat'); setComposer(true);
-        sysMsg(where ? T.hiFrom.replace('{where}', where) : T.hi); if(window.__verified)send({t:'msg',text:'✔️ دخول عضو مميز',id:'vip'+Date.now()});
+        sysMsg(where ? T.hiFrom.replace('{where}', where) : T.hi); if(window.__countRef)window.__countRef(); if(window.__refreshInvite)window.__refreshInvite();
+      } else if (m.t === 'vip') {
+        var vipTexts={gold:'🦁 دخول عضو مميز فئة ذهبية ✔️',silver:'🐯 دخول عضو مميز فئة فضية ✔️',bronze:'🐱 دخول عضو مميز فئة برونزية ✔️'};
+        var vipFlag=''; if(m.country&&m.country.code)vipFlag=m.country.code.toUpperCase().replace(/./g,function(ch){return String.fromCodePoint(127397+ch.charCodeAt(0));});
+        if(vipTexts[m.tier]){window.__vipText=vipTexts[m.tier];showVip(vipFlag);}
       } else if (m.t === 'msg') {
         typingEl.textContent = '';
         addMsg(m.text, false, m.id, m.reply);
@@ -841,7 +893,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
       } else if (m.t === 'react') {
         showReaction(m.id, m.emoji);
       } else if (m.t === 'game' && !m.game) {
-        sysMsg(m.text);
+        showQuestion(m.text);
       } else if (m.t === 'typing') {
         typingEl.textContent = T.typing;
         clearTimeout(typingTimer);
@@ -897,7 +949,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
       if (connected) { sysMsg('⏳ الاتصال بيحاول يرجع… المحادثة لسه مفتوحة'); }
       setTimeout(connect, 1000);
     };
-    ws.onopen = function(){ var tok=localStorage.getItem('tsToken'); if(!tok){tok=Math.random().toString(36).slice(2)+Date.now();localStorage.setItem('tsToken',tok);} send({t:'session',token:tok}); };
+    ws.onopen = function(){ var tok=localStorage.getItem('tsToken'); if(!tok){tok=Math.random().toString(36).slice(2)+Date.now();localStorage.setItem('tsToken',tok);} var uid=localStorage.getItem('uid')||Math.random().toString(36).slice(2,9); localStorage.setItem('uid',uid); send({t:'uid',uid:uid}); send({t:'session',token:tok}); };
   }
   function send(obj) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); } window.__send=send; window.__sysMsg=sysMsg;
   function findStranger() { connect(); var iv = setInterval(function () {
@@ -905,7 +957,9 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
   }, 100); show('searching'); }
 
   document.getElementById('startBtn').onclick = findStranger;
-  document.getElementById('nextBtn').onclick = findStranger;
+  (function(){var nb=document.getElementById('nextBtn'),armed=false,timer=null,orig='';
+ function reset(){armed=false;clearTimeout(timer);nb.classList.remove('confirming');if(orig)nb.textContent=orig;}
+ nb.onclick=function(){ if(!armed){armed=true;orig=nb.textContent;nb.textContent='تأكيد التخطي؟';nb.classList.add('confirming');timer=setTimeout(reset,3000);return;} reset();findStranger();};})();
   document.getElementById('cancelBtn').onclick = function () { send({ t: 'cancel' }); show('landing'); };
   var _e=document.getElementById('endBtn'); if(_e)_e.onclick = function () {
     send({ t: 'leave' }); connected = false; show('landing');
@@ -984,7 +1038,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
   var gb = document.getElementById('gameBtns');
   GAMES.forEach(function(g){
     var b = document.createElement('button'); b.textContent = g[0];
-    b.onclick = function(){ var q=pickQ(g[0]); var text=q?(g[0]+': '+q):g[1]; sysMsg(text); send({ t:'game', text:text }); document.getElementById('gamesPanel').classList.remove('open'); };
+    b.onclick = function(){ var q=pickQ(g[0]); var text=q?(g[0]+': '+q):g[1]; showQuestion(text); send({ t:'game', text:text }); document.getElementById('gamesPanel').classList.remove('open'); };
     gb.appendChild(b);
   });
   function showYT(id){ if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))return; document.getElementById('ytBox').style.display='block'; document.getElementById('ytFrame').innerHTML='<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&enablejsapi=1" title="YouTube" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen onload="this.contentWindow.postMessage(JSON.stringify({event:&quot;listening&quot;,id:&quot;yt&quot;}),&quot;*&quot;)"></iframe>'; }
@@ -1033,6 +1087,8 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
   document.getElementById('guessNew').onclick=function(){newGuess(true);};
   document.getElementById('guessClose').onclick=function(){document.getElementById('guessBox').style.display='none';};
   var _eb=document.getElementById('emojiBtn'); if(_eb)_eb.onclick=function(){document.getElementById('emojiPicker').classList.toggle('open');};
+  document.getElementById('featuresBtn').onclick = function(){ document.getElementById('featuresMenu').classList.toggle('open'); };
+  document.getElementById('featuresMenu').addEventListener('click', function(e){ if (e.target.closest('button')) document.getElementById('featuresMenu').classList.remove('open'); });
   document.getElementById('gamesBtn').onclick = function(){
     document.getElementById('gamesPanel').classList.toggle('open');
     document.getElementById('emojiPicker').classList.remove('open');
@@ -1091,9 +1147,10 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
 </script>
 <script>
 (function(){var id=localStorage.getItem('uid')||Math.random().toString(36).slice(2,9);localStorage.setItem('uid',id);
-var q=new URLSearchParams(location.search);if(q.get('ref')&&!localStorage.getItem('refd')){localStorage.setItem('refd','1');fetch('https://strangetalk.up.railway.app/ref?to='+q.get('ref')).catch(function(){});}
-fetch('https://strangetalk.up.railway.app/refcount?id='+id).then(r=>r.json()).then(d=>{window.__verified=d.count>=10;var b=document.getElementById('inviteBtn');if(b)b.textContent='👥 دعوة '+d.count+'/10 أشخاص تحصل على توثيق ✔️'+(window.__verified?' ✔️':'');}).catch(function(){});
-var b=document.getElementById('inviteBtn');if(b)b.onclick=function(){var link=location.origin+'/?ref='+id;if(navigator.share)navigator.share({title:'Two Strangers',text:'تعالى العب واتكلم معايا',url:link});else{navigator.clipboard.writeText(link);alert('اتنسخ لينك الدعوة: '+link);}};
+var q=new URLSearchParams(location.search);if(q.get('ref')&&!localStorage.getItem('refd'))localStorage.setItem('pendingRef',q.get('ref'));window.__countRef=function(){var r=localStorage.getItem('pendingRef');if(r&&!localStorage.getItem('refd')){localStorage.setItem('refd','1');localStorage.removeItem('pendingRef');fetch('https://strangetalk.up.railway.app/ref?to='+encodeURIComponent(r)+'&from='+encodeURIComponent(id)).catch(function(){});}};
+window.__refreshInvite=function(){fetch('https://strangetalk.up.railway.app/refcount?id='+encodeURIComponent(id)).then(r=>r.json()).then(d=>{var b=document.getElementById('inviteBtn');if(!b)return;var n=d.count||0;b.textContent=n>=10?'👥 دعوة '+n+'/10 🦁 فئة ذهبية ✔️':n>=5?'👥 دعوة '+n+'/10 🐯 فضية — باقي '+(10-n)+' للذهبية 🦁':n>=3?'👥 دعوة '+n+'/5 🐱 برونزية — باقي '+(5-n)+' للفضية 🐯':'👥 دعوة '+n+'/3 🐱 باقي '+(3-n)+' للبرونزية';}).catch(function(){});};
+window.__refreshInvite();
+var b=document.getElementById('inviteBtn');if(b)b.onclick=function(){var link=location.origin+'/?ref='+id;if(navigator.share)navigator.share({title:'Two Strangers',text:'تعالى العب لودو وكاريوكي واتكلم معايا 🎲🎤',url:link});else{navigator.clipboard.writeText(link);alert('اتنسخ لينك الدعوة: '+link);}};
 })();
 </script><script>
 (function(){var flags=['🇪🇬','🇸🇦','🇮🇶','🇧🇷','🇪🇸','🇲🇽','🇵🇰','🇹🇷','🇫🇷','🇩🇪','🇮🇹','🇬🇧','🇺🇸','🇯🇵','🇮🇳','🇷🇺','🇦🇪','🇲🇦','🇩🇿','🇯🇴'];var i=0;setInterval(function(){var el=document.getElementById('flagRadar');if(el&&document.getElementById('searching').classList.contains('active')){i=(i+1)%flags.length;el.textContent=flags[i];}},700);})();
