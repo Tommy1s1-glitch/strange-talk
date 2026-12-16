@@ -213,12 +213,21 @@ function broadcastOnline() {
 
 function unpair(ws, notifyPartner) {
   const partnerId = ws.partnerId;
-  ws.partnerId = null;
+  ws.partnerId = null; ws.rematchVote=false;
   if (partnerId && clients.has(partnerId)) {
     const partner = clients.get(partnerId);
-    partner.partnerId = null;
+    partner.partnerId = null; partner.rematchVote=false;
+    ws.rematchWith = partnerId; partner.rematchWith = ws.id;
+    ws.rematchUntil = partner.rematchUntil = Date.now()+60000;
     if (notifyPartner) send(partner, { t: 'partner_left' });
   }
+}
+function pairUp(a,b){
+  removeFromQueue(a.id); removeFromQueue(b.id);
+  a.partnerId=b.id; b.partnerId=a.id; a.lastPartnerId=b.id; b.lastPartnerId=a.id;
+  a.rematchWith=b.rematchWith=null; a.rematchAsk=b.rematchAsk=false;
+  send(a,{t:'matched',country:b.country||null,rematch:true});
+  send(b,{t:'matched',country:a.country||null,rematch:true});
 }
 
 function removeFromQueue(id) {
@@ -353,6 +362,14 @@ wss.on('connection', (ws, req) => {
       if (ws.partnerId) send(clients.get(ws.partnerId), m.game ? { t:'game', game:m.game, data:m.data, from:String(m.from||'').slice(0,32) } : { t:'game', text:String(m.text||'').slice(0,500) });
     } else if (m.t === 'typing') {
       if (ws.partnerId) send(clients.get(ws.partnerId), { t: 'typing' });
+    } else if (m.t === 'rematch') {
+      if (ws.partnerId) { ws.rematchVote=true; const p=clients.get(ws.partnerId); send(p,{t:'rematch_vote'});
+        if (p && p.rematchVote) { send(ws,{t:'rematch_confirmed'}); send(p,{t:'rematch_confirmed'}); }
+      } else if (ws.rematchWith && ws.rematchUntil>Date.now()) {
+        ws.rematchAsk=true; const p=clients.get(ws.rematchWith);
+        if (p && p.rematchAsk && p.rematchWith===ws.id) { if(p.partnerId)unpair(p,true); pairUp(ws,p); }
+        else send(ws,{t:'rematch_waiting'});
+      }
     } else if (m.t === 'leave') {
       unpair(ws, true);
       removeFromQueue(ws.id);
