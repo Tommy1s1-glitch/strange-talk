@@ -367,8 +367,8 @@ wss.on('connection', (ws, req) => {
         if (p && p.rematchVote) { send(ws,{t:'rematch_confirmed'}); send(p,{t:'rematch_confirmed'}); }
       } else if (ws.rematchWith && ws.rematchUntil>Date.now()) {
         ws.rematchAsk=true; const p=clients.get(ws.rematchWith);
-        if (p && p.rematchAsk && p.rematchWith===ws.id) { if(p.partnerId)unpair(p,true); pairUp(ws,p); }
-        else send(ws,{t:'rematch_waiting'});
+        if (p && p.rematchAsk && p.rematchWith===ws.id) { if(ws.partnerId)unpair(ws,true); if(p.partnerId)unpair(p,true); ws.rematchWith=p.id; p.rematchWith=ws.id; pairUp(ws,p); }
+        else { send(ws,{t:'rematch_waiting'}); if(p) send(p,{t:'rematch_request'}); }
       }
     } else if (m.t === 'leave') {
       unpair(ws, true);
