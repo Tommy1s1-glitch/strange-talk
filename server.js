@@ -321,7 +321,7 @@ wss.on('connection', (ws, req) => {
           ws.partnerId = oldPartnerId;
           const p = clients.get(oldPartnerId); p.partnerId = ws.id;
           if (p.sessionToken) { const ps = sessions.get(p.sessionToken); if (ps) ps.partnerId = ws.id; }
-          send(ws, {t:'resumed', country: p.country||null});
+          send(ws, {t:'resumed', country: p.country||null}); send(p, {t:'resumed', country: ws.country||null});
         }
       }
     } else if (m.t === 'find') {
