@@ -326,7 +326,7 @@ wss.on('connection', (ws, req) => {
       }
     } else if (m.t === 'room' && m.code) {
       ws.room=String(m.code).slice(0,64);
-      let other=null; for(const c of clients.values()){if(c!==ws&&c.room===ws.room&&!c.partnerId){other=c;break;}}
+      let other=null; for(const c of clients.values()){if(c!==ws&&c.room===ws.room){other=c;break;}} if(other&&other.partnerId&&other.partnerId!==ws.id)unpair(other,true); if(ws.partnerId)unpair(ws,true);
       if(other){pairUp(ws,other); const t=ws.owner?'owner':other.owner?'owner':null; if(t){send(ws,{t:'vip',tier:t,country:ws.country||null});send(other,{t:'vip',tier:t,country:ws.country||null});}}
       else send(ws,{t:'searching'});
     } else if (m.t === 'find') {
