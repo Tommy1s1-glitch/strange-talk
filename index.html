@@ -13,18 +13,18 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #FDF6E6; --text: #3B2B21; --muted: #7B6A5B;
+    --bg: #171324; --text: #f3ead8; --muted: #c9bfe0;
     --violet: #7c5cff; --pink: #ff5ca8; --amber: #ffb340; --cyan: #38e1ff;
     --me: linear-gradient(180deg, #FED55B, #EFB833);
-    --them: #FEFBF2;
+    --them: #ffffff;
     --danger: #ff5c6c; --ok: #2ee6a8;
-    --glass: #FEFBF2;
-    --border: #E7DCC3;
+    --glass: #241d3a;
+    --border: #332a52;
   }
   html, body { height: 100%; }
   body {
     font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-    background: linear-gradient(180deg, #FCEECD 0, #FCF3DB 200px, #FDF6E6 320px); color: var(--text);
+    background: #171324; color: var(--text);
     display: flex; flex-direction: column; min-height: 100dvh;
     overflow-x: hidden; position: relative;
   }
@@ -45,7 +45,7 @@
     display: flex; align-items: center; justify-content: space-between;
     padding: 16px 20px;
   }
-  .logo { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 900; letter-spacing: .2px; background: #FEFCF3; border: 1px solid #E3DED5; border-radius: 999px; padding: 5px 16px 5px 6px; box-shadow: 0 2px 10px rgba(59,43,33,.06); color: #3B2B21; }
+  .logo { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 900; letter-spacing: .2px; background: #241d3a; border: 1px solid #332a52; border-radius: 999px; padding: 5px 16px 5px 6px; box-shadow: 0 2px 10px rgba(59,43,33,.06); color: #f3ead8; }
   .logo .mark {
     width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
     background: #F8C84A; border: 2px solid #3B2B21; font-size: 14px;
@@ -66,7 +66,7 @@
   #landing { align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 24px 0 10px; }
   .badge {
     font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
-    color: #7B6A5B; background: #FEFBF2;
+    color: #c9bfe0; background: #241d3a;
     border: 1px solid #E7DCC3; padding: 7px 16px; border-radius: 999px;
   }
   #landing h1 { font-size: clamp(40px, 10vw, 60px); color: #3B2B21; font-weight: 900; line-height: 1.04; letter-spacing: -1px; }
@@ -644,7 +644,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
 (function () {
   // ---- Auto language: shown in the visitor's own language on first open ----
   var LANGS = {
-    en: { slogan:'Two strangers just met… they click, or they fly away 🔥 — let’s fly!', badge:'Anonymous · Free · No sign-up', title:'Talk to someone <span class="grad">new</span>.',
+    en: { slogan:'Two strangers just met… they click, or they fly away 🔥 — let’s fly!', badge:'Games - Karaoke - Movies - live questions between you two, will you keep going or skip?', title:'Talk to someone <span class="grad">new</span>.',
       lead:'One tap and you are matched with a random stranger for an anonymous, text-only chat. No names, no sign-up. Messages are relayed between the two of you and never stored.',
       bubbleThem:'I’m here to escape my own head 🙂‍↕️', bubbleMe:'Let’s escape together 😎',
       start:'Start Chatting', feat1:'<b>100% anonymous</b> — no account', feat2:'<b>Text only</b> — no camera', feat3:'<b>Free</b> — always',
@@ -670,7 +670,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
       disconnected:'الغريب قطع الاتصال', disconnectedMsg:'الغريب قطع الاتصال. دوس “Skip” عشان تتكلم مع حد جديد.',
       reported:'تم الإبلاغ', reportedMsg:'شكرًا — تم الإبلاغ وانتهى الشات. دوس “Skip” لغريب جديد.',
       slow:'هدّي شوية بين الرسايل 🙂', connLost:'الاتصال اتقطع… بنحاول تاني' },
-    ru: { slogan:'Два незнакомца встретились… либо сблизятся, либо разлетятся 🔥 — полетели!', badge:'Анонимно · Бесплатно · Без регистрации', title:'Поговори с кем-то <span class="grad">новым</span>.',
+    ru: { slogan:'Два незнакомца встретились… либо сблизятся, либо разлетятся 🔥 — полетели!', badge:'Игры - караоке - фильмы - живые вопросы между вами, продолжите или пропустите?', title:'Поговори с кем-то <span class="grad">новым</span>.',
       lead:'Один клик — и вы соединены со случайным незнакомцем в анонимном текстовом чате. Без имён и регистрации. Сообщения передаются между вами и никогда не сохраняются.',
       bubbleThem:'Я здесь, чтобы сбежать от своих мыслей 🙂‍↕️', bubbleMe:'Давай сбежим вместе 😎',
       start:'Начать чат', feat1:'<b>100% анонимно</b> — без аккаунта', feat2:'<b>Только текст</b> — без камеры', feat3:'<b>Бесплатно</b> — всегда',
@@ -683,7 +683,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
       disconnected:'Незнакомец отключился', disconnectedMsg:'Незнакомец отключился. Нажмите “Skip”, чтобы поговорить с кем-то новым.',
       reported:'Жалоба отправлена', reportedMsg:'Спасибо — жалоба отправлена, чат завершён. Нажмите “Skip” для нового незнакомца.',
       slow:'Немного медленнее между сообщениями 🙂', connLost:'соединение потеряно… повтор' },
-    pt: { slogan:'Dois estranhos se encontraram… ou se aproximam, ou voam para longe 🔥 — vamos voar!', badge:'Anônimo · Grátis · Sem cadastro', title:'Fale com alguém <span class="grad">novo</span>.',
+    pt: { slogan:'Dois estranhos se encontraram… ou se aproximam, ou voam para longe 🔥 — vamos voar!', badge:'Jogos - karaokê - filmes - perguntas ao vivo entre vocês, vão continuar ou pular?', title:'Fale com alguém <span class="grad">novo</span>.',
       lead:'Um toque e você é conectado a um estranho aleatório em um chat anônimo só de texto. Sem nomes, sem cadastro. As mensagens são retransmitidas entre vocês e nunca armazenadas.',
       bubbleThem:'Vim fugir da minha própria cabeça 🙂‍↕️', bubbleMe:'Vamos fugir juntos 😎',
       start:'Começar a conversar', feat1:'<b>100% anônimo</b> — sem conta', feat2:'<b>Só texto</b> — sem câmera', feat3:'<b>Grátis</b> — sempre',
@@ -696,7 +696,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
       disconnected:'O estranho desconectou', disconnectedMsg:'O estranho desconectou. Toque em “Skip” para falar com alguém novo.',
       reported:'Denunciado', reportedMsg:'Obrigado — denunciado e chat encerrado. Toque em “Skip” para um novo estranho.',
       slow:'Desacelere um pouco entre as mensagens 🙂', connLost:'conexão perdida… tentando de novo' },
-    es: { slogan:'Dos extraños se encontraron… o se acercan, o salen volando 🔥 — ¡a volar!', badge:'Anónimo · Gratis · Sin registro', title:'Habla con alguien <span class="grad">nuevo</span>.',
+    es: { slogan:'Dos extraños se encontraron… o se acercan, o salen volando 🔥 — ¡a volar!', badge:'Juegos - karaoke - películas - preguntas en vivo entre los dos, ¿seguirán o saltarán?', title:'Habla con alguien <span class="grad">nuevo</span>.',
       lead:'Un toque y te emparejas con un extraño al azar en un chat anónimo solo de texto. Sin nombres, sin registro. Los mensajes se retransmiten entre ustedes y nunca se guardan.',
       bubbleThem:'Vine a escapar de mi cabeza 🙂‍↕️', bubbleMe:'Escapemos juntos 😎',
       start:'Empezar a chatear', feat1:'<b>100% anónimo</b> — sin cuenta', feat2:'<b>Solo texto</b> — sin cámara', feat3:'<b>Gratis</b> — siempre',
@@ -709,7 +709,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
       disconnected:'El extraño se desconectó', disconnectedMsg:'El extraño se desconectó. Toca “Skip” para hablar con alguien nuevo.',
       reported:'Reportado', reportedMsg:'Gracias — reportado y chat terminado. Toca “Skip” para un nuevo extraño.',
       slow:'Más despacio entre mensajes 🙂', connLost:'conexión perdida… reintentando' },
-    de: { slogan:'Zwei Fremde trafen sich… sie kommen sich nah oder fliegen davon 🔥 — lass uns fliegen!', badge:'Anonym · Kostenlos · Keine Anmeldung', title:'Sprich mit jemandem <span class="grad">Neuem</span>.',
+    de: { slogan:'Zwei Fremde trafen sich… sie kommen sich nah oder fliegen davon 🔥 — lass uns fliegen!', badge:'Spiele - Karaoke - Filme - Live-Fragen zwischen euch, macht ihr weiter oder überspringt ihr?', title:'Sprich mit jemandem <span class="grad">Neuem</span>.',
       lead:'Ein Tippen und du wirst mit einem zufälligen Fremden in einem anonymen Text-Chat verbunden. Keine Namen, keine Anmeldung. Nachrichten werden nur weitergeleitet und nie gespeichert.',
       bubbleThem:'Ich will aus meinem Kopf fliehen 🙂‍↕️', bubbleMe:'Lass uns zusammen fliehen 😎',
       start:'Chat starten', feat1:'<b>100% anonym</b> — kein Konto', feat2:'<b>Nur Text</b> — keine Kamera', feat3:'<b>Kostenlos</b> — immer',
@@ -722,7 +722,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
       disconnected:'Fremder getrennt', disconnectedMsg:'Der Fremde hat die Verbindung getrennt. Tippe auf “Skip”, um mit jemand Neuem zu sprechen.',
       reported:'Gemeldet', reportedMsg:'Danke — gemeldet und Chat beendet. Tippe auf “Skip” für einen neuen Fremden.',
       slow:'Etwas langsamer zwischen den Nachrichten 🙂', connLost:'Verbindung verloren… neuer Versuch' },
-    fr: { slogan:'Deux inconnus se sont rencontrés… ils se rapprochent ou s’envolent 🔥 — on s’envole !', badge:'Anonyme · Gratuit · Sans inscription', title:'Parle à quelqu’un de <span class="grad">nouveau</span>.',
+    fr: { slogan:'Deux inconnus se sont rencontrés… ils se rapprochent ou s’envolent 🔥 — on s’envole !', badge:'Jeux - karaoké - films - questions en direct entre vous deux, vous continuez ou vous passez ?', title:'Parle à quelqu’un de <span class="grad">nouveau</span>.',
       lead:'Un toucher et tu es jumelé à un inconnu au hasard dans un chat anonyme en texte seul. Pas de noms, pas d’inscription. Les messages sont relayés entre vous et jamais stockés.',
       bubbleThem:'Je suis là pour fuir ma tête 🙂‍↕️', bubbleMe:'Fuyons ensemble 😎',
       start:'Commencer le chat', feat1:'<b>100% anonyme</b> — sans compte', feat2:'<b>Texte seul</b> — sans caméra', feat3:'<b>Gratuit</b> — toujours',
@@ -735,7 +735,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
       disconnected:'Inconnu déconnecté', disconnectedMsg:'L’inconnu s’est déconnecté. Touche “Skip” pour parler à quelqu’un de nouveau.',
       reported:'Signalé', reportedMsg:'Merci — signalé et chat terminé. Touche “Skip” pour un nouvel inconnu.',
       slow:'Ralentis un peu entre les messages 🙂', connLost:'connexion perdue… nouvel essai' },
-    tr: { slogan:'İki yabancı karşılaştı… ya yakınlaşırlar ya uçar giderler 🔥 — haydi uçalım!', badge:'Anonim · Ücretsiz · Kayıt yok', title:'Yeni biriyle <span class="grad">konuş</span>.',
+    tr: { slogan:'İki yabancı karşılaştı… ya yakınlaşırlar ya uçar giderler 🔥 — haydi uçalım!', badge:'Oyunlar - karaoke - filmler - ikiniz arasında canlı sorular, devam mı edeceksiniz yoksa geçecek misiniz?', title:'Yeni biriyle <span class="grad">konuş</span>.',
       lead:'Tek dokunuşla rastgele bir yabancıyla anonim, yalnızca metin sohbetine bağlanırsın. İsim yok, kayıt yok. Mesajlar aranızda iletilir ve asla saklanmaz.',
       bubbleThem:'Kafamdan kaçmaya geldim 🙂‍↕️', bubbleMe:'Hadi birlikte kaçalım 😎',
       start:'Sohbete başla', feat1:'<b>%100 anonim</b> — hesap yok', feat2:'<b>Yalnızca metin</b> — kamera yok', feat3:'<b>Ücretsiz</b> — her zaman',
@@ -748,7 +748,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
       disconnected:'Yabancı ayrıldı', disconnectedMsg:'Yabancının bağlantısı kesildi. Yeni biriyle konuşmak için “Skip”ye dokun.',
       reported:'Bildirildi', reportedMsg:'Teşekkürler — bildirildi ve sohbet bitti. Yeni bir yabancı için “Skip”ye dokun.',
       slow:'Mesajlar arasında biraz yavaşla 🙂', connLost:'bağlantı koptu… yeniden deneniyor' },
-    hi: { slogan:'दो अजनबी मिले… या करीब आएंगे या उड़ जाएंगे 🔥 — चलो उड़ते हैं!', badge:'गुमनाम · मुफ़्त · बिना साइन-अप', title:'किसी <span class="grad">नए</span> से बात करो।',
+    hi: { slogan:'दो अजनबी मिले… या करीब आएंगे या उड़ जाएंगे 🔥 — चलो उड़ते हैं!', badge:'गेम्स - कराओके - फिल्में - तुम दोनों के बीच लाइव सवाल, जारी रखोगे या स्किप करोगे?', title:'किसी <span class="grad">नए</span> से बात करो।',
       lead:'एक टैप और तुम किसी अनजान व्यक्ति से गुमनाम, सिर्फ़ टेक्स्ट चैट में जुड़ जाते हो। कोई नाम नहीं, कोई साइन-अप नहीं। संदेश तुम दोनों के बीच भेजे जाते हैं और कभी सेव नहीं होते।',
       bubbleThem:'मैं अपने दिमाग से भागने आया हूँ 🙂‍↕️', bubbleMe:'चलो साथ भागते हैं 😎',
       start:'चैट शुरू करो', feat1:'<b>100% गुमनाम</b> — कोई अकाउंट नहीं', feat2:'<b>सिर्फ़ टेक्स्ट</b> — कोई कैमरा नहीं', feat3:'<b>मुफ़्त</b> — हमेशा',
@@ -761,7 +761,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
       disconnected:'अजनबी डिस्कनेक्ट हो गया', disconnectedMsg:'अजनबी डिस्कनेक्ट हो गया। किसी नए से बात करने के लिए “Skip” दबाओ।',
       reported:'रिपोर्ट हो गई', reportedMsg:'धन्यवाद — रिपोर्ट हो गई और चैट समाप्त। नए अजनबी के लिए “Skip” दबाओ।',
       slow:'संदेशों के बीच थोड़ा धीरे 🙂', connLost:'कनेक्शन टूट गया… फिर कोशिश' },
-    zh: { slogan:'两个陌生人相遇了…要么靠近，要么飞走 🔥 — 一起飞吧！', badge:'匿名 · 免费 · 无需注册', title:'和<span class="grad">新朋友</span>聊聊。',
+    zh: { slogan:'两个陌生人相遇了…要么靠近，要么飞走 🔥 — 一起飞吧！', badge:'游戏 - 卡拉OK - 电影 - 你们之间的实时问题，会继续还是跳过？', title:'和<span class="grad">新朋友</span>聊聊。',
       lead:'轻点一下，你就会与一位随机陌生人配对，进行匿名纯文字聊天。没有名字，无需注册。消息只在你们之间传递，永不保存。',
       bubbleThem:'我是来逃离自己的脑子的 🙂‍↕️', bubbleMe:'我们一起逃吧 😎',
       start:'开始聊天', feat1:'<b>100% 匿名</b> — 无需账号', feat2:'<b>纯文字</b> — 没有摄像头', feat3:'<b>免费</b> — 永远',
@@ -774,7 +774,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
       disconnected:'对方已断开', disconnectedMsg:'对方已断开连接。点击“Skip”和新朋友聊天。',
       reported:'已举报', reportedMsg:'谢谢 — 已举报，聊天结束。点击“Skip”找新陌生人。',
       slow:'消息之间慢一点 🙂', connLost:'连接丢失…正在重试' },
-    ja: { slogan:'二人の見知らぬ人が出会った…近づくか、飛んでいくか 🔥 — 飛ぼう！', badge:'匿名 · 無料 · 登録不要', title:'<span class="grad">新しい誰か</span>と話そう。',
+    ja: { slogan:'二人の見知らぬ人が出会った…近づくか、飛んでいくか 🔥 — 飛ぼう！', badge:'ゲーム - カラオケ - 映画 - 二人のライブ質問、続ける？それともスキップ？', title:'<span class="grad">新しい誰か</span>と話そう。',
       lead:'ワンタップで、ランダムな見知らぬ人と匿名のテキストチャットでつながります。名前も登録も不要。メッセージは二人の間だけでやり取りされ、保存されません。',
       bubbleThem:'自分の頭から逃げに来た 🙂‍↕️', bubbleMe:'一緒に逃げよう 😎',
       start:'チャットを始める', feat1:'<b>100% 匿名</b> — アカウント不要', feat2:'<b>テキストのみ</b> — カメラなし', feat3:'<b>無料</b> — ずっと',
@@ -786,15 +786,325 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
       hiFrom:'{where} の見知らぬ人とつながりました。挨拶しよう 👋', typing:'相手が入力中…',
       disconnected:'相手が切断しました', disconnectedMsg:'相手が切断しました。“Skip”をタップして新しい人と話しましょう。',
       reported:'報告しました', reportedMsg:'ありがとう — 報告してチャットを終了しました。“Skip”で新しい人へ。',
-      slow:'メッセージの間隔を少し空けて 🙂', connLost:'接続が切れました…再試行中' }
+      slow:'メッセージの間隔を少し空けて 🙂', connLost:'接続が切れました…再試行中' },
 
 
+    it: { slogan:"Due sconosciuti si sono incontrati… o si avvicinano o volano via 🔥 — voliamo!",
+      badge:"Giochi - karaoke - film - domande dal vivo tra voi due, continuerete o salterete?",
+      title:"Parla con qualcuno di <span class=\"grad\">nuovo</span>.",
+      lead:"Un tocco e sei abbinato a uno sconosciuto a caso in una chat anonima solo testo. Niente nomi, niente registrazione. I messaggi vengono trasmessi tra voi e mai salvati.",
+      bubbleThem:"Sono qui per scappare dalla mia testa 🙂‍↕️",
+      bubbleMe:"Scappiamo insieme 😎",
+      start:"Inizia la chat",
+      feat1:"<b>100% anonimo</b> — nessun account",
+      feat2:"<b>Solo testo</b> — niente fotocamera",
+      feat3:"<b>Gratis</b> — sempre",
+      rules:"Toccando “Inizia la chat” confermi di avere almeno 18 anni e accetti di essere rispettoso. Non condividere mai informazioni personali con uno sconosciuto. Se qualcuno ti disturba, tocca subito “Segnala” o “Salta”.",
+      searchingTitle:"Cerco uno sconosciuto…",
+      searchingSub:"Aspetta qualche secondo — ti collegherai appena qualcuno entra.",
+      cancel:"Annulla",
+      report:"Segnala",
+      end:"Fine",
+      next:"Salta",
+      send:"Invia",
+      placeholder:"Scrivi un messaggio…",
+      footer:"Strange Talk — chat anonima gratuita. Sii gentile e non condividere mai informazioni personali.",
+      online:"online ora",
+      connected:"Collegato a uno sconosciuto",
+      hi:"Sei collegato a uno sconosciuto. Saluta 👋",
+      hiFrom:"Sei collegato a uno sconosciuto di {where}. Saluta 👋",
+      typing:"Lo sconosciuto sta scrivendo…",
+      disconnected:"Lo sconosciuto si è disconnesso",
+      disconnectedMsg:"Lo sconosciuto si è disconnesso. Tocca “Salta” per parlare con qualcuno di nuovo.",
+      reported:"Segnalato",
+      reportedMsg:"Grazie — segnalato e chat terminata. Tocca “Salta” per un nuovo sconosciuto.",
+      slow:"Rallenta un po’ tra i messaggi 🙂",
+      connLost:"connessione persa… riprovo" },
+    nl: { slogan:"Twee vreemden ontmoetten elkaar… ze klikken of vliegen weg 🔥 — laten we vliegen!",
+      badge:"Games - karaoke - films - live vragen tussen jullie twee, gaan jullie door of slaan jullie over?",
+      title:"Praat met iemand <span class=\"grad\">nieuws</span>.",
+      lead:"Eén tik en je wordt gekoppeld aan een willekeurige vreemde in een anonieme chat met alleen tekst. Geen namen, geen registratie. Berichten worden tussen jullie doorgegeven en nooit opgeslagen.",
+      bubbleThem:"Ik ben hier om uit mijn hoofd te ontsnappen 🙂‍↕️",
+      bubbleMe:"Laten we samen ontsnappen 😎",
+      start:"Start chat",
+      feat1:"<b>100% anoniem</b> — geen account",
+      feat2:"<b>Alleen tekst</b> — geen camera",
+      feat3:"<b>Gratis</b> — altijd",
+      rules:"Door op “Start chat” te tikken bevestig je dat je 18 of ouder bent en respectvol zult zijn. Deel nooit persoonlijke informatie met een vreemde. Als iemand je lastigvalt, tik dan meteen op “Melden” of “Overslaan”.",
+      searchingTitle:"Op zoek naar een vreemde…",
+      searchingSub:"Wacht een paar seconden — je verbindt zodra iemand meedoet.",
+      cancel:"Annuleren",
+      report:"Melden",
+      end:"Einde",
+      next:"Overslaan",
+      send:"Versturen",
+      placeholder:"Typ een bericht…",
+      footer:"Strange Talk — gratis anonieme chat. Wees aardig en deel nooit persoonlijke informatie.",
+      online:"nu online",
+      connected:"Verbonden met een vreemde",
+      hi:"Je bent verbonden met een vreemde. Zeg hallo 👋",
+      hiFrom:"Je bent verbonden met een vreemde uit {where}. Zeg hallo 👋",
+      typing:"Vreemde is aan het typen…",
+      disconnected:"Vreemde is losgekoppeld",
+      disconnectedMsg:"De vreemde is losgekoppeld. Tik op “Overslaan” om met iemand nieuws te praten.",
+      reported:"Gemeld",
+      reportedMsg:"Bedankt — gemeld en chat beëindigd. Tik op “Overslaan” voor een nieuwe vreemde.",
+      slow:"Doe iets rustiger tussen berichten 🙂",
+      connLost:"verbinding verloren… opnieuw proberen" },
+    ko: { slogan:"두 낯선 사람이 만났어요… 가까워지거나 날아가거나 🔥 — 날아가요!",
+      badge:"게임 - 노래방 - 영화 - 두 사람 사이의 실시간 질문, 계속할까요 건너뛸까요?",
+      title:"<span class=\"grad\">새로운 사람</span>과 이야기하세요.",
+      lead:"한 번 탭하면 익명 텍스트 전용 채팅에서 무작위 낯선 사람과 연결됩니다. 이름도 가입도 없습니다. 메시지는 두 사람 사이에서만 전달되고 저장되지 않습니다.",
+      bubbleThem:"제 머릿속에서 도망치러 왔어요 🙂‍↕️",
+      bubbleMe:"같이 도망가요 😎",
+      start:"채팅 시작",
+      feat1:"<b>100% 익명</b> — 계정 없음",
+      feat2:"<b>텍스트만</b> — 카메라 없음",
+      feat3:"<b>무료</b> — 항상",
+      rules:"“채팅 시작”을 탭하면 18세 이상이며 존중하겠다고 확인하는 것입니다. 낯선 사람에게 개인정보를 절대 공유하지 마세요. 누군가 괴롭히면 바로 “신고”나 “건너뛰기”를 탭하세요.",
+      searchingTitle:"낯선 사람을 찾는 중…",
+      searchingSub:"몇 초만 기다리세요 — 누군가 들어오면 바로 연결됩니다.",
+      cancel:"취소",
+      report:"신고",
+      end:"종료",
+      next:"건너뛰기",
+      send:"보내기",
+      placeholder:"메시지 입력…",
+      footer:"Strange Talk — 무료 익명 채팅. 친절하게 대하고 개인정보를 절대 공유하지 마세요.",
+      online:"지금 온라인",
+      connected:"낯선 사람과 연결됨",
+      hi:"낯선 사람과 연결됐어요. 인사하세요 👋",
+      hiFrom:"{where}의 낯선 사람과 연결됐어요. 인사하세요 👋",
+      typing:"상대방이 입력 중…",
+      disconnected:"상대방 연결이 끊겼어요",
+      disconnectedMsg:"상대방 연결이 끊겼어요. “건너뛰기”를 눌러 새로운 사람과 이야기하세요.",
+      reported:"신고됨",
+      reportedMsg:"감사합니다 — 신고했고 채팅이 종료됐어요. “건너뛰기”로 새 사람을 만나세요.",
+      slow:"메시지 사이를 조금 천천히 🙂",
+      connLost:"연결이 끊겼어요… 다시 시도 중" },
+    id: { slogan:"Dua orang asing bertemu… mereka cocok, atau terbang pergi 🔥 — ayo terbang!",
+      badge:"Game - karaoke - film - pertanyaan langsung di antara kalian berdua, lanjut atau lewati?",
+      title:"Ngobrol dengan orang <span class=\"grad\">baru</span>.",
+      lead:"Satu ketukan dan kamu dipasangkan dengan orang asing acak dalam chat anonim hanya teks. Tanpa nama, tanpa daftar. Pesan diteruskan di antara kalian dan tidak pernah disimpan.",
+      bubbleThem:"Aku di sini untuk kabur dari kepalaku 🙂‍↕️",
+      bubbleMe:"Ayo kabur bersama 😎",
+      start:"Mulai chat",
+      feat1:"<b>100% anonim</b> — tanpa akun",
+      feat2:"<b>Hanya teks</b> — tanpa kamera",
+      feat3:"<b>Gratis</b> — selalu",
+      rules:"Dengan mengetuk “Mulai chat” kamu mengonfirmasi berusia 18 tahun atau lebih dan setuju untuk bersikap sopan. Jangan pernah membagikan informasi pribadi kepada orang asing. Jika seseorang mengganggumu, segera ketuk “Laporkan” atau “Lewati”.",
+      searchingTitle:"Mencari orang asing…",
+      searchingSub:"Tunggu beberapa detik — kamu akan terhubung begitu seseorang bergabung.",
+      cancel:"Batal",
+      report:"Laporkan",
+      end:"Selesai",
+      next:"Lewati",
+      send:"Kirim",
+      placeholder:"Ketik pesan…",
+      footer:"Strange Talk — chat anonim gratis. Bersikaplah baik dan jangan pernah membagikan informasi pribadi.",
+      online:"online sekarang",
+      connected:"Terhubung dengan orang asing",
+      hi:"Kamu terhubung dengan orang asing. Sapa 👋",
+      hiFrom:"Kamu terhubung dengan orang asing dari {where}. Sapa 👋",
+      typing:"Orang asing sedang mengetik…",
+      disconnected:"Orang asing terputus",
+      disconnectedMsg:"Orang asing terputus. Ketuk “Lewati” untuk ngobrol dengan orang baru.",
+      reported:"Dilaporkan",
+      reportedMsg:"Terima kasih — dilaporkan dan chat berakhir. Ketuk “Lewati” untuk orang asing baru.",
+      slow:"Pelan-pelan sedikit di antara pesan 🙂",
+      connLost:"koneksi hilang… mencoba lagi" },
+    ur: { slogan:"دو اجنبی ملے… یا قریب آئیں گے یا اڑ جائیں گے 🔥 — چلو اڑتے ہیں!",
+      badge:"گیمز - کراوکے - فلمیں - تم دونوں کے درمیان لائیو سوالات، جاری رکھو گے یا چھوڑ دو گے؟",
+      title:"کسی <span class=\"grad\">نئے</span> سے بات کریں۔",
+      lead:"ایک ٹیپ اور تم کسی بے ترتیب اجنبی سے گمنام، صرف متن والی چیٹ میں جڑ جاتے ہو۔ کوئی نام نہیں، کوئی سائن اپ نہیں۔ پیغامات تم دونوں کے درمیان بھیجے جاتے ہیں اور کبھی محفوظ نہیں ہوتے۔",
+      bubbleThem:"میں اپنے دماغ سے بھاگنے آیا ہوں 🙂‍↕️",
+      bubbleMe:"چلو ساتھ بھاگتے ہیں 😎",
+      start:"چیٹ شروع کریں",
+      feat1:"<b>100% گمنام</b> — کوئی اکاؤنٹ نہیں",
+      feat2:"<b>صرف متن</b> — کوئی کیمرہ نہیں",
+      feat3:"<b>مفت</b> — ہمیشہ",
+      rules:"“چیٹ شروع کریں” دبا کر تم تصدیق کرتے ہو کہ تمہاری عمر 18 سال یا زیادہ ہے اور تم احترام کرو گے۔ کسی اجنبی کے ساتھ اپنی ذاتی معلومات کبھی شیئر نہ کرو۔ اگر کوئی تنگ کرے تو فوراً “رپورٹ” یا “چھوڑیں” دباؤ۔",
+      searchingTitle:"کسی اجنبی کو تلاش کر رہے ہیں…",
+      searchingSub:"چند سیکنڈ رکو — کوئی شامل ہوتے ہی تم جڑ جاؤ گے۔",
+      cancel:"منسوخ کریں",
+      report:"رپورٹ",
+      end:"ختم",
+      next:"چھوڑیں",
+      send:"بھیجیں",
+      placeholder:"پیغام لکھیں…",
+      footer:"Strange Talk — مفت گمنام چیٹ۔ مہربان بنو اور اپنی ذاتی معلومات کبھی شیئر نہ کرو۔",
+      online:"ابھی آن لائن",
+      connected:"کسی اجنبی سے جڑے ہو",
+      hi:"تم کسی اجنبی سے جڑے ہو۔ سلام کہو 👋",
+      hiFrom:"تم {where} کے کسی اجنبی سے جڑے ہو۔ سلام کہو 👋",
+      typing:"اجنبی لکھ رہا ہے…",
+      disconnected:"اجنبی منقطع ہو گیا",
+      disconnectedMsg:"اجنبی منقطع ہو گیا۔ کسی نئے سے بات کرنے کے لیے “چھوڑیں” دباؤ۔",
+      reported:"رپورٹ ہو گئی",
+      reportedMsg:"شکریہ — رپورٹ ہو گئی اور چیٹ ختم۔ نئے اجنبی کے لیے “چھوڑیں” دباؤ۔",
+      slow:"پیغامات کے درمیان تھوڑا آہستہ 🙂",
+      connLost:"کنکشن ٹوٹ گیا… دوبارہ کوشش" },
+    bn: { slogan:"দুই অপরিচিতের দেখা হলো… হয় কাছাকাছি আসবে নয় উড়ে যাবে 🔥 — চলো উড়ি!",
+      badge:"গেমস - কারাওকে - সিনেমা - তোমাদের দুজনের মধ্যে লাইভ প্রশ্ন, চালিয়ে যাবে নাকি এড়িয়ে যাবে?",
+      title:"নতুন <span class=\"grad\">কারো</span> সাথে কথা বলুন।",
+      lead:"এক ট্যাপেই তুমি একজন এলোমেলো অপরিচিতের সাথে বেনামি, শুধু টেক্সট চ্যাটে যুক্ত হয়ে যাও। কোনো নাম নেই, সাইন-আপ নেই। বার্তা তোমাদের দুজনের মধ্যে পাঠানো হয় এবং কখনো সংরক্ষণ করা হয় না।",
+      bubbleThem:"আমি আমার মাথা থেকে পালাতে এসেছি 🙂‍↕️",
+      bubbleMe:"চলো একসাথে পালাই 😎",
+      start:"চ্যাট শুরু করুন",
+      feat1:"<b>100% বেনামি</b> — কোনো অ্যাকাউন্ট নেই",
+      feat2:"<b>শুধু টেক্সট</b> — কোনো ক্যামেরা নেই",
+      feat3:"<b>ফ্রি</b> — সবসময়",
+      rules:"“চ্যাট শুরু করুন” চাপ দিয়ে তুমি নিশ্চিত করছ তোমার বয়স 18 বা তার বেশি এবং তুমি সম্মানজনক থাকবে। অপরিচিতের সাথে কখনো ব্যক্তিগত তথ্য শেয়ার করো না। কেউ বিরক্ত করলে সঙ্গে সঙ্গে “রিপোর্ট” বা “এড়িয়ে যান” চাপো।",
+      searchingTitle:"একজন অপরিচিতকে খুঁজছি…",
+      searchingSub:"কয়েক সেকেন্ড অপেক্ষা করো — কেউ যোগ দিলেই তুমি যুক্ত হয়ে যাবে।",
+      cancel:"বাতিল",
+      report:"রিপোর্ট",
+      end:"শেষ",
+      next:"এড়িয়ে যান",
+      send:"পাঠান",
+      placeholder:"বার্তা লিখুন…",
+      footer:"Strange Talk — ফ্রি বেনামি চ্যাট। সদয় হও এবং কখনো ব্যক্তিগত তথ্য শেয়ার করো না।",
+      online:"এখন অনলাইন",
+      connected:"একজন অপরিচিতের সাথে যুক্ত",
+      hi:"তুমি একজন অপরিচিতের সাথে যুক্ত। হাই বলো 👋",
+      hiFrom:"তুমি {where} এর একজন অপরিচিতের সাথে যুক্ত। হাই বলো 👋",
+      typing:"অপরিচিত লিখছে…",
+      disconnected:"অপরিচিত বিচ্ছিন্ন হয়ে গেছে",
+      disconnectedMsg:"অপরিচিত বিচ্ছিন্ন হয়ে গেছে। নতুন কারো সাথে কথা বলতে “এড়িয়ে যান” চাপো।",
+      reported:"রিপোর্ট হয়েছে",
+      reportedMsg:"ধন্যবাদ — রিপোর্ট হয়েছে এবং চ্যাট শেষ। নতুন অপরিচিতের জন্য “এড়িয়ে যান” চাপো।",
+      slow:"বার্তার মাঝে একটু ধীরে 🙂",
+      connLost:"সংযোগ হারিয়ে গেছে… আবার চেষ্টা" },
+    fa: { slogan:"دو غریبه به هم رسیدند… یا نزدیک می‌شوند یا پرواز می‌کنند 🔥 — بیا پرواز کنیم!",
+      badge:"بازی‌ها - کارائوکه - فیلم‌ها - سؤال‌های زنده بین شما دو نفر، ادامه می‌دهید یا رد می‌کنید؟",
+      title:"با یک نفر <span class=\"grad\">جدید</span> صحبت کن.",
+      lead:"با یک ضربه به یک غریبه تصادفی در چت ناشناس فقط متنی وصل می‌شوی. بدون نام، بدون ثبت‌نام. پیام‌ها بین شما دو نفر ردوبدل می‌شوند و هرگز ذخیره نمی‌شوند.",
+      bubbleThem:"آمدم از سرم فرار کنم 🙂‍↕️",
+      bubbleMe:"بیا با هم فرار کنیم 😎",
+      start:"شروع چت",
+      feat1:"<b>100% ناشناس</b> — بدون حساب",
+      feat2:"<b>فقط متن</b> — بدون دوربین",
+      feat3:"<b>رایگان</b> — همیشه",
+      rules:"با زدن «شروع چت» تأیید می‌کنی که 18 سال یا بیشتر داری و محترمانه رفتار می‌کنی. هرگز اطلاعات شخصی را با غریبه به اشتراک نگذار. اگر کسی اذیتت کرد، فوراً «گزارش» یا «رد کن» را بزن.",
+      searchingTitle:"در حال پیدا کردن یک غریبه…",
+      searchingSub:"چند ثانیه صبر کن — به محض اینکه کسی بیاید وصل می‌شوی.",
+      cancel:"لغو",
+      report:"گزارش",
+      end:"پایان",
+      next:"رد کن",
+      send:"ارسال",
+      placeholder:"پیام بنویس…",
+      footer:"Strange Talk — چت ناشناس رایگان. مهربان باش و هرگز اطلاعات شخصی را به اشتراک نگذار.",
+      online:"الآن آنلاین",
+      connected:"به یک غریبه وصل شدی",
+      hi:"به یک غریبه وصل شدی. سلام کن 👋",
+      hiFrom:"به یک غریبه از {where} وصل شدی. سلام کن 👋",
+      typing:"غریبه در حال نوشتن است…",
+      disconnected:"غریبه قطع شد",
+      disconnectedMsg:"غریبه قطع شد. برای صحبت با یک نفر جدید «رد کن» را بزن.",
+      reported:"گزارش شد",
+      reportedMsg:"ممنون — گزارش شد و چت تمام شد. برای غریبه جدید «رد کن» را بزن.",
+      slow:"بین پیام‌ها کمی آرام‌تر 🙂",
+      connLost:"اتصال قطع شد… تلاش دوباره" },
+    pl: { slogan:"Dwoje obcych się spotkało… albo się zbliżą, albo odlecą 🔥 — lećmy!",
+      badge:"Gry - karaoke - filmy - pytania na żywo między wami, będziecie kontynuować czy pominięcie?",
+      title:"Porozmawiaj z kimś <span class=\"grad\">nowym</span>.",
+      lead:"Jedno stuknięcie i łączysz się z losowym obcym na anonimowym czacie tylko tekstowym. Bez nazw, bez rejestracji. Wiadomości są przekazywane między wami i nigdy nie są zapisywane.",
+      bubbleThem:"Jestem tu, żeby uciec od własnej głowy 🙂‍↕️",
+      bubbleMe:"Uciekajmy razem 😎",
+      start:"Rozpocznij czat",
+      feat1:"<b>100% anonimowo</b> — bez konta",
+      feat2:"<b>Tylko tekst</b> — bez kamery",
+      feat3:"<b>Za darmo</b> — zawsze",
+      rules:"Stukając „Rozpocznij czat”, potwierdzasz, że masz co najmniej 18 lat i będziesz okazywać szacunek. Nigdy nie udostępniaj obcemu danych osobowych. Jeśli ktoś cię niepokoi, od razu stuknij „Zgłoś” lub „Pomiń”.",
+      searchingTitle:"Szukam obcego…",
+      searchingSub:"Poczekaj kilka sekund — połączysz się, gdy tylko ktoś dołączy.",
+      cancel:"Anuluj",
+      report:"Zgłoś",
+      end:"Koniec",
+      next:"Pomiń",
+      send:"Wyślij",
+      placeholder:"Wpisz wiadomość…",
+      footer:"Strange Talk — darmowy anonimowy czat. Bądź miły i nigdy nie udostępniaj danych osobowych.",
+      online:"teraz online",
+      connected:"Połączono z obcym",
+      hi:"Jesteś połączony z obcym. Przywitaj się 👋",
+      hiFrom:"Jesteś połączony z obcym z {where}. Przywitaj się 👋",
+      typing:"Obcy pisze…",
+      disconnected:"Obcy się rozłączył",
+      disconnectedMsg:"Obcy się rozłączył. Stuknij „Pomiń”, aby porozmawiać z kimś nowym.",
+      reported:"Zgłoszono",
+      reportedMsg:"Dziękujemy — zgłoszono i czat zakończony. Stuknij „Pomiń” dla nowego obcego.",
+      slow:"Trochę wolniej między wiadomościami 🙂",
+      connLost:"utracono połączenie… ponawiam" },
+    vi: { slogan:"Hai người lạ gặp nhau… hoặc gần lại, hoặc bay đi 🔥 — cùng bay nào!",
+      badge:"Trò chơi - karaoke - phim - câu hỏi trực tiếp giữa hai bạn, tiếp tục hay bỏ qua?",
+      title:"Trò chuyện với người <span class=\"grad\">mới</span>.",
+      lead:"Một lần chạm và bạn được ghép với một người lạ ngẫu nhiên trong cuộc trò chuyện ẩn danh chỉ bằng văn bản. Không tên, không đăng ký. Tin nhắn được chuyển giữa hai bạn và không bao giờ lưu lại.",
+      bubbleThem:"Tôi ở đây để trốn khỏi đầu mình 🙂‍↕️",
+      bubbleMe:"Cùng trốn đi 😎",
+      start:"Bắt đầu chat",
+      feat1:"<b>100% ẩn danh</b> — không tài khoản",
+      feat2:"<b>Chỉ văn bản</b> — không máy ảnh",
+      feat3:"<b>Miễn phí</b> — luôn luôn",
+      rules:"Chạm “Bắt đầu chat” nghĩa là bạn xác nhận đã đủ 18 tuổi và sẽ tôn trọng người khác. Đừng bao giờ chia sẻ thông tin cá nhân với người lạ. Nếu ai làm phiền, hãy chạm ngay “Báo cáo” hoặc “Bỏ qua”.",
+      searchingTitle:"Đang tìm người lạ…",
+      searchingSub:"Chờ vài giây — bạn sẽ kết nối ngay khi có người tham gia.",
+      cancel:"Hủy",
+      report:"Báo cáo",
+      end:"Kết thúc",
+      next:"Bỏ qua",
+      send:"Gửi",
+      placeholder:"Nhập tin nhắn…",
+      footer:"Strange Talk — chat ẩn danh miễn phí. Hãy tử tế và đừng bao giờ chia sẻ thông tin cá nhân.",
+      online:"đang trực tuyến",
+      connected:"Đã kết nối với người lạ",
+      hi:"Bạn đã kết nối với một người lạ. Chào đi 👋",
+      hiFrom:"Bạn đã kết nối với người lạ từ {where}. Chào đi 👋",
+      typing:"Người lạ đang nhập…",
+      disconnected:"Người lạ đã ngắt kết nối",
+      disconnectedMsg:"Người lạ đã ngắt kết nối. Chạm “Bỏ qua” để trò chuyện với người mới.",
+      reported:"Đã báo cáo",
+      reportedMsg:"Cảm ơn — đã báo cáo và kết thúc chat. Chạm “Bỏ qua” để gặp người lạ mới.",
+      slow:"Chậm lại một chút giữa các tin nhắn 🙂",
+      connLost:"mất kết nối… đang thử lại" },
+    th: { slogan:"คนแปลกหน้าสองคนเจอกัน… จะใกล้กันหรือบินหนีไป 🔥 — บินกันเถอะ!",
+      badge:"เกม - คาราโอเกะ - หนัง - คำถามสดระหว่างคุณสองคน จะคุยต่อหรือข้าม?",
+      title:"คุยกับคน<span class=\"grad\">ใหม่</span>",
+      lead:"แตะครั้งเดียว คุณจะจับคู่กับคนแปลกหน้าแบบสุ่มในแชทไม่ระบุตัวตนแบบข้อความเท่านั้น ไม่มีชื่อ ไม่ต้องสมัคร ข้อความส่งระหว่างคุณสองคนและไม่ถูกบันทึกเลย",
+      bubbleThem:"ฉันมาหนีจากหัวตัวเอง 🙂‍↕️",
+      bubbleMe:"หนีไปด้วยกันเถอะ 😎",
+      start:"เริ่มแชท",
+      feat1:"<b>ไม่ระบุตัวตน 100%</b> — ไม่มีบัญชี",
+      feat2:"<b>ข้อความเท่านั้น</b> — ไม่มีกล้อง",
+      feat3:"<b>ฟรี</b> — ตลอดไป",
+      rules:"การแตะ “เริ่มแชท” คือคุณยืนยันว่าอายุ 18 ปีขึ้นไปและจะให้เกียรติกัน อย่าแชร์ข้อมูลส่วนตัวกับคนแปลกหน้า ถ้าใครรบกวน ให้แตะ “รายงาน” หรือ “ข้าม” ทันที",
+      searchingTitle:"กำลังหาคนแปลกหน้า…",
+      searchingSub:"รอไม่กี่วินาที — คุณจะเชื่อมต่อทันทีที่มีคนเข้ามา",
+      cancel:"ยกเลิก",
+      report:"รายงาน",
+      end:"จบ",
+      next:"ข้าม",
+      send:"ส่ง",
+      placeholder:"พิมพ์ข้อความ…",
+      footer:"Strange Talk — แชทไม่ระบุตัวตนฟรี จงใจดีและอย่าแชร์ข้อมูลส่วนตัวเลย",
+      online:"ออนไลน์ตอนนี้",
+      connected:"เชื่อมต่อกับคนแปลกหน้าแล้ว",
+      hi:"คุณเชื่อมต่อกับคนแปลกหน้าแล้ว ทักทายสิ 👋",
+      hiFrom:"คุณเชื่อมต่อกับคนแปลกหน้าจาก {where} แล้ว ทักทายสิ 👋",
+      typing:"คนแปลกหน้ากำลังพิมพ์…",
+      disconnected:"คนแปลกหน้าตัดการเชื่อมต่อ",
+      disconnectedMsg:"คนแปลกหน้าตัดการเชื่อมต่อ แตะ “ข้าม” เพื่อคุยกับคนใหม่",
+      reported:"รายงานแล้ว",
+      reportedMsg:"ขอบคุณ — รายงานแล้วและจบแชท แตะ “ข้าม” เพื่อเจอคนแปลกหน้าใหม่",
+      slow:"ช้าลงหน่อยระหว่างข้อความ 🙂",
+      connLost:"การเชื่อมต่อหาย… กำลังลองใหม่" },
   };
   var T = LANGS.en;
   function applyLang(code) {
     if (!LANGS[code]) return;
     T = LANGS[code]; document.documentElement.lang = code;
-    document.documentElement.dir = (code === 'ar') ? 'rtl' : 'ltr';
+    document.documentElement.dir = (code === 'ar' || code === 'ur' || code === 'fa') ? 'rtl' : 'ltr'; window.__langCode = code;
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var v = T[el.getAttribute('data-i18n')]; if (v) el.textContent = v;
     });
@@ -807,9 +1117,10 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
   }
   (function () {
     var prefs = navigator.languages || [navigator.language || 'en'];
+    window.__phoneLang = '';
     for (var i = 0; i < prefs.length; i++) {
       var code = String(prefs[i]).toLowerCase().split('-')[0];
-      if (LANGS[code]) { applyLang(code); break; }
+      if (LANGS[code]) { window.__phoneLang = code; applyLang(code); break; }
     }
     // Egypt + Arab countries always see Arabic, whatever the device language.
     var BY_COUNTRY = {};
@@ -822,11 +1133,11 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
     ['TR'].forEach(function(c){BY_COUNTRY[c]='tr';});
     ['IN'].forEach(function(c){BY_COUNTRY[c]='hi';});
     ['CN','TW','HK','SG','MO'].forEach(function(c){BY_COUNTRY[c]='zh';});
-    ['JP'].forEach(function(c){BY_COUNTRY[c]='ja';});
+    ['JP'].forEach(function(c){BY_COUNTRY[c]='ja';});['IT'].forEach(function(c){BY_COUNTRY[c]='it';});['NL'].forEach(function(c){BY_COUNTRY[c]='nl';});['KR'].forEach(function(c){BY_COUNTRY[c]='ko';});['ID','MY'].forEach(function(c){BY_COUNTRY[c]='id';});['PK'].forEach(function(c){BY_COUNTRY[c]='ur';});['BD'].forEach(function(c){BY_COUNTRY[c]='bn';});['IR','AF'].forEach(function(c){BY_COUNTRY[c]='fa';});['PL'].forEach(function(c){BY_COUNTRY[c]='pl';});['VN'].forEach(function(c){BY_COUNTRY[c]='vi';});['TH'].forEach(function(c){BY_COUNTRY[c]='th';});
     window.__langByCountry = BY_COUNTRY;
     fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(j){
       var cc = String((j && j.country_code) || '').toUpperCase();
-      applyLang(BY_COUNTRY[cc] || 'en');
+      if(!window.__phoneLang && BY_COUNTRY[cc])applyLang(BY_COUNTRY[cc]);
     }).catch(function(){});
   })();
   var screens = {
@@ -846,11 +1157,11 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
   function show(name) {
     for (var k in screens) screens[k].classList.toggle('active', k === name);
   }
-    function showVip(fl){document.querySelectorAll('video[src="/owner.mp4"]').forEach(function(x){x.remove();});document.querySelectorAll('.vip-wrap').forEach(function(x){x.remove();});var d=document.createElement('div');d.className='vip-entry';var siren=window.__vipOwner?' <span class="sirenWrap" style="width:22px;height:22px;vertical-align:-2px"><span class="siren" style="font-size:20px">🚨</span></span>':'';var badge=window.__vipOwner?' <svg width="22" height="22" viewBox="0 0 100 100" style="vertical-align:-8px"><path fill="#1d9bf0" d="M50 2l9 12 15-4 4 15 15 4-4 15 12 9-12 9 4 15-15 4-4 15-15-4-9 12-9-12-15 4-4-15-15-4 4-15L2 53l12-9-4-15 15-4 4-15 15 4z"/><path fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M32 52l13 13 25-28"/></svg> ':'';d.innerHTML=window.__vipOwner?(siren+badge+(window.__vipText||'')):((window.__vipText||'🦁 دخول عضو مميز فئة ذهبية ✔️')+' '+(fl||''));var wrap=document.createElement('div');wrap.className='vip-wrap';wrap.style.cssText='display:flex;flex-direction:column;align-items:center;align-self:center;direction:ltr';d.style.order='1';wrap.appendChild(d);messagesEl.appendChild(wrap); if(window.__vipOwner){var v=document.createElement('video');v.src='/owner.mp4';v.autoplay=true;v.muted=true;v.playsInline=true;v.style.order='2';v.style.cssText='display:block;order:2;width:100vw;height:66vh;object-fit:cover;border-radius:0;margin:6px 0;align-self:center';wrap.appendChild(v);v.onended=function(){v.remove();};setTimeout(function(){v.remove();},33000);}messagesEl.scrollTop=messagesEl.scrollHeight;setTimeout(function(){wrap.remove();},window.__vipOwner?33000:10000);}
+    function showVip(fl){document.querySelectorAll('video[src="/owner.mp4"]').forEach(function(x){x.remove();});document.querySelectorAll('.vip-wrap').forEach(function(x){x.remove();});var d=document.createElement('div');d.className='vip-entry';var siren=window.__vipOwner?' <span class="sirenWrap" style="width:22px;height:22px;vertical-align:-2px"><span class="siren" style="font-size:20px">🚨</span></span>':'';var badge=window.__vipOwner?' <svg width="22" height="22" viewBox="0 0 100 100" style="vertical-align:-8px"><path fill="#1d9bf0" d="M50 2l9 12 15-4 4 15 15 4-4 15 12 9-12 9 4 15-15 4-4 15-15-4-9 12-9-12-15 4-4-15-15-4 4-15L2 53l12-9-4-15 15-4 4-15 15 4z"/><path fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M32 52l13 13 25-28"/></svg> ':'';d.innerHTML=window.__vipOwner?(siren+badge+(window.__vipText||'')):((window.__vipText||'🦁 دخول عضو مميز فئة ذهبية ✔️')+' '+(fl||''));var wrap=document.createElement('div');wrap.className='vip-wrap';wrap.style.cssText='display:flex;flex-direction:column;align-items:center;align-self:center;direction:ltr';d.style.order='1';wrap.appendChild(d);messagesEl.appendChild(wrap); if(window.__vipOwner){var v=document.createElement('video');v.src='/owner.mp4';v.autoplay=true;v.muted=true;v.playsInline=true;v.loop=true;v.style.order='2';v.style.cssText='display:block;order:2;width:100vw;height:66vh;object-fit:cover;border-radius:0;margin:6px 0;align-self:center';wrap.appendChild(v);setTimeout(function(){v.remove();},33000);}messagesEl.scrollTop=messagesEl.scrollHeight;setTimeout(function(){wrap.remove();},window.__vipOwner?33000:10000);}
   function sysMsg(text) {
     var d = document.createElement('div');
     d.className = 'sys'; d.textContent = text;
-    var wrap=document.createElement('div');wrap.className='vip-wrap';wrap.style.cssText='display:flex;flex-direction:column;align-items:center;align-self:center;direction:ltr';d.style.order='1';wrap.appendChild(d);messagesEl.appendChild(wrap); if(window.__vipOwner){var v=document.createElement('video');v.src='/owner.mp4';v.autoplay=true;v.muted=true;v.playsInline=true;v.style.order='2';v.style.cssText='display:block;order:2;width:100vw;height:66vh;object-fit:cover;border-radius:0;margin:6px 0;align-self:center';wrap.appendChild(v);v.onended=function(){v.remove();};setTimeout(function(){v.remove();},33000);} scrollDown();
+    var wrap=document.createElement('div');wrap.className='vip-wrap';wrap.style.cssText='display:flex;flex-direction:column;align-items:center;align-self:center;direction:ltr';d.style.order='1';wrap.appendChild(d);messagesEl.appendChild(wrap); if(window.__vipOwner){var v=document.createElement('video');v.src='/owner.mp4';v.autoplay=true;v.muted=true;v.playsInline=true;v.loop=true;v.style.order='2';v.style.cssText='display:block;order:2;width:100vw;height:66vh;object-fit:cover;border-radius:0;margin:6px 0;align-self:center';wrap.appendChild(v);setTimeout(function(){v.remove();},33000);} scrollDown();
   }
   function showQuestion(text) {
     sysMsg(text);
@@ -926,7 +1237,7 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
     ws.onmessage = function (ev) {
       var m; try { m = JSON.parse(ev.data); } catch (e) { return; } if(['msg','voice','typing','yt','ytsearch','ytmove','ytstate','karaoke','web','websearch','game','guess','guessq','draw','rtc','story'].indexOf(m.t)>-1&&!connected){connected=true;show('chat');setComposer(true);statusEl.textContent=window.__partnerFlag?window.__partnerFlag+' متصل':T.connected;}
       if (m.t === 'selfcountry' && m.code) {
-        window.__myFlag=String(m.code).toUpperCase().replace(/./g,function(ch){return String.fromCodePoint(127397+ch.charCodeAt(0));});applyLang((window.__langByCountry || {})[String(m.code).toUpperCase()] || 'en');
+        window.__myFlag=String(m.code).toUpperCase().replace(/./g,function(ch){return String.fromCodePoint(127397+ch.charCodeAt(0));});if(!window.__phoneLang)applyLang((window.__langByCountry || {})[String(m.code).toUpperCase()] || 'en');
       } else if (m.t === 'online') {
         setOnline(T.online + ': ' + (22136 + (m.n||0)).toLocaleString('en-US'));
       } else if (m.t === 'searching') {
@@ -1017,10 +1328,10 @@ document.getElementById('ytQ').addEventListener('input',function(e){window.__sen
   }
   function send(obj) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); } window.__send=send; window.__sysMsg=sysMsg;
   function findStranger() { connect(); var iv = setInterval(function () {
-    if (ws && ws.readyState === 1) { clearInterval(iv); send({ t: 'find' }); }
+    if (ws && ws.readyState === 1) { clearInterval(iv); var r=new URLSearchParams(location.search).get('r'); if(r)send({t:'room',code:r}); else send({ t: 'find' }); }
   }, 100); show('searching'); }
 
-  document.getElementById('startBtn').onclick = findStranger;
+  document.getElementById('startBtn').onclick = findStranger; if(new URLSearchParams(location.search).get('r')) setTimeout(findStranger,300);
   (function(){var nb=document.getElementById('nextBtn'),armed=false,timer=null,orig='';
  function reset(){armed=false;clearTimeout(timer);nb.classList.remove('confirming');if(orig)nb.textContent=orig;}
  nb.onclick=function(){ if(!armed){armed=true;orig=nb.textContent;nb.textContent='تأكيد التخطي؟';nb.classList.add('confirming');timer=setTimeout(reset,3000);return;} reset();findStranger();};})();
@@ -1253,5 +1564,5 @@ var b=document.getElementById('inviteBtn');if(b)b.onclick=function(){var link=lo
 })();
 </script><script>
 (function(){var flags=['🇪🇬','🇸🇦','🇮🇶','🇧🇷','🇪🇸','🇲🇽','🇵🇰','🇹🇷','🇫🇷','🇩🇪','🇮🇹','🇬🇧','🇺🇸','🇯🇵','🇮🇳','🇷🇺','🇦🇪','🇲🇦','🇩🇿','🇯🇴'];var i=0;setInterval(function(){var el=document.getElementById('flagRadar');if(el&&document.getElementById('searching').classList.contains('active')){i=(i+1)%flags.length;el.textContent=flags[i];}},700);})();
-</script><script>document.addEventListener('click',function(){try{var a=new Audio('/owner.mp3');a.volume=0;a.play().then(function(){a.pause();}).catch(function(){});}catch(e){}},{once:true});</script></body>
+</script><script>document.addEventListener('click',function(){try{var a=new Audio('/owner.mp3');a.volume=0;a.play().then(function(){a.pause();}).catch(function(){});}catch(e){}},{once:true});</script><script>document.getElementById('nextBtn').addEventListener('click',function(){try{if(window.__ownerAu){window.__ownerAu.pause();window.__ownerAu.currentTime=0;}}catch(e){}});</script><script>(function(){var r=new URLSearchParams(location.search).get('r');if(r){window.__room=r;var iv=setInterval(function(){try{if(typeof ws!=='undefined'&&ws&&ws.readyState===1){ws.send(JSON.stringify({t:'room',code:r}));clearInterval(iv);}}catch(e){}},500);}})();</script></body>
 </html>

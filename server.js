@@ -324,6 +324,11 @@ wss.on('connection', (ws, req) => {
           send(ws, {t:'resumed', country: p.country||null}); send(p, {t:'resumed', country: ws.country||null});
         }
       }
+    } else if (m.t === 'room' && m.code) {
+      ws.room=String(m.code).slice(0,64);
+      let other=null; for(const c of clients.values()){if(c!==ws&&c.room===ws.room&&!c.partnerId){other=c;break;}}
+      if(other){pairUp(ws,other); const t=ws.owner?'owner':other.owner?'owner':null; if(t){send(ws,{t:'vip',tier:t,country:ws.country||null});send(other,{t:'vip',tier:t,country:ws.country||null});}}
+      else send(ws,{t:'searching'});
     } else if (m.t === 'find') {
       ws.rematchAsk=false;
       if (ws.partnerId) unpair(ws, true);
