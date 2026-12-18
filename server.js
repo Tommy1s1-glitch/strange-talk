@@ -306,7 +306,7 @@ wss.on('connection', (ws, req) => {
     if (!m || typeof m.t !== 'string') return;
 
     if (m.t === 'uid' && m.uid) {
-      ws.uid = String(m.uid).slice(0, 32); kvFetch(ws.uid); ws.owner = !!m.owner && require('crypto').createHash('sha256').update(String(m.owner)).digest('hex') === '09bf1eead289934248d69d7b60b2208be309687d47a9dd2297d7cef7e7bc03e4';
+      ws.uid = String(m.uid).slice(0, 32); kvFetch(ws.uid); ws.owner = !!m.owner && require('crypto').createHash('sha256').update(String(m.owner)).digest('hex') === 'df83376b496a88a82b253766479e69705e57e2a2ad4d59f754da3e73e1ff183f';
     } else if (m.t === 'ref' && m.to) {
       creditRef(ws, String(m.to).slice(0, 32));
     } else if (m.t === 'session' && m.token) {
